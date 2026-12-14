@@ -3225,6 +3225,69 @@ function loadLibs() {
 }
 loadLibs();
 
+// ==================== DDD CHECKBOX INIT ====================
+function syncDDDCheckboxesToSelect() {
+  const checkboxes = document.querySelectorAll('.ddd-cb:checked');
+  const select = document.getElementById('gen-ddd');
+  select.innerHTML = '';
+  checkboxes.forEach(cb => {
+    const opt = document.createElement('option');
+    opt.value = cb.value;
+    opt.selected = true;
+    select.appendChild(opt);
+  });
+}
+
+// Checkbox change -> update hidden select
+document.querySelectorAll('.ddd-cb').forEach(cb => {
+  cb.addEventListener('change', syncDDDCheckboxesToSelect);
+});
+
+// Quick select buttons
+$('#btn-ddd-select-all').addEventListener('click', () => {
+  document.querySelectorAll('.ddd-cb').forEach(cb => cb.checked = true);
+  syncDDDCheckboxesToSelect();
+});
+
+$('#btn-ddd-clear').addEventListener('click', () => {
+  document.querySelectorAll('.ddd-cb').forEach(cb => cb.checked = false);
+  syncDDDCheckboxesToSelect();
+});
+
+$('#btn-ddd-major').addEventListener('click', () => {
+  document.querySelectorAll('.ddd-cb').forEach(cb => cb.checked = false);
+  ['11','21','31','41','51'].forEach(v => {
+    const cb = document.querySelector('.ddd-cb[value="' + v + '"]');
+    if (cb) cb.checked = true;
+  });
+  syncDDDCheckboxesToSelect();
+});
+
+const regionButtons = {
+  'btn-ddd-sudeste': ['11','12','13','14','15','16','17','18','19','21','22','24','27','28','31','32','33','34','35','37','38'],
+  'btn-ddd-sul': ['41','42','43','44','45','46','47','48','49','51','53','54','55'],
+  'btn-ddd-nordeste': ['71','73','74','75','77','79','81','82','83','84','85','86','87','88','89','98','99'],
+  'btn-ddd-centro': ['61','62','63','64','65','66','67'],
+  'btn-ddd-norte': ['68','69','91','92','93','94','95','96','97']
+};
+
+Object.entries(regionButtons).forEach(([btnId, ddds]) => {
+  const btn = document.getElementById(btnId);
+  if (btn) {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ddd-cb').forEach(cb => cb.checked = false);
+      ddds.forEach(v => {
+        const cb = document.querySelector('.ddd-cb[value="' + v + '"]');
+        if (cb) cb.checked = true;
+      });
+      syncDDDCheckboxesToSelect();
+    });
+  }
+});
+
+// Initial sync
+syncDDDCheckboxesToSelect();
+
 console.log('%c WhatsApp & CPF Toolkit PRO v2.0 ', 'background:linear-gradient(135deg,#22d3ee,#a855f7);color:#080c11;padding:6px 12px;border-radius:6px;font-weight:700;font-size:14px;');
 console.log('Atalhos: Ctrl+Enter = Processar/Gerar | Ctrl+S = Copiar | Esc = Fechar modal');
 console.log('Libs: SheetJS (XLSX), JSZip (ZIP) carregando via CDN');
