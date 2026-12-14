@@ -528,15 +528,95 @@
       <!-- ABA 3: GERADOR -->
       <div class="tab-panel" id="panel-generator" role="tabpanel">
         <div class="input-group">
-          <div class="input-label">Configuração do Gerador</div>
+          <div class="input-label">Configuração do Gerador <span class="hint">Gera números com FORMATO VÁLIDO (Anatel). Para saber se estão NO WhatsApp, use a aba "Simular Registro" ou APIs live (ZelNum, WAValidator, etc.)</span></div>
+          
           <div class="input-row">
-            <div style="flex:0 0 100px;">
-              <label class="input-label" style="margin-bottom:4px;">DDD</label>
-              <input type="number" id="gen-ddd" placeholder="11" min="11" max="99" value="11">
+            <div style="flex:1;min-width:200px;">
+              <label class="input-label" style="margin-bottom:4px;">DDDs <span class="hint">Selecione um, vários ou "Todos"</span></label>
+              <select id="gen-ddd" multiple style="min-height:100px;">
+                <option value="all" selected>🌍 TODOS os 67 DDDs brasileiros</option>
+                <optgroup label="📍 Sudeste">
+                  <option value="11">11 - São Paulo (Capital/Grande SP)</option>
+                  <option value="12">12 - São Paulo (Vale do Paraíba)</option>
+                  <option value="13">13 - São Paulo (Baixada Santista)</option>
+                  <option value="14">14 - São Paulo (Bauru/Marília)</option>
+                  <option value="15">15 - São Paulo (Sorocaba/Itapetininga)</option>
+                  <option value="16">16 - São Paulo (Ribeirão Preto)</option>
+                  <option value="17">17 - São Paulo (São José do Rio Preto)</option>
+                  <option value="18">18 - São Paulo (Presidente Prudente)</option>
+                  <option value="19">19 - São Paulo (Campinas/Piracicaba)</option>
+                  <option value="21">21 - Rio de Janeiro (Capital/Grande RJ)</option>
+                  <option value="22">22 - Rio de Janeiro (Norte/Noroeste)</option>
+                  <option value="24">24 - Rio de Janeiro (Volta Redonda)</option>
+                  <option value="27">27 - Espírito Santo</option>
+                  <option value="28">28 - Espírito Santo (Sul)</option>
+                  <option value="31">31 - Minas Gerais (BH/Região Metrop.)</option>
+                  <option value="32">32 - Minas Gerais (Juiz de Fora/Zona da Mata)</option>
+                  <option value="33">33 - Minas Gerais (Gov. Valadares/Leste)</option>
+                  <option value="34">34 - Minas Gerais (Uberlândia/Triângulo)</option>
+                  <option value="35">35 - Minas Gerais (Poços de Caldas/Sul)</option>
+                  <option value="37">37 - Minas Gerais (Divinópolis/Centro-Oeste)</option>
+                  <option value="38">38 - Minas Gerais (Montes Claros/Norte)</option>
+                </optgroup>
+                <optgroup label="📍 Sul">
+                  <option value="41">41 - Paraná (Curitiba/Região Metrop.)</option>
+                  <option value="42">42 - Paraná (Ponta Grossa/Campos Gerais)</option>
+                  <option value="43">43 - Paraná (Londrina/Norte)</option>
+                  <option value="44">44 - Paraná (Maringá/Noroeste)</option>
+                  <option value="45">45 - Paraná (Foz do Iguaçu/Oeste)</option>
+                  <option value="46">46 - Paraná (Sudoeste)</option>
+                  <option value="47">47 - Santa Catarina (Joinville/Vale do Itajaí)</option>
+                  <option value="48">48 - Santa Catarina (Florianópolis/Grande FLN)</option>
+                  <option value="49">49 - Santa Catarina (Oeste/Serra)</option>
+                  <option value="51">51 - Rio Grande do Sul (POA/Região Metrop.)</option>
+                  <option value="53">53 - Rio Grande do Sul (Pelotas/Sul)</option>
+                  <option value="54">54 - Rio Grande do Sul (Caxias do Sul/Serra)</option>
+                  <option value="55">55 - Rio Grande do Sul (Santa Maria/Centro)</option>
+                </optgroup>
+                <optgroup label="📍 Centro-Oeste">
+                  <option value="61">61 - Distrito Federal (Brasília)</option>
+                  <option value="62">62 - Goiânia/Região Metrop. (GO)</option>
+                  <option value="63">63 - Tocantins</option>
+                  <option value="64">64 - Goiás (Interior Norte)</option>
+                  <option value="65">65 - Mato Grosso (Cuiabá)</option>
+                  <option value="66">66 - Mato Grosso (Interior)</option>
+                  <option value="67">67 - Mato Grosso do Sul</option>
+                </optgroup>
+                <optgroup label="📍 Norte">
+                  <option value="68">68 - Acre</option>
+                  <option value="69">69 - Rondônia</option>
+                  <option value="91">91 - Pará (Belém/Região Metrop.)</option>
+                  <option value="92">92 - Amazonas (Manaus)</option>
+                  <option value="93">93 - Pará (Santarém/Oeste)</option>
+                  <option value="94">94 - Pará (Marabá/Sudeste)</option>
+                  <option value="95">95 - Roraima</option>
+                  <option value="96">96 - Amapá</option>
+                  <option value="97">97 - Pará (Altamira/Xingu)</option>
+                </optgroup>
+                <optgroup label="📍 Nordeste">
+                  <option value="71">71 - Bahia (Salvador/Região Metrop.)</option>
+                  <option value="73">73 - Bahia (Sul/Ilhéus)</option>
+                  <option value="74">74 - Bahia (Norte/Juazeiro)</option>
+                  <option value="75">75 - Bahia (Feira de Santana)</option>
+                  <option value="77">77 - Bahia (Oeste/Barreiras)</option>
+                  <option value="79">79 - Sergipe</option>
+                  <option value="81">81 - Pernambuco (Recife/Região Metrop.)</option>
+                  <option value="82">82 - Alagoas</option>
+                  <option value="83">83 - Paraíba</option>
+                  <option value="84">84 - Rio Grande do Norte</option>
+                  <option value="85">85 - Ceará (Fortaleza/Região Metrop.)</option>
+                  <option value="86">86 - Piauí</option>
+                  <option value="87">87 - Pernambuco (Interior)</option>
+                  <option value="88">88 - Ceará (Interior)</option>
+                  <option value="89">89 - Piauí (Interior)</option>
+                  <option value="98">98 - Maranhão (São Luís)</option>
+                  <option value="99">99 - Maranhão (Imperatriz/Sul)</option>
+                </optgroup>
+              </select>
             </div>
             <div style="flex:0 0 100px;">
-              <label class="input-label" style="margin-bottom:4px;">Quantidade</label>
-              <input type="number" id="gen-qty" placeholder="100" min="1" max="100000" value="100">
+              <label class="input-label" style="margin-bottom:4px;">Qtd por DDD</label>
+              <input type="number" id="gen-qty" placeholder="20" min="1" max="50000" value="20">
             </div>
             <div style="flex:1;min-width:140px;">
               <label class="input-label" style="margin-bottom:4px;">Prefixo fixo (opcional)</label>
@@ -545,12 +625,18 @@
           </div>
         </div>
 
+        <div class="rate-info" style="margin-top:12px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          <strong>Importante:</strong> Números gerados têm <strong>formato válido (Anatel)</strong> — DDD real + 9º dígito 7/8/9 (Resolução 749/2022). <strong>NÃO garante que estão no WhatsApp.</strong> Use a aba "🔍 Simular Registro" ou APIs live (ZelNum, WAValidator, WaliChat, ZapZap) para verificação real.
+        </div>
+
         <div class="checkbox-group">
-          <label><input type="checkbox" id="gen-with55" checked> Incluir "55"</label>
-          <label><input type="checkbox" id="gen-format" checked> Formatar (XX) XXXXX-XXXX</label>
-          <label><input type="checkbox" id="gen-onlymobile" checked> Apenas celular (9º dígito = 9)</label>
+          <label><input type="checkbox" id="gen-with55" checked> Incluir "55" (código país)</label>
+          <label><input type="checkbox" id="gen-format" checked> Formatar (XX) 9XXXX-XXXX</label>
+          <label><input type="checkbox" id="gen-onlymobile" checked> Apenas móvel (1º dígito 7, 8 ou 9)</label>
           <label><input type="checkbox" id="gen-sequential" checked> Sequencial</label>
-          <label><input type="checkbox" id="gen-unique" checked> Garantir únicos</label>
+          <label><input type="checkbox" id="gen-unique" checked> Garantir únicos (entre todos DDDs)</label>
+          <label><input type="checkbox" id="gen-per-ddd" checked> Distribuir igualmente por DDD selecionado</label>
         </div>
 
         <div class="input-row">
@@ -559,15 +645,20 @@
             <option value="e164">E.164 (5511999999999)</option>
             <option value="national">Nacional (11 99999-9999)</option>
             <option value="compact">Compacto (11999999999)</option>
-            <option value="uri">URI WhatsApp</option>
-            <option value="csv">CSV</option>
-            <option value="json">JSON</option>
+            <option value="uri">URI WhatsApp (https://wa.me/...)</option>
+            <option value="csv">CSV (DDD, Número, Tipo, Região, Operadora)</option>
+            <option value="json">JSON estruturado</option>
           </select>
         </div>
 
         <div class="btn-row">
-          <button id="btn-generate" class="btn btn-success">Gerar Números</button>
+          <button id="btn-generate" class="btn btn-success">🎲 Gerar Números (Formato Válido)</button>
           <button id="btn-clear-gen" class="btn btn-secondary">Limpar</button>
+        </div>
+
+        <div class="progress-wrap" id="gen-progress">
+          <div class="progress-bar"><div class="progress-fill" id="gen-progress-fill"></div></div>
+          <div class="progress-text"><span id="gen-progress-text">Gerando...</span><span class="eta" id="gen-progress-eta"></span></div>
         </div>
 
         <div class="stats" id="gen-stats"></div>
@@ -576,9 +667,23 @@
           <div class="output-toolbar">
             <div class="output-toolbar-left">
               <span class="output-count" id="gen-count">Nenhum número gerado</span>
+              <select class="format-select" id="gen-filter">
+                <option value="all">Todos</option>
+                <option value="mobile">📱 Móvel (7/8/9)</option>
+                <option value="by-ddd">📍 Por DDD</option>
+              </select>
+            </div>
+            <div class="output-toolbar-right">
+              <button class="btn btn-ghost" id="btn-gen-copy" style="padding:6px 12px;font-size:0.68rem;">Copiar</button>
+              <button class="btn btn-ghost" id="btn-gen-download-txt" style="padding:6px 12px;font-size:0.68rem;">TXT</button>
+              <button class="btn btn-ghost" id="btn-gen-download-csv" style="padding:6px 12px;font-size:0.68rem;">CSV</button>
+              <button class="btn btn-ghost" id="btn-gen-download-xlsx" style="padding:6px 12px;font-size:0.68rem;">XLSX</button>
+              <button class="btn btn-ghost" id="btn-gen-download-zip" style="padding:6px 12px;font-size:0.68rem;">ZIP (por DDD)</button>
             </div>
           </div>
-          <div class="output-area empty" id="gen-output" data-placeholder="Números gerados aparecerão aqui…"></div>
+          <div class="output-area empty" id="gen-output" data-placeholder="Selecione DDDs, quantidade e clique em Gerar…">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          </div>
         </div>
       </div>
 
@@ -1914,63 +2019,109 @@ if (simToolbar) {
 
 // ==================== WHATSAPP GENERATOR ====================
 function generateWhatsApp() {
-  const ddd = parseInt($('#gen-ddd').value, 10);
-  const qty = parseInt($('#gen-qty').value, 10);
+  // Get selected DDDs
+  const dddSelect = $('#gen-ddd');
+  const selectedOptions = [...dddSelect.selectedOptions].map(o => o.value);
+  const isAllDDDs = selectedOptions.includes('all');
+  const selectedDDDs = isAllDDDs ? Array.from(BR_DDDS).sort((a,b)=>a-b) : selectedOptions.map(v => parseInt(v, 10)).filter(d => BR_DDDS.has(d));
+  
+  if (selectedDDDs.length === 0) { toast('Selecione pelo menos um DDD válido', 'error'); return; }
+
+  const qtyPerDDD = parseInt($('#gen-qty').value, 10);
   const prefix = $('#gen-prefix').value.replace(/\D/g, '').slice(0,5);
   const with55 = $('#gen-with55').checked;
-  const formatted = $('#gen-format').checked;
   const onlyMobile = $('#gen-onlymobile').checked;
   const sequential = $('#gen-sequential').checked;
   const unique = $('#gen-unique').checked;
+  const perDDD = $('#gen-per-ddd').checked;
   const outputFormat = $('#gen-output-format').value;
 
-  if (!BR_DDDS.has(ddd)) { toast('DDD inválido para o Brasil', 'error'); return; }
-  if (qty < 1 || qty > 100000) { toast('Quantidade entre 1 e 100.000', 'error'); return; }
+  const totalQty = qtyPerDDD * selectedDDDs.length;
+  if (qtyPerDDD < 1 || qtyPerDDD > 50000) { toast('Quantidade por DDD: 1 a 50.000', 'error'); return; }
+  if (totalQty > 200000) { toast('Total máximo: 200.000 números (reduza qtd ou DDDs)', 'error'); return; }
+
+  const progressWrap = $('#gen-progress');
+  const progressFill = $('#gen-progress-fill');
+  const progressText = $('#gen-progress-text');
+  const progressEta = $('#gen-progress-eta');
+  progressWrap.classList.add('active');
 
   const results = [];
   const seen = new Set();
   const prefixLen = prefix.length;
-  let counter = 0;
+  const validFirstDigits = onlyMobile ? [7, 8, 9] : [2,3,4,5,6,7,8,9]; // Anatel: móvel = 7,8,9; fixo = 2-5
+  const startTime = Date.now();
 
-  while (results.length < qty) {
-    let number = '';
-    if (onlyMobile) number += '9';
-    else if (sequential) number += String(counter % 10);
-    else number += String(Math.floor(Math.random()*9) + 1);
+  // Generate per DDD
+  for (let dddIdx = 0; dddIdx < selectedDDDs.length; dddIdx++) {
+    const ddd = selectedDDDs[dddIdx];
+    const targetQty = qtyPerDDD;
+    let counter = 0;
 
-    const remaining = 8 - (onlyMobile ? 0 : 1);
-    if (sequential) {
-      const suffix = String(counter).padStart(remaining, '0');
-      number += suffix.slice(-remaining);
-    } else {
-      for (let i=0; i<remaining; i++) number += String(Math.floor(Math.random()*10));
+    while (results.filter(r => r.ddd === ddd).length < targetQty) {
+      let number = '';
+      
+      // First digit: 7, 8, 9 for mobile; 2-5 for landline
+      if (onlyMobile) {
+        number += String(validFirstDigits[Math.floor(Math.random() * validFirstDigits.length)]);
+      } else if (sequential) {
+        number += String(counter % 10);
+      } else {
+        number += String(Math.floor(Math.random() * 8) + 2); // 2-9
+      }
+
+      const remaining = 8;
+      if (sequential) {
+        const suffix = String(counter).padStart(remaining, '0');
+        number += suffix.slice(-remaining);
+      } else {
+        for (let i=0; i<remaining; i++) number += String(Math.floor(Math.random()*10));
+      }
+
+      if (prefixLen) {
+        number = prefix + number.slice(prefixLen);
+        if (number.length > 9) number = number.slice(0,9);
+      }
+
+      // Ensure first digit is valid for mobile if onlyMobile
+      if (onlyMobile && ![7,8,9].includes(parseInt(number[0], 10))) {
+        number = String([7,8,9][Math.floor(Math.random()*3)]) + number.slice(1);
+      }
+
+      const key = ddd + number;
+      if (unique && seen.has(key)) { if (sequential) counter++; continue; }
+      seen.add(key);
+      results.push({ddd, number});
+      if (sequential) counter++;
     }
 
-    if (prefixLen) {
-      number = prefix + number.slice(prefixLen);
-      if (number.length > 9) number = number.slice(0,9);
-    }
-
-    const key = ddd + number;
-    if (unique && seen.has(key)) { if (sequential) counter++; continue; }
-    seen.add(key);
-    results.push({ddd, number});
-    if (sequential) counter++;
+    // Progress per DDD
+    const pct = ((dddIdx + 1) / selectedDDDs.length * 100).toFixed(1);
+    progressFill.style.width = pct + '%';
+    progressText.textContent = `Gerando DDD ${ddd} (${dddIdx + 1}/${selectedDDDs.length}) — ${pct}%`;
+    const elapsed = Date.now() - startTime;
+    const eta = selectedDDDs.length > dddIdx + 1 ? Math.round(elapsed / (dddIdx + 1) * (selectedDDDs.length - dddIdx - 1)) : 0;
+    progressEta.textContent = eta > 0 ? `ETA: ${Math.floor(eta/1000)}s` : '';
   }
 
+  progressWrap.classList.remove('active');
+
+  // Render
   const out = $('#gen-output');
   out.classList.remove('empty');
   out.innerHTML = '';
   results.forEach(p => {
     const line = document.createElement('div');
     line.className = 'output-line valid';
-    // Create full parsed object with all format properties
+    line.dataset.ddd = p.ddd;
+    const firstDigit = parseInt(p.number[0], 10);
+    const isMobile = [7,8,9].includes(firstDigit);
     const fullParsed = {
       ddd: p.ddd,
       number: p.number,
       countryCode: '55',
-      isMobile: p.number[0] === '9',
-      type: p.number[0] === '9' ? 'mobile' : 'landline',
+      isMobile,
+      type: isMobile ? 'mobile' : 'landline',
       region: DDD_INFO[p.ddd]?.reg || '',
       carrier: DDD_INFO[p.ddd]?.op || '',
       valid: true
@@ -1985,8 +2136,21 @@ function generateWhatsApp() {
     out.appendChild(line);
   });
 
-  const mobileCount = results.filter(p => p.number[0]==='9').length;
+  const mobileCount = results.filter(p => [7,8,9].includes(parseInt(p.number[0], 10))).length;
+  const landlineCount = results.length - mobileCount;
+  const dddCounts = {};
+  results.forEach(r => { dddCounts[r.ddd] = (dddCounts[r.ddd] || 0) + 1; });
+  
   $('#gen-stats').innerHTML = `
+    <span class="stat success">Gerados: <strong>${results.length}</strong></span>
+    <span class="stat info">DDDs: <strong>${selectedDDDs.length}</strong></span>
+    <span class="stat info">📱 Móvel (7/8/9): <strong>${mobileCount}</strong></span>
+    <span class="stat info">📞 Fixo (2-5): <strong>${landlineCount}</strong></span>
+    <span class="stat purple">Total DDDs: <strong>${Object.keys(dddCounts).length}</strong></span>
+  `;
+  $('#gen-count').innerHTML = `Total: <strong>${results.length}</strong> números (${qtyPerDDD} × ${selectedDDDs.length} DDDs)`;
+  toast(`Gerados ${results.length} números com formato válido Anatel (${selectedDDDs.length} DDDs)`);
+}
     <span class="stat success">Gerados: <strong>${results.length}</strong></span>
     <span class="stat info">DDD: <strong>${ddd}</strong></span>
     <span class="stat info">📱 Celulares: <strong>${mobileCount}</strong></span>
@@ -2003,6 +2167,72 @@ $('#btn-clear-gen').addEventListener('click', () => {
   $('#gen-stats').innerHTML = '';
   $('#gen-count').textContent = 'Nenhum número gerado';
   toast('Limpado');
+});
+
+// Generator exports
+$('#btn-gen-copy').addEventListener('click', () => {
+  const lines = $$('#gen-output .output-line.valid').map(el => el.textContent.trim());
+  copyText(lines.join('\n'));
+});
+
+$('#btn-gen-download-txt').addEventListener('click', () => {
+  const lines = $$('#gen-output .output-line.valid').map(el => el.textContent.trim());
+  downloadText(lines.join('\n'), `whatsapp_gerados_${Date.now()}.txt`);
+});
+
+$('#btn-gen-download-csv').addEventListener('click', () => {
+  const lines = $$('#gen-output .output-line.valid').map(el => el.textContent.trim());
+  const csv = 'numero\n' + lines.join('\n');
+  downloadText(csv, `whatsapp_gerados_${Date.now()}.csv`, 'text/csv;charset=utf-8');
+});
+
+$('#btn-gen-download-xlsx').addEventListener('click', () => {
+  const lines = $$('#gen-output .output-line.valid').map(el => el.textContent.trim());
+  if (typeof XLSX !== 'undefined') {
+    const data = lines.map(n => ({numero: n}));
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.json_to_sheet(data);
+    XLSX.utils.book_append_sheet(wb, ws, 'Numeros');
+    const buf = XLSX.write(wb, {type: 'array', bookType: 'xlsx'});
+    const blob = new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `whatsapp_gerados_${Date.now()}.xlsx`; a.click();
+    URL.revokeObjectURL(url);
+    toast('XLSX baixado');
+  } else { $('#btn-gen-download-csv').click(); }
+});
+
+$('#btn-gen-download-zip').addEventListener('click', () => {
+  const items = $$('#gen-output .output-line.valid');
+  if (items.length === 0) { toast('Nenhum número para exportar', 'error'); return; }
+  
+  const files = {};
+  const byDDD = {};
+  items.forEach(el => {
+    const ddd = el.dataset.ddd || 'outros';
+    if (!byDDD[ddd]) byDDD[ddd] = [];
+    byDDD[ddd].push(el.textContent.trim());
+  });
+  Object.entries(byDDD).forEach(([ddd, nums]) => {
+    files[`ddd_${ddd}.txt`] = nums.join('\n');
+  });
+  files['all.txt'] = [...items].map(el => el.textContent.trim()).join('\n');
+  downloadZip(files, `whatsapp_por_ddd_${Date.now()}.zip`);
+});
+
+// Generator filter
+$('#gen-filter').addEventListener('change', (e) => {
+  const filter = e.target.value;
+  $$('#gen-output .output-line.valid').forEach(line => {
+    const ddd = line.dataset.ddd;
+    const firstDigit = line.textContent.trim().match(/\d{2}(\d)/)?.[1];
+    const isMobile = firstDigit && [7,8,9].includes(parseInt(firstDigit, 10));
+    let show = true;
+    if (filter === 'mobile') show = isMobile;
+    else if (filter === 'by-ddd') show = true; // Could group visually
+    line.style.display = show ? '' : 'none';
+  });
 });
 
 // ==================== ANALYZER ====================
