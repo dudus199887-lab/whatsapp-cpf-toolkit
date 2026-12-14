@@ -337,6 +337,7 @@
         <button class="tab" role="tab" data-tab="simulator">🔍 Simular Registro WA</button>
         <button class="tab" role="tab" data-tab="generator">🎲 Gerar Números</button>
         <button class="tab" role="tab" data-tab="analyzer">📊 Analisar Lista</button>
+        <button class="tab" role="tab" data-tab="merger">🔀 Mesclar &amp; Combinar</button>
       </div>
 
       <!-- ABA 1: LIMPADOR/FORMATADOR -->
@@ -593,6 +594,133 @@
         </div>
         <div class="output-wrap">
           <div class="output-area empty" id="analyzer-output" data-placeholder="Estatísticas aparecerão aqui…"></div>
+        </div>
+      </div>
+
+      <!-- ABA 5: MESCLAR & COMBINAR -->
+      <div class="tab-panel" id="panel-merger" role="tabpanel">
+        <div class="wizard-steps" id="wizard-steps-merger">
+          <div class="wizard-step active" data-target="merger"><div class="ws-num">1</div><div class="ws-label">Fontes</div></div>
+          <div class="wizard-step" data-target="merger"><div class="ws-num">2</div><div class="ws-label">Regras</div></div>
+          <div class="wizard-step" data-target="merger"><div class="ws-num">3</div><div class="ws-label">Resultado</div></div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">Fontes de Dados <span class="hint">Selecione quais fontes incluir na mesclagem</span></div>
+          
+          <div class="checkbox-group" style="margin-bottom: 20px;">
+            <label style="flex: 1 1 100%; display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);">
+              <input type="checkbox" id="merge-source-wa-gen" checked style="width:18px;height:18px;accent-color:var(--accent);">
+              <div style="flex:1;">
+                <strong style="color:var(--fg);">🎲 Números WhatsApp Gerados</strong>
+                <div style="font-size:0.7rem;color:var(--muted);margin-top:2px;">Usa os números da aba "Gerar Números" (<span id="merge-wa-gen-count" style="font-family:var(--font-mono);">0</span> números)</div>
+              </div>
+            </label>
+            <label style="flex: 1 1 100%; display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);">
+              <input type="checkbox" id="merge-source-wa-clean" checked style="width:18px;height:18px;accent-color:var(--accent);">
+              <div style="flex:1;">
+                <strong style="color:var(--fg);">🧹 WhatsApp Validados (aba Limpar)</strong>
+                <div style="font-size:0.7rem;color:var(--muted);margin-top:2px;">Usa números válidos da aba "Limpar & Validar" (<span id="merge-wa-clean-count" style="font-family:var(--font-mono);">0</span> números)</div>
+              </div>
+            </label>
+            <label style="flex: 1 1 100%; display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);">
+              <input type="checkbox" id="merge-source-wa-sim" style="width:18px;height:18px;accent-color:var(--purple);">
+              <div style="flex:1;">
+                <strong style="color:var(--fg);">🔍 Simulação Registro WA (apenas "No WhatsApp")</strong>
+                <div style="font-size:0.7rem;color:var(--muted);margin-top:2px;">Filtra apenas números simulados como "No WhatsApp" (<span id="merge-wa-sim-count" style="font-family:var(--font-mono);">0</span> números)</div>
+              </div>
+            </label>
+            <label style="flex: 1 1 100%; display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);">
+              <input type="checkbox" id="merge-source-cpf-gen" checked style="width:18px;height:18px;accent-color:var(--warning);">
+              <div style="flex:1;">
+                <strong style="color:var(--fg);">🆔 CPFs Gerados</strong>
+                <div style="font-size:0.7rem;color:var(--muted);margin-top:2px;">Usa CPFs da aba "Gerar CPFs" (<span id="merge-cpf-gen-count" style="font-family:var(--font-mono);">0</span> CPFs)</div>
+              </div>
+            </label>
+            <label style="flex: 1 1 100%; display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);">
+              <input type="checkbox" id="merge-source-cpf-valid" style="width:18px;height:18px;accent-color:var(--warning);">
+              <div style="flex:1;">
+                <strong style="color:var(--fg);">✓ CPFs Validados (apenas válidos)</strong>
+                <div style="font-size:0.7rem;color:var(--muted);margin-top:2px;">Filtra apenas CPFs válidos da aba "Validar" (<span id="merge-cpf-valid-count" style="font-family:var(--font-mono);">0</span> CPFs)</div>
+              </div>
+            </label>
+            <label style="flex: 1 1 100%; display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);">
+              <input type="checkbox" id="merge-source-file" style="width:18px;height:18px;accent-color:var(--success);">
+              <div style="flex:1;">
+                <strong style="color:var(--fg);">📁 Arquivo Externo (CSV/TXT)</strong>
+                <div style="font-size:0.7rem;color:var(--muted);margin-top:2px;">Adiciona números de arquivo externo</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="input-group" id="merge-file-section" style="display:none;">
+            <div class="input-label">Arquivo Externo para Mesclar</div>
+            <div class="drop-zone" id="merge-drop-zone" tabindex="0" role="button" aria-label="Solte arquivo CSV ou TXT para mesclar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 10l-5 5-5-5M12 15V3"></path></svg>
+              <p><strong>Arraste e solte</strong> arquivo .csv ou .txt para mesclar</p>
+              <p class="hint">Será adicionado às outras fontes selecionadas</p>
+              <input type="file" id="merge-file-input" accept=".csv,.txt,text/csv" style="display:none;" aria-hidden="true">
+            </div>
+            <div class="file-preview" id="merge-file-preview" style="display:none;"></div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">Regras de Mesclagem</div>
+          <div class="checkbox-group">
+            <label><input type="checkbox" id="merge-dedupe" checked> Remover duplicados (entre todas as fontes)</label>
+            <label><input type="checkbox" id="merge-only-mobile" checked> Apenas celulares (WhatsApp)</label>
+            <label><input type="checkbox" id="merge-sort" checked> Ordenar (WhatsApp por DDD, CPFs numérico)</label>
+            <label><input type="checkbox" id="merge-add-source" checked> Adicionar coluna "origem" (WA_GEN, WA_CLEAN, WA_SIM, CPF_GEN, CPF_VALID, FILE)</label>
+            <label><input type="checkbox" id="merge-add-type" checked> Adicionar coluna "tipo" (whatsapp, cpf)</label>
+            <label><input type="checkbox" id="merge-format-unify"> Unificar formato saída</label>
+          </div>
+
+          <div class="input-row" id="merge-format-row" style="display:none;">
+            <select id="merge-output-format">
+              <option value="csv">CSV (recomendado para mesclar tipos diferentes)</option>
+              <option value="json">JSON estruturado</option>
+              <option value="xlsx">XLSX (Excel com abas por tipo)</option>
+              <option value="txt">TXT (um por linha)</option>
+              <option value="zip">ZIP (arquivos separados por tipo + consolidado)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-merge" class="btn btn-purple">🔀 Mesclar Tudo</button>
+          <button id="btn-clear-merge" class="btn btn-secondary">Limpar</button>
+          <button id="btn-merge-preview" class="btn btn-secondary">Pré-visualizar (100)</button>
+        </div>
+
+        <div class="progress-wrap" id="merge-progress">
+          <div class="progress-bar"><div class="progress-fill" id="merge-progress-fill"></div></div>
+          <div class="progress-text"><span id="merge-progress-text">Mesclando...</span><span class="eta" id="merge-progress-eta"></span></div>
+        </div>
+
+        <div class="stats" id="merge-stats"></div>
+
+        <div class="output-wrap">
+          <div class="output-toolbar">
+            <div class="output-toolbar-left">
+              <span class="output-count" id="merge-count">Nenhuma mesclagem realizada</span>
+              <select class="format-select" id="merge-filter">
+                <option value="all">Todos</option>
+                <option value="whatsapp">📱 WhatsApp</option>
+                <option value="cpf">🆔 CPF</option>
+                <option value="by-source">📂 Por Fonte</option>
+              </select>
+            </div>
+            <div class="output-toolbar-right">
+              <button class="btn btn-ghost" id="btn-merge-copy" style="padding:6px 12px;font-size:0.68rem;">Copiar</button>
+              <button class="btn btn-ghost" id="btn-merge-download-csv" style="padding:6px 12px;font-size:0.68rem;">CSV</button>
+              <button class="btn btn-ghost" id="btn-merge-download-xlsx" style="padding:6px 12px;font-size:0.68rem;">XLSX</button>
+              <button class="btn btn-ghost" id="btn-merge-download-zip" style="padding:6px 12px;font-size:0.68rem;">ZIP</button>
+            </div>
+          </div>
+          <div class="output-area empty" id="merge-output" data-placeholder="Configure as fontes acima e clique em Mesclar Tudo…">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V6z"></path><path d="M12 4v4M12 16h.01"></path></svg>
+          </div>
         </div>
       </div>
 
@@ -1836,8 +1964,24 @@ function generateWhatsApp() {
   results.forEach(p => {
     const line = document.createElement('div');
     line.className = 'output-line valid';
-    const parsed = {ddd: p.ddd, number: p.number, countryCode: '55', isMobile: p.number[0]==='9'};
-    line.textContent = formatOutput(parsed, outputFormat, !with55);
+    // Create full parsed object with all format properties
+    const fullParsed = {
+      ddd: p.ddd,
+      number: p.number,
+      countryCode: '55',
+      isMobile: p.number[0] === '9',
+      type: p.number[0] === '9' ? 'mobile' : 'landline',
+      region: DDD_INFO[p.ddd]?.reg || '',
+      carrier: DDD_INFO[p.ddd]?.op || '',
+      valid: true
+    };
+    fullParsed.e164 = `+55${p.ddd}${p.number}`;
+    fullParsed.international = `+55 ${p.ddd} ${p.number.slice(0,5)}-${p.number.slice(5)}`;
+    fullParsed.national = `${p.ddd} ${p.number.slice(0,5)}-${p.number.slice(5)}`;
+    fullParsed.compact = `${p.ddd}${p.number}`;
+    fullParsed.uri = `https://wa.me/55${p.ddd}${p.number}`;
+    
+    line.textContent = formatOutput(fullParsed, outputFormat, !with55);
     out.appendChild(line);
   });
 
@@ -2059,11 +2203,13 @@ function generateCPFs() {
 
   const validTotal = results.filter(r => r.valid).length;
   const invalidTotal = results.filter(r => !r.valid).length;
+  const originName = (stateDigit !== null && CPF_STATES[stateDigit] && CPF_STATES[stateDigit][0])
+    ? STATE_NAMES[CPF_STATES[stateDigit][0]] : '';
   $('#cpf-stats').innerHTML = `
     <span class="stat success">Válidos: <strong>${validTotal}</strong></span>
     ${invalidTotal ? `<span class="stat danger">Inválidos: <strong>${invalidTotal}</strong></span>` : ''}
     <span class="stat info">Total: <strong>${results.length}</strong></span>
-    ${stateDigit !== null ? `<span class="stat warning">Origem: <strong>${STATE_NAMES[Object.keys(CPF_STATES).find(k => CPF_STATES[k].includes(stateDigit.toString()))]}</strong></span>` : ''}
+    ${stateDigit !== null && originName ? `<span class="stat warning">Origem: <strong>${originName}</strong></span>` : ''}
   `;
   $('#cpf-count').innerHTML = `Exibindo <strong>${results.length}</strong> CPFs (${validTotal} válidos${invalidTotal ? `, ${invalidTotal} inválidos` : ''})`;
   toast(`Gerados ${validTotal} CPFs válidos${invalidTotal ? ` + ${invalidTotal} inválidos` : ''}`);
@@ -2267,6 +2413,388 @@ function generateBulkCPF() {
 }
 
 $('#btn-cpf-bulk-gen').addEventListener('click', generateBulkCPF);
+
+// ==================== MERGE LOGIC ====================
+let mergeResults = [];
+
+// Merge file handling
+const mergeDropZone = $('#merge-drop-zone');
+const mergeFileInput = $('#merge-file-input');
+const mergeFilePreview = $('#merge-file-preview');
+const mergeFileSection = $('#merge-file-section');
+let mergeFileData = {headers: [], rows: []};
+
+$('#merge-source-file').addEventListener('change', (e) => {
+  mergeFileSection.style.display = e.target.checked ? 'block' : 'none';
+});
+
+['dragenter', 'dragover', 'dragleave', 'drop'].forEach(evt => {
+  mergeDropZone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); }, false);
+});
+['dragenter', 'dragover'].forEach(evt => mergeDropZone.addEventListener(evt, () => mergeDropZone.classList.add('drag-over'), false));
+['dragleave', 'drop'].forEach(evt => mergeDropZone.addEventListener(evt, () => mergeDropZone.classList.remove('drag-over'), false));
+
+mergeDropZone.addEventListener('drop', e => {
+  const file = e.dataTransfer.files[0];
+  if (file) handleMergeFile(file);
+});
+mergeDropZone.addEventListener('click', () => mergeFileInput.click());
+mergeFileInput.addEventListener('change', e => { if (e.target.files[0]) handleMergeFile(e.target.files[0]); });
+
+function handleMergeFile(file) {
+  if (!file.name.match(/\.(csv|txt)$/i)) { toast('Apenas .csv ou .txt', 'error'); return; }
+  if (file.size > 50 * 1024 * 1024) { toast('Arquivo muito grande (máx 50MB)', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    mergeFileData = parseCSV(e.target.result);
+    if (mergeFileData.rows.length === 0) { toast('Arquivo vazio', 'error'); return; }
+    mergeFilePreview.style.display = 'flex';
+    mergeFilePreview.innerHTML = `
+      <div class="info">
+        <span class="name">${file.name}</span>
+        <span class="meta">${formatBytes(file.size)} • ${mergeFileData.rows.length} linhas</span>
+      </div>
+      <button class="remove" onclick="clearMergeFile()">✕</button>
+    `;
+    toast(`Arquivo para mesclar: ${mergeFileData.rows.length} linhas`);
+  };
+  reader.readAsText(file);
+}
+
+window.clearMergeFile = function() {
+  mergeFileData = {headers: [], rows: []};
+  mergeFilePreview.style.display = 'none';
+  mergeFileInput.value = '';
+  toast('Arquivo de mesclagem removido');
+};
+
+// Update source counts
+function updateMergeSourceCounts() {
+  $('#merge-wa-gen-count').textContent = $$('#gen-output .output-line.valid').length;
+  $('#merge-wa-clean-count').textContent = waResults.length;
+  $('#merge-wa-sim-count').textContent = simResults.filter(r => r.isOnWhatsApp).length;
+  $('#merge-cpf-gen-count').textContent = $$('#cpf-output .cpf-item').length;
+  $('#merge-cpf-valid-count').textContent = $$('#cpf-output .cpf-item .cpf-badge.valid').length;
+}
+
+// Collect data from all sources
+function collectMergeData() {
+  const items = [];
+  updateMergeSourceCounts();
+
+  // 1. WA Generated
+  if ($('#merge-source-wa-gen').checked) {
+    $$('#gen-output .output-line.valid').forEach(line => {
+      const phone = line.textContent.trim();
+      items.push({value: phone, type: 'whatsapp', source: 'WA_GEN', original: phone});
+    });
+  }
+
+  // 2. WA Cleaned
+  if ($('#merge-source-wa-clean').checked) {
+    waResults.forEach(p => {
+      const phone = formatOutput(p, 'international', false);
+      items.push({value: phone, type: 'whatsapp', source: 'WA_CLEAN', original: p, parsed: p});
+    });
+  }
+
+  // 3. WA Simulated (only on WhatsApp)
+  if ($('#merge-source-wa-sim').checked) {
+    simResults.filter(r => r.isOnWhatsApp).forEach(r => {
+      items.push({value: r.phone, type: 'whatsapp', source: 'WA_SIM', original: r, isBusiness: r.isBusiness, profileName: r.profileName, jid: r.jid, country: r.country});
+    });
+  }
+
+  // 4. CPF Generated
+  if ($('#merge-source-cpf-gen').checked) {
+    $$('#cpf-output .cpf-item').forEach(item => {
+      const val = item.querySelector('.cpf-value').textContent.trim();
+      const badge = item.querySelector('.cpf-badge').textContent;
+      const origin = item.querySelector('.cpf-origin')?.textContent || '';
+      items.push({value: val, type: 'cpf', source: 'CPF_GEN', original: val, formatted: val, origin, valid: badge === 'Válido'});
+    });
+  }
+
+  // 5. CPF Validated (only valid)
+  if ($('#merge-source-cpf-valid').checked) {
+    $$('#cpf-output .cpf-item .cpf-badge.valid').forEach(badge => {
+      const item = badge.closest('.cpf-item');
+      const val = item.querySelector('.cpf-value').textContent.trim();
+      const origin = item.querySelector('.cpf-origin')?.textContent || '';
+      items.push({value: val, type: 'cpf', source: 'CPF_VALID', original: val, formatted: val, origin, valid: true});
+    });
+  }
+
+  // 6. External file
+  if ($('#merge-source-file').checked && mergeFileData.rows.length) {
+    mergeFileData.rows.forEach(row => {
+      // Try to find phone column
+      const phoneVal = Object.values(row).find(v => /\d{8,}/.test(v)) || Object.values(row)[0];
+      items.push({value: phoneVal, type: 'file', source: 'FILE', original: row, phone: phoneVal});
+    });
+  }
+
+  return items;
+}
+
+// Main merge function
+async function performMerge(previewOnly = false) {
+  const limit = previewOnly ? 100 : null;
+  const dedupe = $('#merge-dedupe').checked;
+  const onlyMobile = $('#merge-only-mobile').checked;
+  const sort = $('#merge-sort').checked;
+  const addSource = $('#merge-add-source').checked;
+  const addType = $('#merge-add-type').checked;
+  const unifyFormat = $('#merge-format-unify').checked;
+  const outputFormat = $('#merge-output-format').value;
+
+  const items = collectMergeData();
+  if (items.length === 0) { toast('Nenhuma fonte selecionada ou sem dados', 'error'); return; }
+
+  const progressWrap = $('#merge-progress');
+  const progressFill = $('#merge-progress-fill');
+  const progressText = $('#merge-progress-text');
+  const progressEta = $('#merge-progress-eta');
+  progressWrap.classList.add('active');
+
+  let processed = [];
+  const seen = new Set();
+  const startTime = Date.now();
+
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    let phone = item.value;
+    let parsed = null;
+
+    // Parse if it's a phone number
+    if (item.type === 'whatsapp' || item.type === 'file') {
+      parsed = parsePhoneNumber(phone);
+      if (parsed && parsed.valid) {
+        phone = formatOutput(parsed, unifyFormat ? 'international' : 'e164', false);
+      }
+    }
+
+    // Filters
+    if (onlyMobile && parsed && !parsed.isMobile) continue;
+    if (parsed && !parsed.valid && item.type !== 'cpf') continue;
+
+    // Dedupe
+    const dedupeKey = item.type === 'cpf' ? item.value.replace(/\D/g, '') : (parsed ? parsed.e164 : phone);
+    if (dedupe && seen.has(dedupeKey)) continue;
+    seen.add(dedupeKey);
+
+    // Build output object
+    const out = {value: phone, type: item.type, source: item.source};
+    if (addSource) out.source = item.source;
+    if (addType) out.dataType = item.type;
+    if (item.parsed) { out.ddd = item.parsed.ddd; out.region = item.parsed.region; out.carrier = item.parsed.carrier; }
+    if (item.isBusiness !== undefined) out.isBusiness = item.isBusiness;
+    if (item.profileName) out.profileName = item.profileName;
+    if (item.jid) out.jid = item.jid;
+    if (item.country) out.country = item.country?.name;
+    if (item.origin) out.origin = item.origin;
+    if (item.valid !== undefined) out.valid = item.valid;
+
+    processed.push(out);
+
+    if (limit && processed.length >= limit) break;
+
+    // Progress
+    if (i % 50 === 0 || i === items.length - 1) {
+      const pct = ((i + 1) / items.length * 100).toFixed(1);
+      progressFill.style.width = pct + '%';
+      progressText.textContent = `Processando ${i + 1}/${items.length} (${pct}%) → ${processed.length} resultados`;
+      const elapsed = Date.now() - startTime;
+      const eta = items.length > i + 1 ? Math.round(elapsed / (i + 1) * (items.length - i - 1)) : 0;
+      progressEta.textContent = eta > 0 ? `ETA: ${Math.floor(eta/1000)}s` : '';
+    }
+  }
+
+  // Sort
+  if (sort) {
+    processed.sort((a, b) => {
+      if (a.type !== b.type) return a.type === 'whatsapp' ? -1 : 1;
+      if (a.type === 'whatsapp' && a.ddd && b.ddd) return a.ddd - b.ddd;
+      return a.value.localeCompare(b.value);
+    });
+  }
+
+  mergeResults = processed;
+  progressWrap.classList.remove('active');
+
+  // Render
+  renderMergeResults(processed);
+
+  // Stats
+  const waCount = processed.filter(p => p.type === 'whatsapp').length;
+  const cpfCount = processed.filter(p => p.type === 'cpf').length;
+  const fileCount = processed.filter(p => p.type === 'file').length;
+  const sources = [...new Set(processed.map(p => p.source))].join(', ');
+
+  $('#merge-stats').innerHTML = `
+    <span class="stat success">📱 WhatsApp: <strong>${waCount}</strong></span>
+    <span class="stat warning">🆔 CPF: <strong>${cpfCount}</strong></span>
+    ${fileCount ? `<span class="stat info">📁 Arquivo: <strong>${fileCount}</strong></span>` : ''}
+    <span class="stat purple">Total: <strong>${processed.length}</strong></span>
+    <span class="stat info">Fontes: <strong>${sources}</strong></span>
+  `;
+  $('#merge-count').innerHTML = `Exibindo <strong>${processed.length}</strong> itens mesclados`;
+  toast(`Mesclagem concluída: ${processed.length} itens (${waCount} WA, ${cpfCount} CPF${fileCount ? `, ${fileCount} arquivo` : ''})`);
+}
+
+function renderMergeResults(items) {
+  const filter = $('#merge-filter').value;
+  const filtered = items.filter(item => {
+    if (filter === 'all') return true;
+    if (filter === 'whatsapp') return item.type === 'whatsapp';
+    if (filter === 'cpf') return item.type === 'cpf';
+    if (filter === 'by-source') return true; // Group by source in display
+    return true;
+  });
+
+  const out = $('#merge-output');
+  out.classList.remove('empty');
+  out.innerHTML = '';
+
+  if (filter === 'by-source') {
+    const bySource = {};
+    filtered.forEach(item => {
+      if (!bySource[item.source]) bySource[item.source] = [];
+      bySource[item.source].push(item);
+    });
+    Object.entries(bySource).forEach(([source, srcItems]) => {
+      const header = document.createElement('div');
+      header.className = 'output-line header';
+      header.textContent = `=== ${source} (${srcItems.length}) ===`;
+      out.appendChild(header);
+      srcItems.forEach(item => {
+        const line = document.createElement('div');
+        line.className = 'output-line ' + (item.type === 'whatsapp' ? 'valid' : 'cpf');
+        let text = item.value;
+        if (item.isBusiness) text += ' 🏢';
+        if (item.profileName) text += ` | ${item.profileName}`;
+        if (item.region) text += ` | ${item.region}`;
+        if (item.origin) text += ` | ${item.origin}`;
+        if (item.valid !== undefined) text += item.valid ? ' ✓' : ' ✗';
+        line.textContent = text;
+        out.appendChild(line);
+      });
+    });
+  } else {
+    filtered.forEach(item => {
+      const line = document.createElement('div');
+      line.className = 'output-line ' + (item.type === 'whatsapp' ? 'valid' : 'cpf');
+      let text = item.value;
+      if (item.isBusiness) text += ' 🏢';
+      if (item.profileName) text += ` | ${item.profileName}`;
+      if (item.region) text += ` | ${item.region}`;
+      if (item.origin) text += ` | ${item.origin}`;
+      if (item.valid !== undefined) text += item.valid ? ' ✓' : ' ✗';
+      line.textContent = text;
+      out.appendChild(line);
+    });
+  }
+}
+
+function exportMerge(format) {
+  if (mergeResults.length === 0) { toast('Nenhum resultado para exportar', 'error'); return; }
+
+  const filter = $('#merge-filter').value;
+  const filtered = mergeResults.filter(item => {
+    if (filter === 'all') return true;
+    if (filter === 'whatsapp') return item.type === 'whatsapp';
+    if (filter === 'cpf') return item.type === 'cpf';
+    return true;
+  });
+
+  if (format === 'csv') {
+    const headers = ['value', 'type', 'source'];
+    if (filtered[0]?.ddd) headers.push('ddd', 'region', 'carrier');
+    if (filtered[0]?.isBusiness !== undefined) headers.push('isBusiness', 'profileName', 'jid', 'country');
+    if (filtered[0]?.origin) headers.push('origin');
+    if (filtered[0]?.valid !== undefined) headers.push('valid');
+    
+    const csv = headers.join(',') + '\n' + filtered.map(item => 
+      headers.map(h => `"${item[h] || ''}"`).join(',')
+    ).join('\n');
+    downloadText(csv, `merge_${Date.now()}.csv`, 'text/csv');
+  } else if (format === 'xlsx') {
+    if (typeof XLSX !== 'undefined') {
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet(filtered);
+      XLSX.utils.book_append_sheet(wb, ws, 'Mesclagem');
+      const buf = XLSX.write(wb, {type: 'array', bookType: 'xlsx'});
+      const blob = new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `merge_${Date.now()}.xlsx`; a.click();
+      URL.revokeObjectURL(url);
+      toast('XLSX baixado');
+    } else { exportMerge('csv'); }
+  } else if (format === 'zip') {
+    const files = {};
+    const wa = filtered.filter(i => i.type === 'whatsapp').map(i => i.value);
+    const cpf = filtered.filter(i => i.type === 'cpf').map(i => i.value);
+    const other = filtered.filter(i => !['whatsapp','cpf'].includes(i.type)).map(i => i.value);
+    if (wa.length) files['whatsapp.txt'] = wa.join('\n');
+    if (cpf.length) files['cpf.txt'] = cpf.join('\n');
+    if (other.length) files['outros.txt'] = other.join('\n');
+    files['all.csv'] = 'value,type,source\n' + filtered.map(i => `"${i.value}","${i.type}","${i.source}"`).join('\n');
+    downloadZip(files, `merge_export_${Date.now()}.zip`);
+  } else if (format === 'json') {
+    downloadText(JSON.stringify(filtered, null, 2), `merge_${Date.now()}.json`, 'application/json');
+  }
+}
+
+// Event listeners
+$('#btn-merge').addEventListener('click', () => performMerge(false));
+$('#btn-merge-preview').addEventListener('click', () => performMerge(true));
+$('#btn-clear-merge').addEventListener('click', () => {
+  mergeResults = [];
+  $('#merge-output').innerHTML = '';
+  $('#merge-output').classList.add('empty');
+  $('#merge-stats').innerHTML = '';
+  $('#merge-count').textContent = 'Nenhuma mesclagem realizada';
+  mergeFileData = {headers: [], rows: []};
+  mergeFilePreview.style.display = 'none';
+  mergeFileInput.value = '';
+  $('#merge-source-file').checked = false;
+  mergeFileSection.style.display = 'none';
+  toast('Mesclagem limpa');
+});
+$('#merge-filter').addEventListener('change', () => renderMergeResults(mergeResults));
+$('#btn-merge-copy').addEventListener('click', () => {
+  const lines = $$('#merge-output .output-line').map(el => el.textContent.trim());
+  copyText(lines.join('\n'));
+});
+$('#btn-merge-download-csv').addEventListener('click', () => exportMerge('csv'));
+$('#btn-merge-download-xlsx').addEventListener('click', () => exportMerge('xlsx'));
+$('#btn-merge-download-zip').addEventListener('click', () => exportMerge('zip'));
+
+// Update merge counts when tabs change
+const originalInitTabs = initTabs;
+window.initTabs = function(tabContainerId, panelPrefix) {
+  originalInitTabs(tabContainerId, panelPrefix);
+  // Update counts when switching to merger tab
+  if (tabContainerId === 'wa-tabs') {
+    document.querySelectorAll('#wa-tabs .tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setTimeout(updateMergeSourceCounts, 100);
+      });
+    });
+  }
+  if (tabContainerId === 'cpf-tabs') {
+    document.querySelectorAll('#cpf-tabs .tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setTimeout(updateMergeSourceCounts, 100);
+      });
+    });
+  }
+};
+
+// Re-init tabs to add count updates
+initTabs('wa-tabs', 'panel');
+initTabs('cpf-tabs', 'cpf-panel');
 
 // ==================== DDD & STATE LISTS ====================
 function renderDDDList() {
