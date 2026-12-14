@@ -2132,62 +2132,27 @@ function generateWhatsApp() {
     return digits[getRandomInt(digits.length)];
   }
 
-  // Generate varied number avoiding patterns (repeated, sequential, etc.)
+  // Generate realistic Brazilian mobile number (9 + 8 random digits, no patterns)
   function generateVariedNumber(isMobile, prefix = '', forceNine = true) {
-    let number = '';
-    // First digit - padrão Brasil: 9º dígito = 9
-    number += String(getRandomFirstDigit(isMobile, forceNine));
+    // First digit: 9 for mobile (standard), or 7/8/9 if forceNine=false
+    const firstDigit = isMobile && forceNine ? 9 : getRandomFirstDigit(isMobile, forceNine);
     
-    // Remaining 8 digits - ensure variety
-    const digits = [];
-    let prevDigit = -1;
-    let sameCount = 0;
-    let seqCount = 0;
-    
+    // Generate 8 truly random digits with no patterns
+    let subscriber = String(firstDigit);
     for (let i = 0; i < 8; i++) {
-      let digit;
-      let attempts = 0;
-      do {
-        digit = getRandomDigit();
-        attempts++;
-        
-        // Avoid too many same digits in a row
-        if (digit === prevDigit) sameCount++; else sameCount = 0;
-        if (sameCount >= 3) continue; // Max 3 same in a row
-        
-        // Avoid sequential runs (1234, 4321, etc.)
-        if (i > 0) {
-          const diff = digit - prevDigit;
-          if (diff === 1 || diff === -1) seqCount++; else seqCount = 0;
-          if (seqCount >= 4) continue; // Max 4 sequential
-        }
-        
-        // Avoid patterns like 0000, 1111 in the last 4
-        if (i >= 4) {
-          const last4 = digits.slice(-3).join('') + digit;
-          if (/^(\d)\1{3}$/.test(last4)) continue; // All 4 same
-        }
-        
-        break;
-      } while (attempts < 10);
-      
-      digits.push(digit);
-      prevDigit = digit;
+      subscriber += String(getRandomInt(10));
     }
     
-    number += digits.join('');
-    
-    // Apply prefix if provided
-    if (prefixLen) {
-      number = prefix + number.slice(prefixLen);
-      if (number.length > 9) number = number.slice(0, 9);
-      // Re-validate first digit for mobile
-      if (isMobile && ![7,8,9].includes(parseInt(number[0], 10))) {
-        number = String(getRandomFirstDigit(true, forceNine)) + number.slice(1);
+    // Apply prefix if provided (replaces beginning of subscriber number)
+    if (prefix && prefix.length > 0) {
+      const cleanPrefix = prefix.replace(/\D/g, '').slice(0, 8);
+      if (cleanPrefix.length > 0) {
+        subscriber = cleanPrefix + subscriber.slice(cleanPrefix.length);
+        if (subscriber.length > 9) subscriber = subscriber.slice(0, 9);
       }
     }
     
-    return number;
+    return subscriber;
   }
 
   // Generate per DDD
