@@ -532,7 +532,14 @@
           
           <div class="input-row">
             <div style="flex:1;min-width:200px;">
-              <label class="input-label" style="margin-bottom:4px;">DDDs <span class="hint">Selecione um, vários ou "Todos"</span></label>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                <label class="input-label" style="margin-bottom:0;">DDDs <span class="hint">Selecione um, vários ou "Todos"</span></label>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-ghost" id="btn-ddd-select-all" style="padding:4px 10px;font-size:0.65rem;">Selecionar Todos</button>
+                  <button type="button" class="btn btn-ghost" id="btn-ddd-clear" style="padding:4px 10px;font-size:0.65rem;">Limpar</button>
+                  <button type="button" class="btn btn-ghost" id="btn-ddd-major" style="padding:4px 10px;font-size:0.65rem;">Principais (11,21,31,41,51)</button>
+                </div>
+              </div>
               <select id="gen-ddd" multiple style="min-height:100px;">
                 <option value="all" selected>🌍 TODOS os 67 DDDs brasileiros</option>
                 <optgroup label="📍 Sudeste">
@@ -2022,8 +2029,9 @@ function generateWhatsApp() {
   // Get selected DDDs
   const dddSelect = $('#gen-ddd');
   const selectedOptions = [...dddSelect.selectedOptions].map(o => o.value);
-  const isAllDDDs = selectedOptions.includes('all');
-  const selectedDDDs = isAllDDDs ? Array.from(BR_DDDS).sort((a,b)=>a-b) : selectedOptions.map(v => parseInt(v, 10)).filter(d => BR_DDDS.has(d));
+  const hasAll = selectedOptions.includes('all');
+  const specificDDDs = selectedOptions.filter(v => v !== 'all').map(v => parseInt(v, 10)).filter(d => BR_DDDS.has(d));
+  const selectedDDDs = (hasAll && specificDDDs.length === 0) ? Array.from(BR_DDDS).sort((a,b)=>a-b) : specificDDDs;
   
   if (selectedDDDs.length === 0) { toast('Selecione pelo menos um DDD válido', 'error'); return; }
 
