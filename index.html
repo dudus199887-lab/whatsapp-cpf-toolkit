@@ -683,8 +683,9 @@
         <div class="checkbox-group">
           <label><input type="checkbox" id="gen-with55" checked> Incluir "55" (código país)</label>
           <label><input type="checkbox" id="gen-format" checked> Formatar (XX) 9XXXX-XXXX</label>
-          <label><input type="checkbox" id="gen-onlymobile" checked> Apenas móvel (1º dígito 7, 8 ou 9)</label>
-          <label><input type="checkbox" id="gen-sequential" checked> Sequencial</label>
+          <label><input type="checkbox" id="gen-onlymobile" checked> Apenas móvel (9º dígito = 9)</label>
+          <label><input type="checkbox" id="gen-allow-78" > Permitir 7/8 também (raro)</label>
+          <label><input type="checkbox" id="gen-sequential" > Sequencial</label>
           <label><input type="checkbox" id="gen-unique" checked> Garantir únicos (entre todos DDDs)</label>
           <label><input type="checkbox" id="gen-per-ddd" checked> Distribuir igualmente por DDD selecionado</label>
         </div>
@@ -2086,6 +2087,8 @@ function generateWhatsApp() {
   const prefix = $('#gen-prefix').value.replace(/\D/g, '').slice(0,5);
   const with55 = $('#gen-with55').checked;
   const onlyMobile = $('#gen-onlymobile').checked;
+  const allow78 = $('#gen-allow-78').checked;
+  const forceNine = onlyMobile && !allow78; // Se só móvel e não permite 7/8, força 9
   const sequential = $('#gen-sequential').checked;
   const unique = $('#gen-unique').checked;
   const perDDD = $('#gen-per-ddd').checked;
@@ -2123,16 +2126,17 @@ function generateWhatsApp() {
   function getRandomDigit() {
     return getRandomInt(10);
   }
-  function getRandomFirstDigit(isMobile) {
+  function getRandomFirstDigit(isMobile, forceNine = true) {
+    if (isMobile && forceNine) return 9; // Padrão brasileiro: 9º dígito = 9
     const digits = isMobile ? [7, 8, 9] : [2,3,4,5,6,7,8,9];
     return digits[getRandomInt(digits.length)];
   }
 
   // Generate varied number avoiding patterns (repeated, sequential, etc.)
-  function generateVariedNumber(isMobile, prefix = '') {
+  function generateVariedNumber(isMobile, prefix = '', forceNine = true) {
     let number = '';
-    // First digit
-    number += String(getRandomFirstDigit(isMobile));
+    // First digit - padrão Brasil: 9º dígito = 9
+    number += String(getRandomFirstDigit(isMobile, forceNine));
     
     // Remaining 8 digits - ensure variety
     const digits = [];
@@ -2179,7 +2183,7 @@ function generateWhatsApp() {
       if (number.length > 9) number = number.slice(0, 9);
       // Re-validate first digit for mobile
       if (isMobile && ![7,8,9].includes(parseInt(number[0], 10))) {
-        number = String(getRandomFirstDigit(true)) + number.slice(1);
+        number = String(getRandomFirstDigit(true, forceNine)) + number.slice(1);
       }
     }
     
@@ -2197,18 +2201,18 @@ function generateWhatsApp() {
       
       if (sequential) {
         // Sequential mode for testing
-        number = String(getRandomFirstDigit(onlyMobile)) + String(counter).padStart(8, '0');
+        number = String(getRandomFirstDigit(onlyMobile, true)) + String(counter).padStart(8, '0');
         counter++;
       } else {
         // Varied random mode
-        number = generateVariedNumber(onlyMobile, prefix);
+        number = generateVariedNumber(onlyMobile, prefix, forceNine);
       }
 
       if (prefixLen && !sequential) {
         number = prefix + number.slice(prefixLen);
         if (number.length > 9) number = number.slice(0, 9);
         if (onlyMobile && ![7,8,9].includes(parseInt(number[0], 10))) {
-          number = String(getRandomFirstDigit(true)) + number.slice(1);
+          number = String(getRandomFirstDigit(true, forceNine)) + number.slice(1);
         }
       }
 
