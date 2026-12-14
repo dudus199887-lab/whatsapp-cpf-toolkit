@@ -1195,7 +1195,11 @@ function generateCPFs() {
     <span class="stat success">Válidos: <strong>${validTotal}</strong></span>
     ${invalidTotal ? `<span class="stat danger">Inválidos: <strong>${invalidTotal}</strong></span>` : ''}
     <span class="stat info">Total: <strong>${results.length}</strong></span>
-    ${stateDigit !== null ? `<span class="stat warning">Origem: <strong>${STATE_NAMES[Object.keys(CPF_STATES).find(k => CPF_STATES[k].includes(Object.keys(STATE_NAMES).find(s => STATE_NAMES[s] === Object.values(STATE_NAMES).find(v => v === STATE_NAMES[Object.keys(CPF_STATES).find(k => CPF_STATES[k].includes(stateDigit)))])])]}</strong></span>` : ''}
+    ${stateDigit !== null ? (() => {
+      const stateKey = Object.keys(CPF_STATES).find(k => CPF_STATES[k].includes(stateDigit.toString()));
+      const stateName = stateKey ? STATE_NAMES[stateKey] : '';
+      return `<span class="stat warning">Origem: <strong>${stateName}</strong></span>`;
+    })() : ''}
   `;
   $('#cpf-count').innerHTML = `Exibindo <strong>${results.length}</strong> CPFs (${validTotal} válidos${invalidTotal ? `, ${invalidTotal} inválidos` : ''})`;
   toast(`Gerados ${validTotal} CPFs válidos${invalidTotal ? ` + ${invalidTotal} inválidos` : ''}`);
