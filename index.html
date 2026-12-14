@@ -2890,6 +2890,7 @@ async function performMerge(previewOnly = false) {
   const outputFormat = $('#merge-output-format').value;
 
   const items = collectMergeData();
+  console.log('Merge: items collected', items.length, items.slice(0,3).map(i=>({type:i.type, value:i.value, source:i.source})));
   if (items.length === 0) { toast('Nenhuma fonte selecionada ou sem dados', 'error'); return; }
 
   const progressWrap = $('#merge-progress');
@@ -2909,15 +2910,20 @@ async function performMerge(previewOnly = false) {
 
     // Parse if it's a phone number
     if (item.type === 'whatsapp' || item.type === 'file') {
-      parsed = parsePhoneNumber(phone);
-      if (parsed && parsed.valid) {
-        phone = formatOutput(parsed, unifyFormat ? 'international' : 'e164', false);
+      try {
+        parsed = parsePhoneNumber(phone);
+        console.log('Merge parse:', phone, '->', parsed);
+        if (parsed && parsed.valid) {
+          phone = formatOutput(parsed, unifyFormat ? 'international' : 'e164', false);
+        }
+      } catch (e) {
+        console.error('Merge parse error:', e, phone);
       }
     }
 
     // Filters
-    if (onlyMobile && parsed && !parsed.isMobile) continue;
-    if (parsed && !parsed.valid && item.type !== 'cpf') continue;
+    if (onlyMobile && parsed && !parsed.isMobile) { console.log('Filtered: not mobile', phone); continue; }
+    if (parsed && !parsed.valid && item.type !== 'cpf') { console.log('Filtered: invalid', phone); continue; }
 
     // Dedupe
     const dedupeKey = item.type === 'cpf' ? item.value.replace(/\D/g, '') : (parsed ? parsed.e164 : phone);
