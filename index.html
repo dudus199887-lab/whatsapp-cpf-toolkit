@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp & CPF Toolkit Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f14;
+    --bg-elev: #111820;
+    --bg-card: #151d28;
+    --border: #243040;
+    --border-bright: #304058;
+    --fg: #e8edf5;
+    --fg-dim: #9aa7b8;
+    --muted: #6b7a90;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-glow: rgba(59,130,246,0.35);
+    --success: #10b981;
+    --success-glow: rgba(16,185,129,0.3);
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --danger-glow: rgba(239,68,68,0.3);
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-ui: 'Inter', system-ui, sans-serif;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+    --shadow-lg: 0 20px 50px -15px rgba(0,0,0,0.6);
+    --transition: 150ms ease;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 14px; }
+  @media (max-width: 768px) { html { font-size: 13px; } }
+  body {
+    font-family: var(--font-ui);
+    background: var(--bg);
+    color: var(--fg);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(59,130,246,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(16,185,129,0.05) 0%, transparent 60%);
+  }
+  .app { position: relative; z-index: 1; max-width: 1300px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { text-align: center; margin-bottom: 36px; padding: 0 8px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(16,185,129,0.1));
+    border: 1px solid var(--border-bright);
+    padding: 6px 14px; border-radius: 100px; font-size: 0.7rem; font-weight: 600;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+  .badge::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  h1 { font-family: var(--font-ui); font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 50%, var(--success) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .subtitle { color: var(--fg-dim); margin-top: 10px; font-size: 0.95rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .grid { display: grid; gap: 22px; }
+  @media (min-width: 1024px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1280px) { .grid { grid-template-columns: 1.1fr 0.9fr; } }
+  .card {
+    background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-elev) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--success)); opacity: 0.6; }
+  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+  .card-title { display: flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 600; }
+  .card-title svg { flex-shrink: 0; }
+  .card-title .icon-bg { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--accent), #8b5cf6); }
+  .card-title .icon-bg svg { width: 18px; height: 18px; color: var(--bg); }
+  .tabs { display: flex; gap: 4px; background: var(--bg); border-radius: var(--radius-sm); padding: 4px; border: 1px solid var(--border); }
+  .tab {
+    background: transparent; border: none; color: var(--muted); padding: 8px 16px; border-radius: 6px;
+    font-family: var(--font-ui); font-size: 0.78rem; font-weight: 500; cursor: pointer;
+    transition: all var(--transition); white-space: nowrap;
+  }
+  .tab:hover:not(.active) { color: var(--fg); background: var(--bg-elev); }
+  .tab.active { color: var(--accent); background: rgba(59,130,246,0.12); box-shadow: 0 2px 8px -2px var(--accent-glow); }
+  .tab-panel { display: none; animation: fadeUp 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* Inputs */
+  .input-group { margin-bottom: 18px; }
+  .input-label { display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; font-weight: 600; color: var(--fg-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .input-label .hint { font-weight: 400; color: var(--muted); text-transform: none; font-size: 0.68rem; }
+  textarea, input[type="text"], input[type="number"], select {
+    width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 12px 14px; color: var(--fg); font-family: var(--font-mono); font-size: 0.82rem;
+    transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  }
+  textarea { min-height: 160px; resize: vertical; line-height: 1.7; }
+  textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); background: var(--bg-elev); }
+  textarea::placeholder, input::placeholder { color: var(--muted); }
+  select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7a90' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 40px; }
+  .input-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .input-row > * { flex: 1; min-width: 120px; }
+  .checkbox-group { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 14px 0; }
+  .checkbox-group label { display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: var(--fg); cursor: pointer; }
+  .checkbox-group input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); border: 1px solid var(--border-bright); border-radius: 4px; cursor: pointer; flex-shrink: 0; }
+  .checkbox-group input[type="checkbox"]:focus { outline: none; box-shadow: 0 0 0 2px var(--accent-glow); }
+
+  /* Buttons */
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: none; border-radius: var(--radius-sm); padding: 11px 20px;
+    font-family: var(--font-ui); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    transition: all var(--transition); white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #2563eb); color: white; box-shadow: 0 4px 14px -4px var(--accent-glow); }
+  .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, var(--accent-hover), #3b82f6); box-shadow: 0 6px 20px -4px var(--accent-glow); }
+  .btn-success { background: linear-gradient(135deg, var(--success), #059669); color: white; box-shadow: 0 4px 14px -4px var(--success-glow); }
+  .btn-success:hover:not(:disabled) { box-shadow: 0 6px 20px -4px var(--success-glow); }
+  .btn-secondary { background: var(--bg); color: var(--fg); border: 1px solid var(--border); }
+  .btn-secondary:hover:not(:disabled) { background: var(--bg-elev); border-color: var(--border-bright); }
+  .btn-danger { background: linear-gradient(135deg, var(--danger), #dc2626); color: white; box-shadow: 0 4px 14px -4px var(--danger-glow); }
+  .btn-danger:hover:not(:disabled) { box-shadow: 0 6px 20px -4px var(--danger-glow); }
+  .btn-ghost { background: transparent; color: var(--fg-dim); border: 1px solid transparent; }
+  .btn-ghost:hover:not(:disabled) { color: var(--fg); background: var(--bg-elev); }
+
+  /* Stats */
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .stat { display: inline-flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--border); padding: 7px 14px; border-radius: 100px; font-size: 0.7rem; color: var(--fg-dim); }
+  .stat strong { color: var(--fg); font-size: 0.8rem; font-family: var(--font-mono); }
+  .stat.success { border-color: rgba(16,185,129,0.4); color: var(--success); }
+  .stat.danger { border-color: rgba(239,68,68,0.4); color: var(--danger); }
+  .stat.warning { border-color: rgba(245,158,11,0.4); color: var(--warning); }
+  .stat.info { border-color: rgba(59,130,246,0.4); color: var(--accent); }
+
+  /* Output */
+  .output-wrap { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+  .output-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--bg-elev); border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 8px; }
+  .output-toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .output-toolbar-right { display: flex; align-items: center; gap: 8px; }
+  .output-count { font-size: 0.7rem; color: var(--muted); font-family: var(--font-mono); }
+  .output-count strong { color: var(--fg); }
+  .format-select { padding: 6px 28px 6px 10px; font-size: 0.7rem; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--fg); font-family: var(--font-ui); cursor: pointer; }
+  .output-area { min-height: 220px; max-height: 420px; overflow: auto; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.8; }
+  .output-area.empty { min-height: 180px; display: flex; align-items: center; justify-content: center; }
+  .output-area.empty::before { content: attr(data-placeholder); color: var(--muted); pointer-events: none; }
+  .output-line { padding: 5px 14px; border-bottom: 1px solid var(--border); white-space: pre-wrap; word-break: break-all; transition: background var(--transition); }
+  .output-line:last-child { border-bottom: none; }
+  .output-line:hover { background: rgba(59,130,246,0.04); }
+  .output-line.valid { color: var(--success); }
+  .output-line.invalid { color: var(--danger); opacity: 0.7; }
+  .output-line.header { background: rgba(59,130,246,0.08); color: var(--accent); font-weight: 600; border-top: 2px solid var(--accent); }
+  .output-line.cpf { color: var(--warning); }
+  .output-line .meta { color: var(--muted); font-size: 0.7rem; margin-left: 10px; font-family: var(--font-ui); }
+
+  /* CPF List specific */
+  .cpf-list .output-line { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 14px; }
+  .cpf-list .cpf-main { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+  .cpf-list .cpf-value { font-family: var(--font-mono); font-size: 0.82rem; }
+  .cpf-list .cpf-badge { font-size: 0.62rem; font-weight: 600; padding: 2px 8px; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .cpf-list .cpf-badge.valid { background: rgba(16,185,129,0.15); color: var(--success); border: 1px solid rgba(16,185,129,0.3); }
+  .cpf-list .cpf-badge.invalid { background: rgba(239,68,68,0.15); color: var(--danger); border: 1px solid rgba(239,68,68,0.3); }
+  .cpf-list .cpf-origin { font-size: 0.65rem; color: var(--muted); font-family: var(--font-ui); white-space: nowrap; }
+
+  /* Toast */
+  .toast { position: fixed; bottom: 24px; right: 24px; z-index: 1000; display: flex; align-items: center; gap: 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 20px; box-shadow: var(--shadow-lg); transform: translateY(100px); opacity: 0; transition: all 0.25s ease; max-width: 380px; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { border-left: 4px solid var(--success); }
+  .toast.error { border-left: 4px solid var(--danger); }
+  .toast.warning { border-left: 4px solid var(--warning); }
+  .toast-icon { width: 20px; height: 20px; flex-shrink: 0; }
+  .toast-message { font-size: 0.8rem; line-height: 1.4; }
+
+  /* Footer */
+  footer { margin-top: 48px; text-align: center; padding: 20px; color: var(--muted); font-size: 0.7rem; border-top: 1px solid var(--border); }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  /* DDD Reference */
+  .ddd-ref { font-size: 0.65rem; color: var(--muted); line-height: 1.8; max-height: 120px; overflow: auto; background: var(--bg); padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-family: var(--font-mono); }
+  .ddd-ref strong { color: var(--fg-dim); }
+
+  /* State select for CPF */
+  .state-option { padding: 2px 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <span class="badge">Offline • Privado • Sem Limites</span>
+    <h1>WhatsApp <span style="color:var(--accent)">&amp;</span> CPF Toolkit Pro</h1>
+    <p class="subtitle">Validador offline estilo libphonenumber + Gerador CPF com códigos regionais — 100% no navegador, zero dados saem da sua máquina</p>
+  </header>
+
+  <div class="grid">
+    <!-- WHATSAPP CARD -->
+    <section class="card" id="wa-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+          <span>Validador &amp; Limpador WhatsApp</span>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" id="wa-tabs">
+        <button class="tab active" role="tab" data-tab="cleaner">🧹 Limpar &amp; Validar</button>
+        <button class="tab" role="tab" data-tab="generator">🎲 Gerar Números</button>
+        <button class="tab" role="tab" data-tab="analyzer">📊 Analisar Lista</button>
+      </div>
+
+      <!-- ABA LIMPADOR -->
+      <div class="tab-panel active" id="panel-cleaner" role="tabpanel">
+        <div class="input-group">
+          <div class="input-label">Números (um por linha, vírgula, ponto-e-vírgula ou coluna copiada do Excel) <span class="hint">Suporta +55, (DDD), 9º dígito, espaços</span></div>
+          <textarea id="wa-input" placeholder="+55 11 99999-9999
+(11) 98888-7777
+5511977776666
+11966665555
++55 21 95555-4444
+21 94444-3333
+invalid-number
+1199999999"></textarea>
+        </div>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="opt-remove55" checked> Remover "55" (código país BR)</label>
+          <label><input type="checkbox" id="opt-onlyvalid" checked> Apenas válidos (DDD real + 9 dígitos)</label>
+          <label><input type="checkbox" id="opt-onlymobile" checked> Só celular (9º dígito = 9)</label>
+          <label><input type="checkbox" id="opt-dedupe" checked> Remover duplicados</label>
+          <label><input type="checkbox" id="opt-sort" checked> Ordenar por DDD</label>
+          <label><input type="checkbox" id="opt-enrich" checked> Enriquecer (região, operadora estimada)</label>
+        </div>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="opt-blocks" checked> Separar em blocos</label>
+          <label>Tamanho: <input type="number" id="block-size" value="100" min="1" max="50000" style="width:70px;padding:4px 8px;border-radius:4px;border:1px solid var(--border);background:var(--bg);color:var(--fg);font-family:var(--font-mono);font-size:0.75rem;"></label>
+          <label><input type="checkbox" id="opt-headers" checked> Cabeçalhos nos blocos</label>
+        </div>
+
+        <div class="input-row">
+          <select id="output-format">
+            <option value="e164">E.164 (5511999999999)</option>
+            <option value="international" selected>Internacional (+55 11 99999-9999)</option>
+            <option value="national">Nacional (11 99999-9999)</option>
+            <option value="compact">Compacto (11999999999)</option>
+            <option value="uri">URI WhatsApp (https://wa.me/5511999999999)</option>
+            <option value="csv">CSV (DDD,Número,Tipo,Região,Operadora)</option>
+            <option value="json">JSON estruturado</option>
+          </select>
+          <select id="default-country" style="width:140px;">
+            <option value="BR" selected>Brasil (BR)</option>
+            <option value="US">EUA (US)</option>
+            <option value="PT">Portugal (PT)</option>
+            <option value="AR">Argentina (AR)</option>
+            <option value="MX">México (MX)</option>
+            <option value="CO">Colômbia (CO)</option>
+            <option value="CL">Chile (CL)</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-process" class="btn btn-success">Processar Lista</button>
+          <button id="btn-clear-wa" class="btn btn-secondary">Limpar Tudo</button>
+          <button id="btn-copy-all" class="btn btn-secondary">Copiar Resultado</button>
+          <button id="btn-download" class="btn btn-secondary">Baixar .txt</button>
+          <button id="btn-download-csv" class="btn btn-secondary">Baixar .csv</button>
+          <button id="btn-download-json" class="btn btn-secondary">Baixar .json</button>
+        </div>
+
+        <div class="stats" id="wa-stats"></div>
+
+        <div class="output-wrap">
+          <div class="output-toolbar">
+            <div class="output-toolbar-left">
+              <span class="output-count" id="wa-count">Nenhum resultado</span>
+              <select class="format-select" id="wa-filter">
+                <option value="all">Todos</option>
+                <option value="valid">✓ Válidos</option>
+                <option value="mobile">📱 Celulares</option>
+                <option value="landline">📞 Fixos</option>
+                <option value="invalid">✗ Inválidos</option>
+              </select>
+            </div>
+            <div class="output-toolbar-right">
+              <button class="btn btn-ghost" id="btn-select-all" style="padding:6px 12px;font-size:0.68rem;">Selecionar Tudo</button>
+            </div>
+          </div>
+          <div class="output-area empty" id="wa-output" data-placeholder="Cole números acima e clique em Processar…"></div>
+        </div>
+      </div>
+
+      <!-- ABA GERADOR -->
+      <div class="tab-panel" id="panel-generator" role="tabpanel">
+        <div class="input-group">
+          <div class="input-label">Configuração do Gerador</div>
+          <div class="input-row">
+            <div style="flex:0 0 100px;">
+              <label class="input-label" style="margin-bottom:4px;">DDD</label>
+              <input type="number" id="gen-ddd" placeholder="11" min="11" max="99" value="11">
+            </div>
+            <div style="flex:0 0 100px;">
+              <label class="input-label" style="margin-bottom:4px;">Quantidade</label>
+              <input type="number" id="gen-qty" placeholder="50" min="1" max="100000" value="50">
+            </div>
+            <div style="flex:1;min-width:140px;">
+              <label class="input-label" style="margin-bottom:4px;">Prefixo fixo (opcional)</label>
+              <input type="text" id="gen-prefix" placeholder="Ex: 99999 (5 primeiros dígitos)">
+            </div>
+          </div>
+        </div>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="gen-with55" checked> Incluir "55"</label>
+          <label><input type="checkbox" id="gen-format" checked> Formatar (XX) XXXXX-XXXX</label>
+          <label><input type="checkbox" id="gen-onlymobile" checked> Apenas celular (9º dígito = 9)</label>
+          <label><input type="checkbox" id="gen-sequential" checked> Sequencial (não aleatório)</label>
+          <label><input type="checkbox" id="gen-unique" checked> Garantir únicos</label>
+        </div>
+
+        <div class="input-row">
+          <select id="gen-output-format">
+            <option value="international" selected>Internacional (+55 11 99999-9999)</option>
+            <option value="e164">E.164 (5511999999999)</option>
+            <option value="national">Nacional (11 99999-9999)</option>
+            <option value="compact">Compacto (11999999999)</option>
+            <option value="uri">URI WhatsApp</option>
+            <option value="csv">CSV</option>
+            <option value="json">JSON</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-generate" class="btn btn-success">Gerar Números</button>
+          <button id="btn-clear-gen" class="btn btn-secondary">Limpar</button>
+        </div>
+
+        <div class="stats" id="gen-stats"></div>
+
+        <div class="output-wrap">
+          <div class="output-toolbar">
+            <div class="output-toolbar-left">
+              <span class="output-count" id="gen-count">Nenhum número gerado</span>
+            </div>
+          </div>
+          <div class="output-area empty" id="gen-output" data-placeholder="Números gerados aparecerão aqui…"></div>
+        </div>
+      </div>
+
+      <!-- ABA ANALISADOR -->
+      <div class="tab-panel" id="panel-analyzer" role="tabpanel">
+        <div class="input-group">
+          <div class="input-label">Cole uma lista para análise estatística</div>
+          <textarea id="analyzer-input" placeholder="Cole aqui sua lista de números para ver distribuição por DDD, tipo, operadora estimada, etc."></textarea>
+        </div>
+        <div class="btn-row">
+          <button id="btn-analyze" class="btn btn-primary">Analisar</button>
+          <button id="btn-clear-analyzer" class="btn btn-secondary">Limpar</button>
+        </div>
+        <div class="output-wrap">
+          <div class="output-area empty" id="analyzer-output" data-placeholder="Estatísticas aparecerão aqui…"></div>
+        </div>
+      </div>
+
+      <!-- DDD Reference -->
+      <details style="margin-top:20px;">
+        <summary style="cursor:pointer;color:var(--fg-dim);font-size:0.75rem;font-weight:600;">📋 DDDs Brasileiros Válidos (clique para ver)</summary>
+        <div class="ddd-ref" id="ddd-list"></div>
+      </details>
+    </section>
+
+    <!-- CPF CARD -->
+    <section class="card" id="cpf-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon-bg" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M6 8h12M6 12h12M6 16h8"></path></svg></div>
+          <span>Gerador &amp; Validador CPF</span>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" id="cpf-tabs">
+        <button class="tab active" role="tab" data-tab="generator">🎲 Gerar CPFs</button>
+        <button class="tab" role="tab" data-tab="validator">✓ Validar CPFs</button>
+        <button class="tab" role="tab" data-tab="bulk">📦 Lote &amp; Export</button>
+      </div>
+
+      <!-- ABA GERADOR CPF -->
+      <div class="tab-panel active" id="cpf-panel-generator" role="tabpanel">
+        <div class="input-group">
+          <div class="input-label">Quantidade de CPFs válidos</div>
+          <div class="input-row">
+            <input type="number" id="cpf-qty" min="1" max="50000" value="20" style="width:100px;">
+            <select id="cpf-format">
+              <option value="formatted">Formatado (123.456.789-01)</option>
+              <option value="raw">Apenas números (12345678901)</option>
+              <option value="both">Ambos (12345678901 | 123.456.789-01)</option>
+              <option value="csv">CSV (número,formatado,origem,valido)</option>
+              <option value="json">JSON</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">Estado/Região de origem (9º dígito) <span class="hint">O 9º dígito do CPF indica a região fiscal de emissão</span></div>
+          <select id="cpf-state">
+            <option value="random" selected>Aleatório (qualquer estado)</option>
+            <option value="RS">Rio Grande do Sul (9º dígito: 0)</option>
+            <option value="DF_GO_MT_MS_TO">DF, GO, MT, MS, TO (9º dígito: 1)</option>
+            <option value="AC_AM_AP_PA_RO_RR">AC, AM, AP, PA, RO, RR (9º dígito: 2)</option>
+            <option value="CE_MA_PI">CE, MA, PI (9º dígito: 3)</option>
+            <option value="PB_PE_AL_RN">PB, PE, AL, RN (9º dígito: 4)</option>
+            <option value="BA_SE">BA, SE (9º dígito: 5)</option>
+            <option value="MG">Minas Gerais (9º dígito: 6)</option>
+            <option value="ES_RJ">ES, RJ (9º dígito: 7)</option>
+            <option value="SP">São Paulo (9º dígito: 8)</option>
+            <option value="PR_SC">PR, SC (9º dígito: 9)</option>
+          </select>
+        </div>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="cpf-unique" checked> Garantir únicos</label>
+          <label><input type="checkbox" id="cpf-invalid"> Incluir inválidos (para testes)</label>
+          <label>% Inválidos: <input type="number" id="cpf-invalid-pct" min="0" max="50" value="10" style="width:55px;padding:4px 8px;border-radius:4px;border:1px solid var(--border);background:var(--bg);color:var(--fg);font-family:var(--font-mono);font-size:0.75rem;"></label>
+          <label><input type="checkbox" id="cpf-sequential"> Sequencial (não aleatório)</label>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-cpf-gen" class="btn btn-success">Gerar CPFs</button>
+          <button id="btn-cpf-clear" class="btn btn-secondary">Limpar</button>
+          <button id="btn-cpf-copy" class="btn btn-secondary">Copiar</button>
+          <button id="btn-cpf-download" class="btn btn-secondary">Baixar .txt</button>
+          <button id="btn-cpf-download-csv" class="btn btn-secondary">Baixar .csv</button>
+          <button id="btn-cpf-download-json" class="btn btn-secondary">Baixar .json</button>
+        </div>
+
+        <div class="stats" id="cpf-stats"></div>
+
+        <div class="output-wrap">
+          <div class="output-toolbar">
+            <div class="output-toolbar-left">
+              <span class="output-count" id="cpf-count">Nenhum CPF gerado</span>
+              <select class="format-select" id="cpf-filter">
+                <option value="all">Todos</option>
+                <option value="valid">✓ Válidos</option>
+                <option value="invalid">✗ Inválidos</option>
+              </select>
+            </div>
+          </div>
+          <div class="output-area empty cpf-list" id="cpf-output" data-placeholder="CPFs gerados aparecerão aqui…"></div>
+        </div>
+      </div>
+
+      <!-- ABA VALIDADOR CPF -->
+      <div class="tab-panel" id="cpf-panel-validator" role="tabpanel">
+        <div class="input-group">
+          <div class="input-label">CPFs para validar (um por linha ou colados)</div>
+          <textarea id="cpf-validate-input" placeholder="123.456.789-09
+98765432100
+111.111.111-11
+529.982.247-25"></textarea>
+        </div>
+        <div class="btn-row">
+          <button id="btn-cpf-validate" class="btn btn-primary">Validar</button>
+          <button id="btn-cpf-validate-clear" class="btn btn-secondary">Limpar</button>
+        </div>
+        <div class="output-wrap">
+          <div class="output-area empty" id="cpf-validate-output" data-placeholder="Resultado da validação…"></div>
+        </div>
+      </div>
+
+      <!-- ABA LOTE CPF -->
+      <div class="tab-panel" id="cpf-panel-bulk" role="tabpanel">
+        <div class="input-group">
+          <div class="input-label">Geração em lote grande com export direto</div>
+          <div class="input-row">
+            <input type="number" id="cpf-bulk-qty" min="100" max="100000" value="1000" style="width:120px;">
+            <select id="cpf-bulk-format">
+              <option value="csv">CSV (ideal para Excel/planilhas)</option>
+              <option value="json">JSON</option>
+              <option value="sql">SQL INSERT</option>
+              <option value="txt">TXT (um por linha)</option>
+            </select>
+          </div>
+        </div>
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="cpf-bulk-unique" checked> Únicos</label>
+          <label><input type="checkbox" id="cpf-bulk-header" checked> Cabeçalho no CSV</label>
+          <label><input type="checkbox" id="cpf-bulk-origin"> Incluir coluna de origem/estado</label>
+        </div>
+        <div class="btn-row">
+          <button id="btn-cpf-bulk-gen" class="btn btn-success">Gerar &amp; Baixar</button>
+        </div>
+        <div class="output-area empty" id="cpf-bulk-output" data-placeholder="Arquivo será baixado automaticamente…"></div>
+      </div>
+
+      <!-- Referência estados -->
+      <details style="margin-top:20px;">
+        <summary style="cursor:pointer;color:var(--fg-dim);font-size:0.75rem;font-weight:600;">🗺️ Códigos Regionais do CPF (9º dígito)</summary>
+        <div class="ddd-ref" id="cpf-state-list"></div>
+      </details>
+    </section>
+  </div>
+
+  <footer>
+    <p>Algoritmo CPF: Módulo 11 oficial (DV1 ×10→2, DV2 ×11→2) | WhatsApp: Validação baseada em libphonenumber (DDDs BR, 9º dígito móvel, formato E.164)</p>
+    <p>Funciona 100% offline • Nenhum dado sai do navegador • <a href="#" id="copy-link">Compartilhar ferramenta</a></p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="alert" aria-live="polite">
+  <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+  <span class="toast-message"></span>
+</div>
+
+<script>
+// ==================== CONSTANTS & DATA ====================
+const BR_DDDS = new Set([
+  11,12,13,14,15,16,17,18,19, 21,22,24, 27,28, 31,32,33,34,35,37,38,
+  41,42,43,44,45,46, 47,48,49, 51,53,54,55, 61, 62,63,64, 65,66,67,
+  68,69, 71,73,74,75,77,79, 81,82,83,84,85,86,87,88,89, 91,92,93,94,95,96,97,98,99
+]);
+
+const DDD_INFO = {
+  11: {reg:"São Paulo (Capital/Grande SP)", op:"Vivo/Claro/TIM/Oi"}, 12: {reg:"São Paulo (Vale do Paraíba)", op:"Vivo/Claro/TIM"},
+  13: {reg:"São Paulo (Baixada Santista)", op:"Vivo/Claro/TIM"}, 14: {reg:"São Paulo (Bauru/Marília)", op:"Vivo/Claro/TIM"},
+  15: {reg:"São Paulo (Sorocaba/Itapetininga)", op:"Vivo/Claro/TIM"}, 16: {reg:"São Paulo (Ribeirão Preto)", op:"Vivo/Claro/TIM"},
+  17: {reg:"São Paulo (São José do Rio Preto)", op:"Vivo/Claro/TIM"}, 18: {reg:"São Paulo (Presidente Prudente)", op:"Vivo/Claro/TIM"},
+  19: {reg:"São Paulo (Campinas/Piracicaba)", op:"Vivo/Claro/TIM"}, 21: {reg:"Rio de Janeiro (Capital/Grande RJ)", op:"Vivo/Claro/TIM/Oi"},
+  22: {reg:"Rio de Janeiro (Norte/Noroeste)", op:"Vivo/Claro/TIM"}, 24: {reg:"Rio de Janeiro (Volta Redonda)", op:"Vivo/Claro/TIM"},
+  27: {reg:"Espírito Santo", op:"Vivo/Claro/TIM"}, 28: {reg:"Espírito Santo (Sul)", op:"Vivo/Claro/TIM"},
+  31: {reg:"Minas Gerais (BH/Região Metrop.)", op:"Vivo/Claro/TIM/Oi"}, 32: {reg:"Minas Gerais (Juiz de Fora/Zona da Mata)", op:"Vivo/Claro/TIM"},
+  33: {reg:"Minas Gerais (Gov. Valadares/Leste)", op:"Vivo/Claro/TIM"}, 34: {reg:"Minas Gerais (Uberlândia/Triângulo)", op:"Vivo/Claro/TIM"},
+  35: {reg:"Minas Gerais (Poços de Caldas/Sul)", op:"Vivo/Claro/TIM"}, 37: {reg:"Minas Gerais (Divinópolis/Centro-Oeste)", op:"Vivo/Claro/TIM"},
+  38: {reg:"Minas Gerais (Montes Claros/Norte)", op:"Vivo/Claro/TIM"}, 41: {reg:"Paraná (Curitiba/Região Metrop.)", op:"Vivo/Claro/TIM/Oi"},
+  42: {reg:"Paraná (Ponta Grossa/Campos Gerais)", op:"Vivo/Claro/TIM"}, 43: {reg:"Paraná (Londrina/Norte)", op:"Vivo/Claro/TIM"},
+  44: {reg:"Paraná (Maringá/Noroeste)", op:"Vivo/Claro/TIM"}, 45: {reg:"Paraná (Foz do Iguaçu/Oeste)", op:"Vivo/Claro/TIM"},
+  46: {reg:"Paraná (Sudoeste)", op:"Vivo/Claro/TIM"}, 47: {reg:"Santa Catarina (Joinville/Vale do Itajaí)", op:"Vivo/Claro/TIM"},
+  48: {reg:"Santa Catarina (Florianópolis/Grande FLN)", op:"Vivo/Claro/TIM"}, 49: {reg:"Santa Catarina (Oeste/Serra)", op:"Vivo/Claro/TIM"},
+  51: {reg:"Rio Grande do Sul (POA/Região Metrop.)", op:"Vivo/Claro/TIM/Oi"}, 53: {reg:"Rio Grande do Sul (Pelotas/Sul)", op:"Vivo/Claro/TIM"},
+  54: {reg:"Rio Grande do Sul (Caxias do Sul/Serra)", op:"Vivo/Claro/TIM"}, 55: {reg:"Rio Grande do Sul (Santa Maria/Centro)", op:"Vivo/Claro/TIM"},
+  61: {reg:"Distrito Federal (Brasília)", op:"Vivo/Claro/TIM/Oi"}, 62: {reg:"Goiânia/Região Metrop. (GO)", op:"Vivo/Claro/TIM"},
+  63: {reg:"Tocantins", op:"Vivo/Claro/TIM"}, 64: {reg:"Goiás (Interior Norte)", op:"Vivo/Claro/TIM"},
+  65: {reg:"Mato Grosso (Cuiabá)", op:"Vivo/Claro/TIM"}, 66: {reg:"Mato Grosso (Interior)", op:"Vivo/Claro/TIM"},
+  67: {reg:"Mato Grosso do Sul", op:"Vivo/Claro/TIM"}, 68: {reg:"Acre", op:"Vivo/Claro/TIM"},
+  69: {reg:"Rondônia", op:"Vivo/Claro/TIM"}, 71: {reg:"Bahia (Salvador/Região Metrop.)", op:"Vivo/Claro/TIM/Oi"},
+  73: {reg:"Bahia (Sul/Ilhéus)", op:"Vivo/Claro/TIM"}, 74: {reg:"Bahia (Norte/Juazeiro)", op:"Vivo/Claro/TIM"},
+  75: {reg:"Bahia (Feira de Santana)", op:"Vivo/Claro/TIM"}, 77: {reg:"Bahia (Oeste/Barreiras)", op:"Vivo/Claro/TIM"},
+  79: {reg:"Sergipe", op:"Vivo/Claro/TIM"}, 81: {reg:"Pernambuco (Recife/Região Metrop.)", op:"Vivo/Claro/TIM/Oi"},
+  82: {reg:"Alagoas", op:"Vivo/Claro/TIM"}, 83: {reg:"Paraíba", op:"Vivo/Claro/TIM"}, 84: {reg:"Rio Grande do Norte", op:"Vivo/Claro/TIM"},
+  85: {reg:"Ceará (Fortaleza/Região Metrop.)", op:"Vivo/Claro/TIM/Oi"}, 86: {reg:"Piauí", op:"Vivo/Claro/TIM"},
+  87: {reg:"Pernambuco (Interior)", op:"Vivo/Claro/TIM"}, 88: {reg:"Ceará (Interior)", op:"Vivo/Claro/TIM"},
+  89: {reg:"Piauí (Interior)", op:"Vivo/Claro/TIM"}, 91: {reg:"Pará (Belém/Região Metrop.)", op:"Vivo/Claro/TIM/Oi"},
+  92: {reg:"Amazonas (Manaus)", op:"Vivo/Claro/TIM"}, 93: {reg:"Pará (Santarém/Oeste)", op:"Vivo/Claro/TIM"},
+  94: {reg:"Pará (Marabá/Sudeste)", op:"Vivo/Claro/TIM"}, 95: {reg:"Roraima", op:"Vivo/Claro/TIM"},
+  96: {reg:"Amapá", op:"Vivo/Claro/TIM"}, 97: {reg:"Pará (Altamira/Xingu)", op:"Vivo/Claro/TIM"},
+  98: {reg:"Maranhão (São Luís)", op:"Vivo/Claro/TIM"}, 99: {reg:"Maranhão (Imperatriz/Sul)", op:"Vivo/Claro/TIM"}
+};
+
+const CPF_STATES = {
+  0: ["RS"], 1: ["DF","GO","MT","MS","TO"], 2: ["AC","AM","AP","PA","RO","RR"],
+  3: ["CE","MA","PI"], 4: ["PB","PE","AL","RN"], 5: ["BA","SE"],
+  6: ["MG"], 7: ["ES","RJ"], 8: ["SP"], 9: ["PR","SC"]
+};
+
+const STATE_NAMES = {
+  AC:"Acre", AL:"Alagoas", AP:"Amapá", AM:"Amazonas", BA:"Bahia", CE:"Ceará",
+  DF:"Distrito Federal", ES:"Espírito Santo", GO:"Goiás", MA:"Maranhão",
+  MT:"Mato Grosso", MS:"Mato Grosso do Sul", MG:"Minas Gerais", PA:"Pará",
+  PB:"Paraíba", PR:"Paraná", PE:"Pernambuco", PI:"Piauí", RJ:"Rio de Janeiro",
+  RN:"Rio Grande do Norte", RS:"Rio Grande do Sul", RO:"Rondônia", RR:"Roraima",
+  SC:"Santa Catarina", SP:"São Paulo", SE:"Sergipe", TO:"Tocantins"
+};
+
+// ==================== UTILS ====================
+const $ = (sel, ctx=document) => ctx.querySelector(sel);
+const $$ = (sel, ctx=document) => [...ctx.querySelectorAll(sel)];
+
+function toast(msg, type='success') {
+  const t = $('#toast');
+  t.querySelector('.toast-message').textContent = msg;
+  t.className = 'toast show ' + type;
+  const icons = {
+    success: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
+    error: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>',
+    warning: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>'
+  };
+  t.querySelector('.toast-icon').outerHTML = icons[type] || icons.success;
+  clearTimeout(t._hideTimer);
+  t._hideTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => toast('Copiado para a área de transferência!'), () => toast('Falha ao copiar', 'error'));
+}
+
+function downloadText(text, filename, mime='text/plain;charset=utf-8') {
+  const blob = new Blob([text], {type: mime});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+  toast(`Baixado: ${filename}`);
+}
+
+function debounce(fn, ms=150) { let t; return (...a) => { clearTimeout(t); t=setTimeout(()=>fn(...a),ms); }; }
+
+function shuffleArray(arr) {
+  for (let i=arr.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// ==================== TABS ====================
+function initTabs(tabContainerId, panelPrefix) {
+  const tabs = $$(`#${tabContainerId} .tab`);
+  tabs.forEach(btn => btn.addEventListener('click', () => {
+    tabs.forEach(b => b.classList.remove('active'));
+    $$(`.tab-panel`).forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $(`#${panelPrefix}-${btn.dataset.tab}`).classList.add('active');
+  }));
+}
+initTabs('wa-tabs', 'panel');
+initTabs('cpf-tabs', 'cpf-panel');
+
+// ==================== WHATSAPP LOGIC ====================
+function cleanNumber(raw) {
+  return raw.replace(/[^\d+]/g, '');
+}
+
+function parsePhoneNumber(raw, defaultCountry='BR') {
+  const clean = cleanNumber(raw);
+  if (!clean) return null;
+
+  let working = clean;
+  let countryCode = '';
+  let detectedCountry = defaultCountry;
+  let hasExplicitCountryCode = false;
+
+  // Detecta código de país EXPLÍCITO (+ ou 55 no início)
+  if (working.startsWith('+')) {
+    working = working.slice(1);
+    hasExplicitCountryCode = true;
+  }
+
+  // Só tenta auto-detectar se houver código explícito
+  // Para BR, só remove 55 se estiver no início (após +)
+  if (hasExplicitCountryCode && working.startsWith('55')) {
+    countryCode = '55';
+    working = working.slice(2);
+    detectedCountry = 'BR';
+  } else if (hasExplicitCountryCode) {
+    // Outros países com + explícito
+    const countryCodes = [
+      {code: '351', country: 'PT'},
+      {code: '54', country: 'AR'},
+      {code: '52', country: 'MX'},
+      {code: '57', country: 'CO'},
+      {code: '56', country: 'CL'},
+      {code: '1', country: 'US'},
+    ];
+    for (const {code, country} of countryCodes) {
+      if (working.startsWith(code)) {
+        countryCode = code;
+        working = working.slice(code.length);
+        detectedCountry = country;
+        break;
+      }
+    }
+  }
+  // Se NÃO tem código explícito, assume defaultCountry (BR) e não tenta detectar outro
+
+  // Para Brasil
+  if (detectedCountry === 'BR') {
+    // Remove 55 se ainda estiver lá
+    if (working.startsWith('55')) working = working.slice(2);
+
+    // Deve ter 10 ou 11 dígitos
+    if (working.length < 10 || working.length > 11) return null;
+
+    const ddd = parseInt(working.slice(0,2), 10);
+    if (!BR_DDDS.has(ddd)) return null;
+
+    const numberPart = working.slice(2);
+    let type = 'unknown';
+    let normalizedNumber = numberPart;
+
+    if (numberPart.length === 8) {
+      // Fixo - adiciona 9 para virar celular padrão
+      normalizedNumber = '9' + numberPart;
+      type = 'landline';
+    } else if (numberPart.length === 9) {
+      const isMobile = numberPart[0] === '9';
+      type = isMobile ? 'mobile' : 'landline';
+    } else {
+      return null;
+    }
+
+    const info = DDD_INFO[ddd] || {reg:'Desconhecida', op:'Desconhecida'};
+    return {
+      valid: true,
+      country: 'BR',
+      countryCode: '55',
+      ddd,
+      number: normalizedNumber,
+      raw: working,
+      type,
+      isMobile: type === 'mobile',
+      region: info.reg,
+      carrier: info.op,
+      e164: `+55${ddd}${normalizedNumber}`,
+      international: `+55 ${ddd} ${normalizedNumber.slice(0,5)}-${normalizedNumber.slice(5)}`,
+      national: `${ddd} ${normalizedNumber.slice(0,5)}-${normalizedNumber.slice(5)}`,
+      compact: `${ddd}${normalizedNumber}`,
+      uri: `https://wa.me/55${ddd}${normalizedNumber}`
+    };
+  }
+
+  // Para outros países - validação básica
+  if (working.length >= 8 && working.length <= 15) {
+    return {
+      valid: true,
+      country: detectedCountry,
+      countryCode,
+      ddd: null,
+      number: working,
+      type: 'unknown',
+      isMobile: null,
+      region: null,
+      carrier: null,
+      e164: `+${countryCode}${working}`,
+      international: `+${countryCode} ${working}`,
+      national: working,
+      compact: working,
+      uri: `https://wa.me/${countryCode}${working}`
+    };
+  }
+
+  return null;
+}
+
+function formatOutput(parsed, format, remove55) {
+  if (!parsed) return '';
+  const prefix = remove55 ? '' : '55';
+  switch (format) {
+    case 'e164': return parsed.e164;
+    case 'international': return parsed.international;
+    case 'national': return parsed.national;
+    case 'compact': return prefix + parsed.compact;
+    case 'uri': return parsed.uri;
+    case 'csv': return `${parsed.ddd},${parsed.number},${parsed.type},${parsed.region || ''},${parsed.carrier || ''}`;
+    case 'json': return JSON.stringify(parsed);
+    default: return parsed.e164;
+  }
+}
+
+function processWhatsApp() {
+  const input = $('#wa-input').value.trim();
+  if (!input) { toast('Insira números para processar', 'error'); return; }
+
+  const remove55 = $('#opt-remove55').checked;
+  const onlyValid = $('#opt-onlyvalid').checked;
+  const onlyMobile = $('#opt-onlymobile').checked;
+  const dedupe = $('#opt-dedupe').checked;
+  const sort = $('#opt-sort').checked;
+  const enrich = $('#opt-enrich').checked;
+  const useBlocks = $('#opt-blocks').checked;
+  const blockSize = parseInt($('#block-size').value, 10) || 100;
+  const headers = $('#opt-headers').checked;
+  const outputFormat = $('#output-format').value;
+  const defaultCountry = $('#default-country').value;
+
+  const lines = input.split(/[\n,;\t\r]+/).filter(s => s.trim());
+  const seen = new Set();
+  const valid = [];
+  const invalid = [];
+
+  for (const line of lines) {
+    const parsed = parsePhoneNumber(line, defaultCountry);
+    if (parsed && parsed.valid) {
+      if (onlyMobile && !parsed.isMobile) { invalid.push({input: line, reason: 'Não é celular'}); continue; }
+      const key = parsed.countryCode + parsed.ddd + parsed.number;
+      if (dedupe && seen.has(key)) continue;
+      seen.add(key);
+      valid.push(parsed);
+    } else {
+      invalid.push({input: line, reason: parsed ? 'Inválido' : 'Formato irreconhecível'});
+    }
+  }
+
+  if (sort) valid.sort((a,b) => (a.ddd || 0) - (b.ddd || 0) || a.number.localeCompare(b.number));
+
+  // Render
+  const out = $('#wa-output');
+  out.classList.remove('empty');
+  out.innerHTML = '';
+
+  let displayList = valid;
+  if (useBlocks && valid.length > blockSize) {
+    for (let i=0; i<valid.length; i+=blockSize) {
+      const block = valid.slice(i, i+blockSize);
+      const blockNum = Math.floor(i/blockSize)+1;
+      if (headers) {
+        const header = document.createElement('div');
+        header.className = 'output-line header';
+        header.textContent = `=== BLOCO ${blockNum} (${block.length} números) ===`;
+        out.appendChild(header);
+      }
+      block.forEach(p => {
+        const line = document.createElement('div');
+        line.className = 'output-line valid';
+        line.textContent = formatOutput(p, outputFormat, remove55);
+        if (enrich && p.region) {
+          const meta = document.createElement('span');
+          meta.className = 'meta';
+          meta.textContent = ` | ${p.region} | ${p.carrier}`;
+          line.appendChild(meta);
+        }
+        out.appendChild(line);
+      });
+    }
+  } else {
+    valid.forEach(p => {
+      const line = document.createElement('div');
+      line.className = 'output-line valid';
+      line.textContent = formatOutput(p, outputFormat, remove55);
+      if (enrich && p.region) {
+        const meta = document.createElement('span');
+        meta.className = 'meta';
+        meta.textContent = ` | ${p.region} | ${p.carrier}`;
+        line.appendChild(meta);
+      }
+      out.appendChild(line);
+    });
+  }
+
+  // Stats
+  const mobileCount = valid.filter(p => p.isMobile).length;
+  const landlineCount = valid.filter(p => !p.isMobile).length;
+  $('#wa-stats').innerHTML = `
+    <span class="stat info">Entradas: <strong>${lines.length}</strong></span>
+    <span class="stat success">Válidos: <strong>${valid.length}</strong></span>
+    <span class="stat info">📱 Celulares: <strong>${mobileCount}</strong></span>
+    <span class="stat info">📞 Fixos: <strong>${landlineCount}</strong></span>
+    <span class="stat danger">Inválidos: <strong>${invalid.length}</strong></span>
+    ${dedupe ? `<span class="stat warning">Duplicados: <strong>${lines.length - valid.length - invalid.length}</strong></span>` : ''}
+  `;
+  $('#wa-count').innerHTML = `Exibindo <strong>${valid.length}</strong> de <strong>${valid.length + invalid.length}</strong> processados`;
+  toast(`Processado: ${valid.length} válidos, ${invalid.length} inválidos`);
+}
+
+$('#btn-process').addEventListener('click', processWhatsApp);
+$('#btn-clear-wa').addEventListener('click', () => {
+  $('#wa-input').value = '';
+  $('#wa-output').innerHTML = '';
+  $('#wa-output').classList.add('empty');
+  $('#wa-stats').innerHTML = '';
+  $('#wa-count').textContent = 'Nenhum resultado';
+  toast('Limpado');
+});
+
+$('#btn-copy-all').addEventListener('click', () => {
+  const lines = $$('#wa-output .output-line.valid').map(el => el.textContent.trim());
+  copyText(lines.join('\n'));
+});
+
+$('#btn-download').addEventListener('click', () => {
+  const lines = $$('#wa-output .output-line.valid').map(el => el.textContent.trim());
+  downloadText(lines.join('\n'), `whatsapp_numeros_${Date.now()}.txt`);
+});
+
+$('#btn-download-csv').addEventListener('click', () => {
+  const lines = $$('#wa-output .output-line.valid').map(el => el.textContent.trim());
+  const csv = 'numero\n' + lines.join('\n');
+  downloadText(csv, `whatsapp_numeros_${Date.now()}.csv`, 'text/csv;charset=utf-8');
+});
+
+$('#btn-download-json').addEventListener('click', () => {
+  const items = $$('#wa-output .output-line.valid').map(el => el.textContent.trim());
+  const json = JSON.stringify(items.map(n => ({numero: n})), null, 2);
+  downloadText(json, `whatsapp_numeros_${Date.now()}.json`, 'application/json;charset=utf-8');
+});
+
+// Filter
+$('#wa-filter').addEventListener('change', (e) => {
+  const filter = e.target.value;
+  $$('#wa-output .output-line').forEach(line => {
+    if (filter === 'all') { line.style.display = ''; return; }
+    const isValid = line.classList.contains('valid');
+    const isHeader = line.classList.contains('header');
+    const isMobile = line.textContent.includes('📱') || (line.querySelector('.meta') && line.querySelector('.meta').textContent.includes('Celular'));
+    let show = false;
+    if (isHeader) show = true;
+    else if (filter === 'valid') show = isValid;
+    else if (filter === 'mobile') show = isValid && isMobile;
+    else if (filter === 'landline') show = isValid && !isMobile;
+    else if (filter === 'invalid') show = !isValid;
+    line.style.display = show ? '' : 'none';
+  });
+});
+
+// ==================== WHATSAPP GENERATOR ====================
+function generateWhatsApp() {
+  const ddd = parseInt($('#gen-ddd').value, 10);
+  const qty = parseInt($('#gen-qty').value, 10);
+  const prefix = $('#gen-prefix').value.replace(/\D/g, '').slice(0,5);
+  const with55 = $('#gen-with55').checked;
+  const formatted = $('#gen-format').checked;
+  const onlyMobile = $('#gen-onlymobile').checked;
+  const sequential = $('#gen-sequential').checked;
+  const unique = $('#gen-unique').checked;
+  const outputFormat = $('#gen-output-format').value;
+
+  if (!BR_DDDS.has(ddd)) { toast('DDD inválido para o Brasil', 'error'); return; }
+  if (qty < 1 || qty > 100000) { toast('Quantidade entre 1 e 100.000', 'error'); return; }
+
+  const results = [];
+  const seen = new Set();
+  const prefixLen = prefix.length;
+  let counter = 0;
+
+  while (results.length < qty) {
+    let number = '';
+    if (onlyMobile) number += '9';
+    else if (sequential) number += String(counter % 10);
+    else number += String(Math.floor(Math.random()*9) + 1); // 1-9
+
+    const remaining = 8 - (onlyMobile ? 0 : 1);
+    if (sequential) {
+      const suffix = String(counter).padStart(remaining, '0');
+      number += suffix.slice(-remaining);
+    } else {
+      for (let i=0; i<remaining; i++) number += String(Math.floor(Math.random()*10));
+    }
+
+    if (prefixLen) {
+      number = prefix + number.slice(prefixLen);
+      if (number.length > 9) number = number.slice(0,9);
+    }
+
+    const key = ddd + number;
+    if (unique && seen.has(key)) { if (sequential) counter++; continue; }
+    seen.add(key);
+    results.push({ddd, number});
+    if (sequential) counter++;
+  }
+
+  const out = $('#gen-output');
+  out.classList.remove('empty');
+  out.innerHTML = '';
+  results.forEach(p => {
+    const line = document.createElement('div');
+    line.className = 'output-line valid';
+    const parsed = {ddd: p.ddd, number: p.number, countryCode: '55', isMobile: p.number[0]==='9'};
+    line.textContent = formatOutput(parsed, outputFormat, !with55);
+    out.appendChild(line);
+  });
+
+  const mobileCount = results.filter(p => p.number[0]==='9').length;
+  $('#gen-stats').innerHTML = `
+    <span class="stat success">Gerados: <strong>${results.length}</strong></span>
+    <span class="stat info">DDD: <strong>${ddd}</strong></span>
+    <span class="stat info">📱 Celulares: <strong>${mobileCount}</strong></span>
+    <span class="stat info">📞 Fixos: <strong>${results.length - mobileCount}</strong></span>
+  `;
+  $('#gen-count').innerHTML = `Total: <strong>${results.length}</strong> números`;
+  toast(`Gerados ${results.length} números para DDD ${ddd}`);
+}
+
+$('#btn-generate').addEventListener('click', generateWhatsApp);
+$('#btn-clear-gen').addEventListener('click', () => {
+  $('#gen-output').innerHTML = '';
+  $('#gen-output').classList.add('empty');
+  $('#gen-stats').innerHTML = '';
+  $('#gen-count').textContent = 'Nenhum número gerado';
+  toast('Limpado');
+});
+
+// ==================== ANALYZER ====================
+function analyzeList() {
+  const input = $('#analyzer-input').value.trim();
+  if (!input) { toast('Cole uma lista para analisar', 'error'); return; }
+
+  const lines = input.split(/[\n,;\t\r]+/).filter(s => s.trim());
+  const stats = {total: lines.length, valid: 0, mobile: 0, landline: 0, invalid: 0, ddds: {}, carriers: {}, regions: {}};
+
+  for (const line of lines) {
+    const parsed = parsePhoneNumber(line);
+    if (parsed && parsed.valid) {
+      stats.valid++;
+      if (parsed.isMobile) stats.mobile++; else stats.landline++;
+      if (parsed.ddd) {
+        stats.ddds[parsed.ddd] = (stats.ddds[parsed.ddd] || 0) + 1;
+        if (parsed.region) stats.regions[parsed.region] = (stats.regions[parsed.region] || 0) + 1;
+        if (parsed.carrier) stats.carriers[parsed.carrier] = (stats.carriers[parsed.carrier] || 0) + 1;
+      }
+    } else {
+      stats.invalid++;
+    }
+  }
+
+  const topDDDs = Object.entries(stats.ddds).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const topRegions = Object.entries(stats.regions).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const topCarriers = Object.entries(stats.carriers).sort((a,b)=>b[1]-a[1]).slice(0,5);
+
+  const out = $('#analyzer-output');
+  out.classList.remove('empty');
+  out.innerHTML = `
+    <div class="output-line header">📊 ANÁLISE ESTATÍSTICA DA LISTA</div>
+    <div class="output-line">Total de entradas: ${stats.total}</div>
+    <div class="output-line valid">✓ Válidos: ${stats.valid} (${((stats.valid/stats.total)*100).toFixed(1)}%)</div>
+    <div class="output-line invalid">✗ Inválidos: ${stats.invalid} (${((stats.invalid/stats.total)*100).toFixed(1)}%)</div>
+    <div class="output-line">📱 Celulares: ${stats.mobile}</div>
+    <div class="output-line">📞 Fixos: ${stats.landline}</div>
+    <div class="output-line header">🏆 TOP 10 DDDs</div>
+    ${topDDDs.map(([ddd,count]) => `<div class="output-line">${ddd}: ${count} (${DDD_INFO[ddd]?.reg || 'Desconhecida'})</div>`).join('')}
+    <div class="output-line header">🗺️ TOP 10 Regiões</div>
+    ${topRegions.map(([reg,count]) => `<div class="output-line">${reg}: ${count}</div>`).join('')}
+    <div class="output-line header">📡 Operadoras Estimadas</div>
+    ${topCarriers.map(([car,count]) => `<div class="output-line">${car}: ${count}</div>`).join('')}
+  `.trim();
+  toast('Análise concluída');
+}
+
+$('#btn-analyze').addEventListener('click', analyzeList);
+$('#btn-clear-analyzer').addEventListener('click', () => {
+  $('#analyzer-input').value = '';
+  $('#analyzer-output').innerHTML = '';
+  $('#analyzer-output').classList.add('empty');
+  toast('Limpado');
+});
+
+// ==================== CPF LOGIC ====================
+function calcDV(base) {
+  let sum = 0;
+  for (let i=0; i<9; i++) sum += base[i] * (10 - i);
+  let dv1 = 11 - (sum % 11);
+  if (dv1 >= 10) dv1 = 0;
+
+  sum = 0;
+  for (let i=0; i<10; i++) sum += (i<9 ? base[i] : dv1) * (11 - i);
+  let dv2 = 11 - (sum % 11);
+  if (dv2 >= 10) dv2 = 0;
+
+  return [dv1, dv2];
+}
+
+function generateValidCPF(stateDigit=null) {
+  let base;
+  if (stateDigit !== null) {
+    // Gera 8 primeiros aleatórios, 9º = stateDigit
+    base = Array.from({length:8}, () => Math.floor(Math.random()*10));
+    base.push(stateDigit);
+  } else {
+    base = Array.from({length:9}, () => Math.floor(Math.random()*10));
+  }
+  // Evita CPFs com todos dígitos iguais
+  if (base.every(d => d === base[0])) return generateValidCPF(stateDigit);
+  const [dv1, dv2] = calcDV(base);
+  return [...base, dv1, dv2];
+}
+
+function generateInvalidCPF() {
+  const cpf = generateValidCPF();
+  const pos = 9 + Math.floor(Math.random()*2);
+  cpf[pos] = (cpf[pos] + 1 + Math.floor(Math.random()*9)) % 10;
+  return cpf;
+}
+
+function formatCPF(digits) {
+  const s = digits.join('');
+  return `${s.slice(0,3)}.${s.slice(3,6)}.${s.slice(6,9)}-${s.slice(9)}`;
+}
+
+function getStateFromCPF(cpfDigits) {
+  const digit = cpfDigits[8];
+  const states = CPF_STATES[digit] || [];
+  return states.map(s => STATE_NAMES[s]).join(', ');
+}
+
+function validateCPF(cpfStr) {
+  const digits = cpfStr.replace(/\D/g, '').split('').map(Number);
+  if (digits.length !== 11) return {valid: false, reason: 'Tamanho inválido'};
+  if (digits.every(d => d === digits[0])) return {valid: false, reason: 'Dígitos repetidos'};
+  const [dv1, dv2] = calcDV(digits.slice(0,9));
+  if (digits[9] !== dv1 || digits[10] !== dv2) return {valid: false, reason: 'DVs inválidos'};
+  return {valid: true, formatted: formatCPF(digits), state: getStateFromCPF(digits)};
+}
+
+function generateCPFs() {
+  const qty = parseInt($('#cpf-qty').value, 10);
+  const fmt = $('#cpf-format').value;
+  const stateOpt = $('#cpf-state').value;
+  const unique = $('#cpf-unique').checked;
+  const includeInvalid = $('#cpf-invalid').checked;
+  const invalidPct = parseInt($('#cpf-invalid-pct').value, 10) || 0;
+  const sequential = $('#cpf-sequential').checked;
+
+  if (qty < 1 || qty > 50000) { toast('Quantidade 1-50.000', 'error'); return; }
+
+  let stateDigit = null;
+  if (stateOpt !== 'random') {
+    // Mapeia opção para dígito
+    const map = {
+      'RS':0, 'DF_GO_MT_MS_TO':1, 'AC_AM_AP_PA_RO_RR':2, 'CE_MA_PI':3,
+      'PB_PE_AL_RN':4, 'BA_SE':5, 'MG':6, 'ES_RJ':7, 'SP':8, 'PR_SC':9
+    };
+    stateDigit = map[stateOpt];
+  }
+
+  const seen = new Set();
+  const results = [];
+  const invalidCount = Math.round(qty * invalidPct / 100);
+  const validCount = qty - invalidCount;
+
+  let counter = 0;
+  // Gera válidos
+  while (results.length < validCount) {
+    const cpf = sequential ? generateSequentialCPF(counter++, stateDigit) : generateValidCPF(stateDigit);
+    const key = cpf.join('');
+    if (unique && seen.has(key)) continue;
+    seen.add(key);
+    results.push({digits: cpf, valid: true});
+  }
+
+  // Gera inválidos
+  for (let i=0; i<invalidCount; i++) {
+    const cpf = generateInvalidCPF();
+    const key = cpf.join('');
+    if (unique && seen.has(key)) { i--; continue; }
+    seen.add(key);
+    results.push({digits: cpf, valid: false});
+  }
+
+  // Embaralha se não sequencial
+  if (!sequential) {
+    for (let i=results.length-1; i>0; i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [results[i], results[j]] = [results[j], results[i]];
+    }
+  }
+
+  const out = $('#cpf-output');
+  out.classList.remove('empty');
+  out.innerHTML = '';
+
+  results.forEach(({digits, valid}) => {
+    const item = document.createElement('div');
+    item.className = 'cpf-item';
+    const raw = digits.join('');
+    const formatted = formatCPF(digits);
+    const origin = getStateFromCPF(digits);
+
+    let display = '';
+    if (fmt === 'raw') display = raw;
+    else if (fmt === 'formatted') display = formatted;
+    else if (fmt === 'both') display = `${raw}  |  ${formatted}`;
+    else if (fmt === 'csv') display = `${raw},${formatted},${origin},${valid ? 'VÁLIDO' : 'INVÁLIDO'}`;
+    else if (fmt === 'json') display = JSON.stringify({cpf: raw, formatado: formatted, origem: origin, valido: valid});
+
+    item.innerHTML = `
+      <div class="cpf-main">
+        <span class="cpf-value">${display}</span>
+        <span class="cpf-badge ${valid ? 'valid' : 'invalid'}">${valid ? 'Válido' : 'Inválido'}</span>
+        ${origin ? `<span class="cpf-origin">${origin}</span>` : ''}
+      </div>
+    `;
+    out.appendChild(item);
+  });
+
+  const validTotal = results.filter(r => r.valid).length;
+  const invalidTotal = results.filter(r => !r.valid).length;
+  $('#cpf-stats').innerHTML = `
+    <span class="stat success">Válidos: <strong>${validTotal}</strong></span>
+    ${invalidTotal ? `<span class="stat danger">Inválidos: <strong>${invalidTotal}</strong></span>` : ''}
+    <span class="stat info">Total: <strong>${results.length}</strong></span>
+    ${stateDigit !== null ? `<span class="stat warning">Origem: <strong>${STATE_NAMES[Object.keys(CPF_STATES).find(k => CPF_STATES[k].includes(Object.keys(STATE_NAMES).find(s => STATE_NAMES[s] === Object.values(STATE_NAMES).find(v => v === STATE_NAMES[Object.keys(CPF_STATES).find(k => CPF_STATES[k].includes(stateDigit)))])])]}</strong></span>` : ''}
+  `;
+  $('#cpf-count').innerHTML = `Exibindo <strong>${results.length}</strong> CPFs (${validTotal} válidos${invalidTotal ? `, ${invalidTotal} inválidos` : ''})`;
+  toast(`Gerados ${validTotal} CPFs válidos${invalidTotal ? ` + ${invalidTotal} inválidos` : ''}`);
+}
+
+function generateSequentialCPF(counter, stateDigit) {
+  const base = String(counter).padStart(8, '0').split('').map(Number);
+  if (stateDigit !== null) base.push(stateDigit);
+  else base.push(Math.floor(Math.random()*10));
+  if (base.every(d => d === base[0])) base[0] = (base[0] + 1) % 10;
+  const [dv1, dv2] = calcDV(base);
+  return [...base, dv1, dv2];
+}
+
+$('#btn-cpf-gen').addEventListener('click', generateCPFs);
+$('#btn-cpf-clear').addEventListener('click', () => {
+  $('#cpf-output').innerHTML = '';
+  $('#cpf-output').classList.add('empty');
+  $('#cpf-stats').innerHTML = '';
+  $('#cpf-count').textContent = 'Nenhum CPF gerado';
+  toast('Limpado');
+});
+
+$('#btn-cpf-copy').addEventListener('click', () => {
+  const lines = $$('#cpf-output .cpf-item').map(el => el.querySelector('.cpf-value').textContent.trim());
+  copyText(lines.join('\n'));
+});
+
+$('#btn-cpf-download').addEventListener('click', () => {
+  const lines = $$('#cpf-output .cpf-item').map(el => el.querySelector('.cpf-value').textContent.trim());
+  downloadText(lines.join('\n'), `cpfs_${Date.now()}.txt`);
+});
+
+$('#btn-cpf-download-csv').addEventListener('click', () => {
+  const items = $$('#cpf-output .cpf-item').map(el => {
+    const val = el.querySelector('.cpf-value').textContent.trim();
+    const badge = el.querySelector('.cpf-badge').textContent;
+    const origin = el.querySelector('.cpf-origin')?.textContent || '';
+    return val + (origin ? `,${origin}` : '') + `,${badge}`;
+  });
+  const csv = 'cpf,origem,status\n' + items.join('\n');
+  downloadText(csv, `cpfs_${Date.now()}.csv`, 'text/csv;charset=utf-8');
+});
+
+$('#btn-cpf-download-json').addEventListener('click', () => {
+  const items = $$('#cpf-output .cpf-item').map(el => {
+    const val = el.querySelector('.cpf-value').textContent.trim();
+    const badge = el.querySelector('.cpf-badge').textContent;
+    const origin = el.querySelector('.cpf-origin')?.textContent || '';
+    return {cpf: val, origem: origin, valido: badge === 'Válido'};
+  });
+  downloadText(JSON.stringify(items, null, 2), `cpfs_${Date.now()}.json`, 'application/json;charset=utf-8');
+});
+
+// Filter CPF
+$('#cpf-filter').addEventListener('change', (e) => {
+  const filter = e.target.value;
+  $$('#cpf-output .cpf-item').forEach(item => {
+    const badge = item.querySelector('.cpf-badge');
+    const isValid = badge.classList.contains('valid');
+    let show = filter === 'all' || (filter === 'valid' && isValid) || (filter === 'invalid' && !isValid);
+    item.style.display = show ? '' : 'none';
+  });
+});
+
+// ==================== CPF VALIDATOR ====================
+function validateCPFList() {
+  const input = $('#cpf-validate-input').value.trim();
+  if (!input) { toast('Insira CPFs para validar', 'error'); return; }
+
+  const lines = input.split(/[\n,;\t\r]+/).filter(s => s.trim());
+  const out = $('#cpf-validate-output');
+  out.classList.remove('empty');
+  out.innerHTML = '';
+
+  let validCount = 0;
+  lines.forEach(line => {
+    const result = validateCPF(line);
+    const div = document.createElement('div');
+    div.className = 'output-line ' + (result.valid ? 'valid' : 'invalid');
+    if (result.valid) {
+      validCount++;
+      div.innerHTML = `<span>${result.formatted}</span><span class="meta">✓ Válido | Origem: ${result.state}</span>`;
+    } else {
+      div.innerHTML = `<span>${line}</span><span class="meta">✗ ${result.reason}</span>`;
+    }
+    out.appendChild(div);
+  });
+
+  toast(`Validados: ${validCount}/${lines.length} válidos`);
+}
+
+$('#btn-cpf-validate').addEventListener('click', validateCPFList);
+$('#btn-cpf-validate-clear').addEventListener('click', () => {
+  $('#cpf-validate-input').value = '';
+  $('#cpf-validate-output').innerHTML = '';
+  $('#cpf-validate-output').classList.add('empty');
+  toast('Limpado');
+});
+
+// ==================== CPF BULK ====================
+function generateBulkCPF() {
+  const qty = parseInt($('#cpf-bulk-qty').value, 10);
+  const fmt = $('#cpf-bulk-format').value;
+  const unique = $('#cpf-bulk-unique').checked;
+  const header = $('#cpf-bulk-header').checked;
+  const includeOrigin = $('#cpf-bulk-origin').checked;
+
+  if (qty < 100 || qty > 100000) { toast('Quantidade 100-100.000', 'error'); return; }
+
+  const seen = new Set();
+  const results = [];
+  let counter = 0;
+
+  while (results.length < qty) {
+    const cpf = generateSequentialCPF(counter++);
+    const key = cpf.join('');
+    if (unique && seen.has(key)) continue;
+    seen.add(key);
+    results.push(cpf);
+  }
+
+  let content = '';
+  const filename = `cpfs_${qty}_${Date.now()}.${fmt === 'sql' ? 'sql' : fmt}`;
+
+  if (fmt === 'csv') {
+    const headers = ['cpf', 'formatado'];
+    if (includeOrigin) headers.push('origem');
+    headers.push('valido');
+    content = headers.join(',') + '\n';
+    results.forEach(digits => {
+      const raw = digits.join('');
+      const formatted = formatCPF(digits);
+      const origin = includeOrigin ? getStateFromCPF(digits) : '';
+      const row = [raw, formatted];
+      if (includeOrigin) row.push(origin);
+      row.push('VÁLIDO');
+      content += row.map(v => `"${v}"`).join(',') + '\n';
+    });
+  } else if (fmt === 'json') {
+    content = JSON.stringify(results.map(digits => {
+      const raw = digits.join('');
+      const obj = {cpf: raw, formatado: formatCPF(digits), valido: true};
+      if (includeOrigin) obj.origem = getStateFromCPF(digits);
+      return obj;
+    }), null, 2);
+  } else if (fmt === 'sql') {
+    content = '-- CPFs gerados para teste\n';
+    content += 'INSERT INTO cpfs (cpf, formatado, valido' + (includeOrigin ? ', origem' : '') + ') VALUES\n';
+    content += results.map((digits, i) => {
+      const raw = digits.join('');
+      const formatted = formatCPF(digits);
+      const origin = includeOrigin ? getStateFromCPF(digits) : '';
+      const vals = `'${raw}','${formatted}',true` + (includeOrigin ? `,'${origin}'` : '');
+      return `  (${vals})${i === results.length-1 ? ';' : ','}`;
+    }).join('\n');
+  } else { // txt
+    content = results.map(d => d.join('')).join('\n');
+  }
+
+  downloadText(content, filename, fmt === 'json' ? 'application/json' : fmt === 'csv' ? 'text/csv' : 'text/plain');
+  $('#cpf-bulk-output').classList.remove('empty');
+  $('#cpf-bulk-output').innerHTML = `<div class="output-line valid">✓ Arquivo ${filename} baixado com ${results.length} CPFs</div>`;
+  toast(`${qty} CPFs gerados e baixados como ${fmt.toUpperCase()}`);
+}
+
+$('#btn-cpf-bulk-gen').addEventListener('click', generateBulkCPF);
+
+// ==================== DDD & STATE LISTS ====================
+function renderDDDList() {
+  const container = $('#ddd-list');
+  const sorted = Object.entries(DDD_INFO).sort((a,b)=>a[0]-b[0]);
+  container.innerHTML = sorted.map(([ddd, info]) => `<strong>${ddd}</strong> — ${info.reg} <span style="color:var(--muted)">[${info.op}]</span>`).join('<br>');
+}
+
+function renderCPFStateList() {
+  const container = $('#cpf-state-list');
+  const lines = [
+    '0 — Rio Grande do Sul',
+    '1 — Distrito Federal, Goiás, Mato Grosso, Mato Grosso do Sul, Tocantins',
+    '2 — Acre, Amazonas, Amapá, Pará, Rondônia, Roraima',
+    '3 — Ceará, Maranhão, Piauí',
+    '4 — Paraíba, Pernambuco, Alagoas, Rio Grande do Norte',
+    '5 — Bahia, Sergipe',
+    '6 — Minas Gerais',
+    '7 — Espírito Santo, Rio de Janeiro',
+    '8 — São Paulo',
+    '9 — Paraná, Santa Catarina'
+  ];
+  container.innerHTML = lines.join('<br>');
+}
+
+renderDDDList();
+renderCPFStateList();
+
+// ==================== KEYBOARD SHORTCUTS ====================
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.key === 'Enter') {
+    e.preventDefault();
+    if ($('#panel-cleaner').classList.contains('active')) processWhatsApp();
+    else if ($('#panel-generator').classList.contains('active')) generateWhatsApp();
+    else if ($('#panel-analyzer').classList.contains('active')) analyzeList();
+    else if ($('#cpf-panel-generator').classList.contains('active')) generateCPFs();
+    else if ($('#cpf-panel-validator').classList.contains('active')) validateCPFList();
+    else if ($('#cpf-panel-bulk').classList.contains('active')) generateBulkCPF();
+  }
+  if (e.ctrlKey && e.key === 's') {
+    e.preventDefault();
+    if ($('#panel-cleaner').classList.contains('active') || $('#panel-generator').classList.contains('active') || $('#panel-analyzer').classList.contains('active')) {
+      $('#btn-copy-all').click();
+    } else {
+      $('#btn-cpf-copy').click();
+    }
+  }
+});
+
+// ==================== SHARE ====================
+$('#copy-link').addEventListener('click', (e) => {
+  e.preventDefault();
+  const url = window.location.href;
+  navigator.clipboard.writeText(url).then(() => toast('Link copiado!'));
+});
+
+// ==================== INIT ====================
+console.log('%c WhatsApp & CPF Toolkit Pro ', 'background:linear-gradient(135deg,#3b82f6,#10b981);color:#0a0f14;padding:6px 12px;border-radius:6px;font-weight:700;font-size:14px;');
+console.log('Atalhos: Ctrl+Enter = Processar/Gerar | Ctrl+S = Copiar resultado');
+console.log('Funciona 100% offline — zero dados saem do navegador');
+</script>
+</body>
+</html>
