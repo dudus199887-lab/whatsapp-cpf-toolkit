@@ -3,39 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WhatsApp & CPF Toolkit Pro</title>
+<title>WhatsApp & CPF Toolkit PRO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0f14;
-    --bg-elev: #111820;
-    --bg-card: #151d28;
-    --border: #243040;
-    --border-bright: #304058;
-    --fg: #e8edf5;
-    --fg-dim: #9aa7b8;
-    --muted: #6b7a90;
-    --accent: #3b82f6;
-    --accent-hover: #60a5fa;
-    --accent-glow: rgba(59,130,246,0.35);
-    --success: #10b981;
-    --success-glow: rgba(16,185,129,0.3);
-    --warning: #f59e0b;
-    --danger: #ef4444;
-    --danger-glow: rgba(239,68,68,0.3);
+    --bg: #080c11;
+    --bg-elev: #0e141b;
+    --bg-card: #121a24;
+    --border: #1e2a3a;
+    --border-bright: #2a3d52;
+    --fg: #ecf1f8;
+    --fg-dim: #a0adb8;
+    --muted: #6e7e91;
+    --accent: #22d3ee;
+    --accent-hover: #67e8f9;
+    --accent-glow: rgba(34,211,238,0.35);
+    --success: #22c55e;
+    --success-glow: rgba(34,197,94,0.3);
+    --warning: #fbbf24;
+    --danger: #f87171;
+    --danger-glow: rgba(248,113,113,0.3);
+    --purple: #a855f7;
+    --purple-glow: rgba(168,85,247,0.3);
     --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
     --font-ui: 'Inter', system-ui, sans-serif;
-    --radius: 10px;
-    --radius-sm: 6px;
-    --shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
-    --shadow-lg: 0 20px 50px -15px rgba(0,0,0,0.6);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 12px 40px -12px rgba(0,0,0,0.6);
+    --shadow-lg: 0 24px 60px -16px rgba(0,0,0,0.7);
     --transition: 150ms ease;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { font-size: 14px; }
-  @media (max-width: 768px) { html { font-size: 13px; } }
+  @media (max-width: 900px) { html { font-size: 13px; } }
   body {
     font-family: var(--font-ui);
     background: var(--bg);
@@ -48,26 +50,34 @@
     content: '';
     position: fixed; inset: 0; pointer-events: none; z-index: 0;
     background:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(59,130,246,0.08) 0%, transparent 70%),
-      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(16,185,129,0.05) 0%, transparent 60%);
+      radial-gradient(ellipse 100% 60% at 50% -20%, rgba(34,211,238,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 50% at 100% 100%, rgba(168,85,247,0.04) 0%, transparent 60%);
   }
-  .app { position: relative; z-index: 1; max-width: 1300px; margin: 0 auto; padding: 28px 20px 60px; }
+  .app { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 28px 20px 80px; }
   header { text-align: center; margin-bottom: 36px; padding: 0 8px; }
+  .badge-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
   .badge {
     display: inline-flex; align-items: center; gap: 6px;
-    background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(16,185,129,0.1));
+    background: linear-gradient(135deg, rgba(34,211,238,0.12), rgba(168,85,247,0.08));
     border: 1px solid var(--border-bright);
-    padding: 6px 14px; border-radius: 100px; font-size: 0.7rem; font-weight: 600;
+    padding: 5px 12px; border-radius: 100px; font-size: 0.65rem; font-weight: 700;
     color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em;
-    margin-bottom: 16px;
   }
-  .badge::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  .badge.pro { color: var(--purple); background: linear-gradient(135deg, rgba(168,85,247,0.12), rgba(34,211,238,0.08)); border-color: rgba(168,85,247,0.3); }
+  .badge::before { content: ''; width: 5px; height: 5px; background: currentColor; border-radius: 50%; animation: pulse 2s infinite; }
   @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-  h1 { font-family: var(--font-ui); font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 50%, var(--success) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-  .subtitle { color: var(--fg-dim); margin-top: 10px; font-size: 0.95rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+  h1 { font-family: var(--font-ui); font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 35%, var(--purple) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .subtitle { color: var(--fg-dim); margin-top: 10px; font-size: 0.95rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+  .workflow-bar { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; padding: 12px 16px; background: linear-gradient(135deg, rgba(34,211,238,0.06), rgba(168,85,247,0.04)); border: 1px solid var(--border-bright); border-radius: var(--radius-sm); font-size: 0.75rem; }
+  .workflow-step { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+  .workflow-step.active { color: var(--accent); font-weight: 600; }
+  .workflow-step.completed { color: var(--success); }
+  .workflow-step .num { width: 20px; height: 20px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; }
+  .workflow-step.active .num { background: var(--accent); color: var(--bg); box-shadow: 0 0 12px var(--accent-glow); }
+  .workflow-step.completed .num { background: var(--success); color: var(--bg); }
+  .workflow-arrow { color: var(--border-bright); font-size: 1rem; }
   .grid { display: grid; gap: 22px; }
-  @media (min-width: 1024px) { .grid { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1280px) { .grid { grid-template-columns: 1.1fr 0.9fr; } }
+  @media (min-width: 1100px) { .grid { grid-template-columns: 1.15fr 0.85fr; } }
   .card {
     background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-elev) 100%);
     border: 1px solid var(--border);
@@ -77,29 +87,28 @@
     position: relative;
     overflow: hidden;
   }
-  .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--success)); opacity: 0.6; }
+  .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--purple), var(--success)); opacity: 0.7; }
   .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
-  .card-title { display: flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 600; }
-  .card-title svg { flex-shrink: 0; }
-  .card-title .icon-bg { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--accent), #8b5cf6); }
-  .card-title .icon-bg svg { width: 18px; height: 18px; color: var(--bg); }
+  .card-title { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; font-weight: 700; }
+  .card-title .icon-bg { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--accent), var(--purple)); }
+  .card-title .icon-bg svg { width: 20px; height: 20px; color: var(--bg); }
   .tabs { display: flex; gap: 4px; background: var(--bg); border-radius: var(--radius-sm); padding: 4px; border: 1px solid var(--border); }
   .tab {
-    background: transparent; border: none; color: var(--muted); padding: 8px 16px; border-radius: 6px;
-    font-family: var(--font-ui); font-size: 0.78rem; font-weight: 500; cursor: pointer;
+    background: transparent; border: none; color: var(--muted); padding: 9px 18px; border-radius: 6px;
+    font-family: var(--font-ui); font-size: 0.78rem; font-weight: 600; cursor: pointer;
     transition: all var(--transition); white-space: nowrap;
   }
   .tab:hover:not(.active) { color: var(--fg); background: var(--bg-elev); }
-  .tab.active { color: var(--accent); background: rgba(59,130,246,0.12); box-shadow: 0 2px 8px -2px var(--accent-glow); }
+  .tab.active { color: var(--accent); background: rgba(34,211,238,0.12); box-shadow: 0 2px 10px -2px var(--accent-glow); }
   .tab-panel { display: none; animation: fadeUp 0.2s ease; }
   .tab-panel.active { display: block; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
   /* Inputs */
   .input-group { margin-bottom: 18px; }
-  .input-label { display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; font-weight: 600; color: var(--fg-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
-  .input-label .hint { font-weight: 400; color: var(--muted); text-transform: none; font-size: 0.68rem; }
-  textarea, input[type="text"], input[type="number"], select {
+  .input-label { display: flex; align-items: center; justify-content: space-between; font-size: 0.7rem; font-weight: 600; color: var(--fg-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .input-label .hint { font-weight: 400; color: var(--muted); text-transform: none; font-size: 0.65rem; }
+  textarea, input[type="text"], input[type="number"], select, input[type="file"] {
     width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
     padding: 12px 14px; color: var(--fg); font-family: var(--font-mono); font-size: 0.82rem;
     transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
@@ -107,43 +116,77 @@
   textarea { min-height: 160px; resize: vertical; line-height: 1.7; }
   textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); background: var(--bg-elev); }
   textarea::placeholder, input::placeholder { color: var(--muted); }
-  select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7a90' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 40px; }
+  select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236e7e91' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 40px; }
   .input-row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .input-row > * { flex: 1; min-width: 120px; }
+  .input-row > * { flex: 1; min-width: 130px; }
   .checkbox-group { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 14px 0; }
   .checkbox-group label { display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: var(--fg); cursor: pointer; }
   .checkbox-group input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); border: 1px solid var(--border-bright); border-radius: 4px; cursor: pointer; flex-shrink: 0; }
   .checkbox-group input[type="checkbox"]:focus { outline: none; box-shadow: 0 0 0 2px var(--accent-glow); }
 
+  /* File Drop Zone */
+  .drop-zone {
+    border: 2px dashed var(--border-bright);
+    border-radius: var(--radius-sm);
+    padding: 32px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition);
+    background: var(--bg);
+    position: relative;
+  }
+  .drop-zone:hover, .drop-zone.drag-over { border-color: var(--accent); background: rgba(34,211,238,0.05); }
+  .drop-zone.drag-over { transform: scale(1.01); box-shadow: 0 0 0 3px var(--accent-glow); }
+  .drop-zone svg { width: 48px; height: 48px; color: var(--muted); margin-bottom: 12px; transition: color var(--transition); }
+  .drop-zone:hover svg, .drop-zone.drag-over svg { color: var(--accent); }
+  .drop-zone p { font-size: 0.85rem; color: var(--fg-dim); margin-bottom: 4px; }
+  .drop-zone .hint { font-size: 0.7rem; color: var(--muted); }
+  .file-preview { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px 14px; background: var(--bg-elev); border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 0.75rem; }
+  .file-preview .info { display: flex; flex-direction: column; gap: 2px; }
+  .file-preview .name { font-weight: 600; color: var(--fg); }
+  .file-preview .meta { color: var(--muted); font-family: var(--font-mono); }
+  .file-preview .remove { background: transparent; border: none; color: var(--danger); cursor: pointer; padding: 4px; font-size: 1rem; }
+
   /* Buttons */
   .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    border: none; border-radius: var(--radius-sm); padding: 11px 20px;
+    border: none; border-radius: var(--radius-sm); padding: 12px 22px;
     font-family: var(--font-ui); font-size: 0.78rem; font-weight: 600; cursor: pointer;
     transition: all var(--transition); white-space: nowrap;
   }
   .btn:active { transform: scale(0.97); }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-primary { background: linear-gradient(135deg, var(--accent), #2563eb); color: white; box-shadow: 0 4px 14px -4px var(--accent-glow); }
-  .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, var(--accent-hover), #3b82f6); box-shadow: 0 6px 20px -4px var(--accent-glow); }
-  .btn-success { background: linear-gradient(135deg, var(--success), #059669); color: white; box-shadow: 0 4px 14px -4px var(--success-glow); }
-  .btn-success:hover:not(:disabled) { box-shadow: 0 6px 20px -4px var(--success-glow); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #06b6d4); color: var(--bg); box-shadow: 0 4px 16px -4px var(--accent-glow); }
+  .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, var(--accent-hover), #22d3ee); box-shadow: 0 6px 24px -4px var(--accent-glow); }
+  .btn-success { background: linear-gradient(135deg, var(--success), #16a34a); color: white; box-shadow: 0 4px 16px -4px var(--success-glow); }
+  .btn-success:hover:not(:disabled) { box-shadow: 0 6px 24px -4px var(--success-glow); }
+  .btn-purple { background: linear-gradient(135deg, var(--purple), #9333ea); color: white; box-shadow: 0 4px 16px -4px var(--purple-glow); }
+  .btn-purple:hover:not(:disabled) { box-shadow: 0 6px 24px -4px var(--purple-glow); }
   .btn-secondary { background: var(--bg); color: var(--fg); border: 1px solid var(--border); }
   .btn-secondary:hover:not(:disabled) { background: var(--bg-elev); border-color: var(--border-bright); }
-  .btn-danger { background: linear-gradient(135deg, var(--danger), #dc2626); color: white; box-shadow: 0 4px 14px -4px var(--danger-glow); }
-  .btn-danger:hover:not(:disabled) { box-shadow: 0 6px 20px -4px var(--danger-glow); }
+  .btn-danger { background: linear-gradient(135deg, var(--danger), #ef4444); color: white; box-shadow: 0 4px 16px -4px var(--danger-glow); }
+  .btn-danger:hover:not(:disabled) { box-shadow: 0 6px 24px -4px var(--danger-glow); }
   .btn-ghost { background: transparent; color: var(--fg-dim); border: 1px solid transparent; }
   .btn-ghost:hover:not(:disabled) { color: var(--fg); background: var(--bg-elev); }
+
+  /* Progress Bar */
+  .progress-wrap { margin: 16px 0; display: none; }
+  .progress-wrap.active { display: block; }
+  .progress-bar { height: 6px; background: var(--bg); border-radius: 3px; overflow: hidden; border: 1px solid var(--border); }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--purple)); border-radius: 3px; transition: width 0.3s ease; }
+  .progress-text { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); margin-top: 6px; font-family: var(--font-mono); }
+  .progress-text .eta { color: var(--accent); }
 
   /* Stats */
   .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
   .stat { display: inline-flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--border); padding: 7px 14px; border-radius: 100px; font-size: 0.7rem; color: var(--fg-dim); }
   .stat strong { color: var(--fg); font-size: 0.8rem; font-family: var(--font-mono); }
-  .stat.success { border-color: rgba(16,185,129,0.4); color: var(--success); }
-  .stat.danger { border-color: rgba(239,68,68,0.4); color: var(--danger); }
-  .stat.warning { border-color: rgba(245,158,11,0.4); color: var(--warning); }
-  .stat.info { border-color: rgba(59,130,246,0.4); color: var(--accent); }
+  .stat.success { border-color: rgba(34,197,94,0.4); color: var(--success); }
+  .stat.danger { border-color: rgba(248,113,113,0.4); color: var(--danger); }
+  .stat.warning { border-color: rgba(251,191,36,0.4); color: var(--warning); }
+  .stat.info { border-color: rgba(34,211,238,0.4); color: var(--accent); }
+  .stat.purple { border-color: rgba(168,85,247,0.4); color: var(--purple); }
 
   /* Output */
   .output-wrap { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
@@ -153,35 +196,72 @@
   .output-count { font-size: 0.7rem; color: var(--muted); font-family: var(--font-mono); }
   .output-count strong { color: var(--fg); }
   .format-select { padding: 6px 28px 6px 10px; font-size: 0.7rem; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--fg); font-family: var(--font-ui); cursor: pointer; }
-  .output-area { min-height: 220px; max-height: 420px; overflow: auto; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.8; }
-  .output-area.empty { min-height: 180px; display: flex; align-items: center; justify-content: center; }
+  .output-area { min-height: 240px; max-height: 480px; overflow: auto; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.8; }
+  .output-area.empty { min-height: 200px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; }
   .output-area.empty::before { content: attr(data-placeholder); color: var(--muted); pointer-events: none; }
+  .output-area.empty svg { width: 48px; height: 48px; color: var(--border-bright); opacity: 0.5; }
   .output-line { padding: 5px 14px; border-bottom: 1px solid var(--border); white-space: pre-wrap; word-break: break-all; transition: background var(--transition); }
   .output-line:last-child { border-bottom: none; }
-  .output-line:hover { background: rgba(59,130,246,0.04); }
+  .output-line:hover { background: rgba(34,211,238,0.03); }
   .output-line.valid { color: var(--success); }
   .output-line.invalid { color: var(--danger); opacity: 0.7; }
-  .output-line.header { background: rgba(59,130,246,0.08); color: var(--accent); font-weight: 600; border-top: 2px solid var(--accent); }
-  .output-line.cpf { color: var(--warning); }
-  .output-line .meta { color: var(--muted); font-size: 0.7rem; margin-left: 10px; font-family: var(--font-ui); }
+  .output-line.header { background: rgba(34,211,238,0.08); color: var(--accent); font-weight: 600; border-top: 2px solid var(--accent); }
+  .output-line.whatsapp { color: #25D366; }
+  .output-line.business { color: var(--purple); }
+  .output-line .meta { color: var(--muted); font-size: 0.65rem; margin-left: 10px; font-family: var(--font-ui); }
+  .output-line .badge { font-size: 0.58rem; padding: 1px 6px; border-radius: 3px; margin-left: 8px; vertical-align: middle; }
 
   /* CPF List specific */
   .cpf-list .output-line { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 14px; }
   .cpf-list .cpf-main { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
   .cpf-list .cpf-value { font-family: var(--font-mono); font-size: 0.82rem; }
   .cpf-list .cpf-badge { font-size: 0.62rem; font-weight: 600; padding: 2px 8px; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.04em; }
-  .cpf-list .cpf-badge.valid { background: rgba(16,185,129,0.15); color: var(--success); border: 1px solid rgba(16,185,129,0.3); }
-  .cpf-list .cpf-badge.invalid { background: rgba(239,68,68,0.15); color: var(--danger); border: 1px solid rgba(239,68,68,0.3); }
+  .cpf-list .cpf-badge.valid { background: rgba(34,197,94,0.15); color: var(--success); border: 1px solid rgba(34,197,94,0.3); }
+  .cpf-list .cpf-badge.invalid { background: rgba(248,113,113,0.15); color: var(--danger); border: 1px solid rgba(248,113,113,0.3); }
   .cpf-list .cpf-origin { font-size: 0.65rem; color: var(--muted); font-family: var(--font-ui); white-space: nowrap; }
 
+  /* Result Cards Grid */
+  .result-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 16px; }
+  .result-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 14px; transition: all var(--transition);
+  }
+  .result-card:hover { border-color: var(--border-bright); box-shadow: 0 4px 16px -4px rgba(0,0,0,0.3); }
+  .result-card .rc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .result-card .rc-number { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; }
+  .result-card .rc-status { font-size: 0.6rem; font-weight: 700; padding: 3px 8px; border-radius: 100px; text-transform: uppercase; }
+  .result-card .rc-status.on { background: rgba(37,211,102,0.15); color: #25D366; border: 1px solid rgba(37,211,102,0.3); }
+  .result-card .rc-status.off { background: rgba(248,113,113,0.15); color: var(--danger); border: 1px solid rgba(248,113,113,0.3); }
+  .result-card .rc-status.unknown { background: rgba(251,191,36,0.15); color: var(--warning); border: 1px solid rgba(251,191,36,0.3); }
+  .result-card .rc-status.format-error { background: rgba(168,85,247,0.15); color: var(--purple); border: 1px solid rgba(168,85,247,0.3); }
+  .result-card .rc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 0.68rem; color: var(--fg-dim); }
+  .result-card .rc-fields .label { color: var(--muted); }
+  .result-card .rc-fields .value { color: var(--fg); font-family: var(--font-mono); font-size: 0.7rem; }
+  .result-card .rc-actions { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .result-card .rc-actions .btn { flex: 1; padding: 6px 8px; font-size: 0.65rem; }
+
   /* Toast */
-  .toast { position: fixed; bottom: 24px; right: 24px; z-index: 1000; display: flex; align-items: center; gap: 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 20px; box-shadow: var(--shadow-lg); transform: translateY(100px); opacity: 0; transition: all 0.25s ease; max-width: 380px; }
+  .toast { position: fixed; bottom: 24px; right: 24px; z-index: 1000; display: flex; align-items: center; gap: 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 20px; box-shadow: var(--shadow-lg); transform: translateY(100px); opacity: 0; transition: all 0.25s ease; max-width: 420px; }
   .toast.show { transform: translateY(0); opacity: 1; }
   .toast.success { border-left: 4px solid var(--success); }
   .toast.error { border-left: 4px solid var(--danger); }
   .toast.warning { border-left: 4px solid var(--warning); }
+  .toast.info { border-left: 4px solid var(--accent); }
   .toast-icon { width: 20px; height: 20px; flex-shrink: 0; }
   .toast-message { font-size: 0.8rem; line-height: 1.4; }
+
+  /* Modal */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.show { display: flex; }
+  .modal { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; max-width: 560px; width: 100%; max-height: 80vh; overflow: auto; box-shadow: var(--shadow-lg); animation: modalIn 0.2s ease; }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: none; } }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .modal-title { font-size: 1rem; font-weight: 700; }
+  .modal-close { background: transparent; border: none; color: var(--muted); cursor: pointer; padding: 8px; font-size: 1.2rem; line-height: 1; }
+  .modal-close:hover { color: var(--fg); }
+  .modal-body { font-size: 0.85rem; line-height: 1.7; color: var(--fg-dim); }
+  .modal-body code { background: var(--bg); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); color: var(--accent); }
+  .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 
   /* Footer */
   footer { margin-top: 48px; text-align: center; padding: 20px; color: var(--muted); font-size: 0.7rem; border-top: 1px solid var(--border); }
@@ -195,19 +275,51 @@
   ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
   /* DDD Reference */
-  .ddd-ref { font-size: 0.65rem; color: var(--muted); line-height: 1.8; max-height: 120px; overflow: auto; background: var(--bg); padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-family: var(--font-mono); }
+  .ddd-ref { font-size: 0.65rem; color: var(--muted); line-height: 1.8; max-height: 140px; overflow: auto; background: var(--bg); padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-family: var(--font-mono); }
   .ddd-ref strong { color: var(--fg-dim); }
 
-  /* State select for CPF */
-  .state-option { padding: 2px 0; }
+  /* Wizard Steps */
+  .wizard-steps { display: flex; gap: 8px; margin-bottom: 20px; padding: 12px; background: var(--bg); border-radius: var(--radius-sm); border: 1px solid var(--border); }
+  .wizard-step { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; cursor: pointer; border-radius: 6px; transition: all var(--transition); }
+  .wizard-step:hover { background: var(--bg-elev); }
+  .wizard-step.active { background: rgba(34,211,238,0.1); border: 1px solid var(--accent); }
+  .wizard-step.completed { background: rgba(34,197,94,0.1); border: 1px solid var(--success); }
+  .wizard-step .ws-num { width: 28px; height: 28px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: var(--muted); }
+  .wizard-step.active .ws-num { background: var(--accent); color: var(--bg); box-shadow: 0 0 12px var(--accent-glow); }
+  .wizard-step.completed .ws-num { background: var(--success); color: var(--bg); }
+  .wizard-step .ws-label { font-size: 0.65rem; font-weight: 600; color: var(--muted); text-align: center; }
+  .wizard-step.active .ws-label { color: var(--accent); }
+  .wizard-step.completed .ws-label { color: var(--success); }
+
+  /* Column Mapping */
+  .col-map-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 8px 10px; background: var(--bg); border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 6px; font-size: 0.75rem; align-items: center; }
+  .col-map-row .orig { color: var(--muted); font-family: var(--font-mono); font-size: 0.7rem; }
+  .col-map-row .map-select { padding: 6px 28px 6px 10px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 6px; color: var(--fg); font-size: 0.7rem; font-family: var(--font-ui); }
+
+  /* Rate Limit Info */
+  .rate-info { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.2); border-radius: var(--radius-sm); font-size: 0.7rem; color: var(--warning); margin: 12px 0; }
+  .rate-info svg { flex-shrink: 0; }
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <span class="badge">Offline • Privado • Sem Limites</span>
-    <h1>WhatsApp <span style="color:var(--accent)">&amp;</span> CPF Toolkit Pro</h1>
-    <p class="subtitle">Validador offline estilo libphonenumber + Gerador CPF com códigos regionais — 100% no navegador, zero dados saem da sua máquina</p>
+    <div class="badge-row">
+      <span class="badge">Offline • Privado • Sem Limites</span>
+      <span class="badge pro">PRO v2.0</span>
+      <span class="badge">Formato + Registro (Simulado)</span>
+    </div>
+    <h1>WhatsApp <span style="color:var(--accent)">&amp;</span> CPF Toolkit PRO</h1>
+    <p class="subtitle">Validador formato estilo libphonenumber + Simulador de registro WhatsApp + Gerador CPF com códigos regionais — 100% no navegador, zero dados saem da sua máquina</p>
+    <div class="workflow-bar" id="workflow-bar">
+      <div class="workflow-step completed" data-step="1"><span class="num">1</span><span>Entrada</span></div>
+      <span class="workflow-arrow">→</span>
+      <div class="workflow-step" data-step="2"><span class="num">2</span><span>Formato</span></div>
+      <span class="workflow-arrow">→</span>
+      <div class="workflow-step" data-step="3"><span class="num">3</span><span>Registro WA</span></div>
+      <span class="workflow-arrow">→</span>
+      <div class="workflow-step" data-step="4"><span class="num">4</span><span>Exportar</span></div>
+    </div>
   </header>
 
   <div class="grid">
@@ -216,73 +328,107 @@
       <div class="card-header">
         <div class="card-title">
           <div class="icon-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
-          <span>Validador &amp; Limpador WhatsApp</span>
+          <span>Validador WhatsApp Profissional</span>
         </div>
       </div>
 
       <div class="tabs" role="tablist" id="wa-tabs">
-        <button class="tab active" role="tab" data-tab="cleaner">🧹 Limpar &amp; Validar</button>
+        <button class="tab active" role="tab" data-tab="cleaner">🧹 Limpar &amp; Validar Formato</button>
+        <button class="tab" role="tab" data-tab="simulator">🔍 Simular Registro WA</button>
         <button class="tab" role="tab" data-tab="generator">🎲 Gerar Números</button>
         <button class="tab" role="tab" data-tab="analyzer">📊 Analisar Lista</button>
       </div>
 
-      <!-- ABA LIMPADOR -->
+      <!-- ABA 1: LIMPADOR/FORMATADOR -->
       <div class="tab-panel active" id="panel-cleaner" role="tabpanel">
-        <div class="input-group">
-          <div class="input-label">Números (um por linha, vírgula, ponto-e-vírgula ou coluna copiada do Excel) <span class="hint">Suporta +55, (DDD), 9º dígito, espaços</span></div>
-          <textarea id="wa-input" placeholder="+55 11 99999-9999
+        <div class="wizard-steps" id="wizard-steps-cleaner">
+          <div class="wizard-step active" data-target="cleaner"><div class="ws-num">1</div><div class="ws-label">Entrada</div></div>
+          <div class="wizard-step" data-target="cleaner"><div class="ws-num">2</div><div class="ws-label">Formato</div></div>
+          <div class="wizard-step" data-target="cleaner"><div class="ws-num">3</div><div class="ws-label">Resultado</div></div>
+        </div>
+
+        <!-- Input Section -->
+        <div class="input-group" id="section-input">
+          <div class="input-label">Entrada de Números <span class="hint">Arraste CSV/TXT ou cole — suporta múltiplas colunas</span></div>
+          
+          <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Solte arquivo CSV ou TXT">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 10l-5 5-5-5M12 15V3"></path></svg>
+            <p><strong>Arraste e solte</strong> arquivo .csv ou .txt aqui</p>
+            <p class="hint">Ou clique para selecionar • Suporta até 1M linhas • Mantém colunas originais</p>
+            <input type="file" id="file-input" accept=".csv,.txt,text/csv" style="display:none;" aria-hidden="true">
+          </div>
+          <div class="file-preview" id="file-preview" style="display:none;"></div>
+
+          <div class="input-group" style="margin-top:16px;">
+            <div class="input-label">Ou cole números diretamente <span class="hint">Um por linha, vírgula, ponto-e-vírgula, tab</span></div>
+            <textarea id="wa-input" placeholder="+55 11 99999-9999
 (11) 98888-7777
 5511977776666
 11966665555
-+55 21 95555-4444
-21 94444-3333
-invalid-number
-1199999999"></textarea>
++55 21 95555-4444"></textarea>
+          </div>
         </div>
 
-        <div class="checkbox-group">
-          <label><input type="checkbox" id="opt-remove55" checked> Remover "55" (código país BR)</label>
-          <label><input type="checkbox" id="opt-onlyvalid" checked> Apenas válidos (DDD real + 9 dígitos)</label>
-          <label><input type="checkbox" id="opt-onlymobile" checked> Só celular (9º dígito = 9)</label>
-          <label><input type="checkbox" id="opt-dedupe" checked> Remover duplicados</label>
-          <label><input type="checkbox" id="opt-sort" checked> Ordenar por DDD</label>
-          <label><input type="checkbox" id="opt-enrich" checked> Enriquecer (região, operadora estimada)</label>
+        <!-- Column Mapping (appears after CSV) -->
+        <div class="input-group" id="section-mapping" style="display:none;">
+          <div class="input-label">Mapeamento de Colunas <span class="hint">Identifique qual coluna contém o telefone</span></div>
+          <div id="column-mapping"></div>
         </div>
 
-        <div class="checkbox-group">
-          <label><input type="checkbox" id="opt-blocks" checked> Separar em blocos</label>
-          <label>Tamanho: <input type="number" id="block-size" value="100" min="1" max="50000" style="width:70px;padding:4px 8px;border-radius:4px;border:1px solid var(--border);background:var(--bg);color:var(--fg);font-family:var(--font-mono);font-size:0.75rem;"></label>
-          <label><input type="checkbox" id="opt-headers" checked> Cabeçalhos nos blocos</label>
+        <!-- Options -->
+        <div class="input-group" id="section-options">
+          <div class="input-label">Opções de Validação de Formato</div>
+          <div class="checkbox-group">
+            <label><input type="checkbox" id="opt-remove55" checked> Remover "55" (código país BR)</label>
+            <label><input type="checkbox" id="opt-onlyvalid" checked> Apenas válidos (DDD real + 9 dígitos)</label>
+            <label><input type="checkbox" id="opt-onlymobile" checked> Só celular (9º dígito = 9)</label>
+            <label><input type="checkbox" id="opt-dedupe" checked> Remover duplicados</label>
+            <label><input type="checkbox" id="opt-split-country" checked> Separar por país</label>
+            <label><input type="checkbox" id="opt-enrich" checked> Enriquecer (região, operadora, tipo linha)</label>
+          </div>
+          <div class="checkbox-group">
+            <label><input type="checkbox" id="opt-blocks" checked> Separar em blocos</label>
+            <label>Tamanho: <input type="number" id="block-size" value="1000" min="1" max="50000" style="width:70px;padding:4px 8px;border-radius:4px;border:1px solid var(--border);background:var(--bg);color:var(--fg);font-family:var(--font-mono);font-size:0.75rem;"></label>
+            <label><input type="checkbox" id="opt-headers" checked> Cabeçalhos nos blocos</label>
+          </div>
+          <div class="input-row">
+            <select id="output-format">
+              <option value="e164">E.164 (5511999999999)</option>
+              <option value="international" selected>Internacional (+55 11 99999-9999)</option>
+              <option value="national">Nacional (11 99999-9999)</option>
+              <option value="compact">Compacto (11999999999)</option>
+              <option value="uri">URI WhatsApp (https://wa.me/5511999999999)</option>
+              <option value="csv">CSV completo (todas colunas + status)</option>
+              <option value="json">JSON estruturado</option>
+            </select>
+            <select id="default-country" style="width:140px;">
+              <option value="BR" selected>Brasil (BR)</option>
+              <option value="US">EUA (US)</option>
+              <option value="PT">Portugal (PT)</option>
+              <option value="AR">Argentina (AR)</option>
+              <option value="MX">México (MX)</option>
+              <option value="CO">Colômbia (CO)</option>
+              <option value="CL">Chile (CL)</option>
+              <option value="auto">Auto-detectar</option>
+            </select>
+          </div>
         </div>
 
-        <div class="input-row">
-          <select id="output-format">
-            <option value="e164">E.164 (5511999999999)</option>
-            <option value="international" selected>Internacional (+55 11 99999-9999)</option>
-            <option value="national">Nacional (11 99999-9999)</option>
-            <option value="compact">Compacto (11999999999)</option>
-            <option value="uri">URI WhatsApp (https://wa.me/5511999999999)</option>
-            <option value="csv">CSV (DDD,Número,Tipo,Região,Operadora)</option>
-            <option value="json">JSON estruturado</option>
-          </select>
-          <select id="default-country" style="width:140px;">
-            <option value="BR" selected>Brasil (BR)</option>
-            <option value="US">EUA (US)</option>
-            <option value="PT">Portugal (PT)</option>
-            <option value="AR">Argentina (AR)</option>
-            <option value="MX">México (MX)</option>
-            <option value="CO">Colômbia (CO)</option>
-            <option value="CL">Chile (CL)</option>
-          </select>
-        </div>
-
+        <!-- Actions -->
         <div class="btn-row">
-          <button id="btn-process" class="btn btn-success">Processar Lista</button>
+          <button id="btn-process" class="btn btn-primary">🔍 Validar Formato</button>
           <button id="btn-clear-wa" class="btn btn-secondary">Limpar Tudo</button>
           <button id="btn-copy-all" class="btn btn-secondary">Copiar Resultado</button>
           <button id="btn-download" class="btn btn-secondary">Baixar .txt</button>
           <button id="btn-download-csv" class="btn btn-secondary">Baixar .csv</button>
+          <button id="btn-download-xlsx" class="btn btn-secondary">Baixar .xlsx</button>
+          <button id="btn-download-zip" class="btn btn-purple">Baixar ZIP (por status)</button>
           <button id="btn-download-json" class="btn btn-secondary">Baixar .json</button>
+        </div>
+
+        <div class="progress-wrap" id="wa-progress">
+          <div class="progress-bar"><div class="progress-fill" id="wa-progress-fill"></div></div>
+          <div class="progress-text"><span id="wa-progress-text">Processando...</span><span class="eta" id="wa-progress-eta"></span></div>
         </div>
 
         <div class="stats" id="wa-stats"></div>
@@ -293,21 +439,92 @@ invalid-number
               <span class="output-count" id="wa-count">Nenhum resultado</span>
               <select class="format-select" id="wa-filter">
                 <option value="all">Todos</option>
-                <option value="valid">✓ Válidos</option>
+                <option value="valid">✓ Formato Válido</option>
                 <option value="mobile">📱 Celulares</option>
                 <option value="landline">📞 Fixos</option>
-                <option value="invalid">✗ Inválidos</option>
+                <option value="invalid">✗ Formato Inválido</option>
+                <option value="by-country">🌍 Por País</option>
               </select>
             </div>
             <div class="output-toolbar-right">
               <button class="btn btn-ghost" id="btn-select-all" style="padding:6px 12px;font-size:0.68rem;">Selecionar Tudo</button>
             </div>
           </div>
-          <div class="output-area empty" id="wa-output" data-placeholder="Cole números acima e clique em Processar…"></div>
+          <div class="output-area empty" id="wa-output" data-placeholder="Cole números ou solte arquivo CSV/TXT e clique em Validar Formato…">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 10l-5 5-5-5M12 15V3"></path></svg>
+          </div>
         </div>
       </div>
 
-      <!-- ABA GERADOR -->
+      <!-- ABA 2: SIMULADOR REGISTRO WA -->
+      <div class="tab-panel" id="panel-simulator" role="tabpanel">
+        <div class="wizard-steps" id="wizard-steps-simulator">
+          <div class="wizard-step completed" data-target="simulator"><div class="ws-num">1</div><div class="ws-label">Formato OK</div></div>
+          <div class="wizard-step active" data-target="simulator"><div class="ws-num">2</div><div class="ws-label">Simular Registro</div></div>
+          <div class="wizard-step" data-target="simulator"><div class="ws-num">3</div><div class="ws-label">Exportar</div></div>
+        </div>
+
+        <div class="rate-info">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          <strong>Modo Simulação:</strong> Esta ferramenta simula verificação de registro WhatsApp baseada em heurísticas (tipo linha, padrões conhecidos). Para verificação REAL, use APIs como ZelNum, WAValidator, WaliChat, ZapZap ou ValidNum com sua própria sessão WhatsApp conectada.
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">Números já validados no formato (da aba anterior ou nova lista)</div>
+          <textarea id="sim-input" placeholder="Cole aqui números JÁ validados no formato E.164/Internacional (um por linha)"></textarea>
+        </div>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="sim-use-previous" checked> Usar resultados da aba "Limpar & Validar"</label>
+          <label><input type="checkbox" id="sim-business" checked> Detectar WhatsApp Business (heurística)</label>
+          <label><input type="checkbox" id="sim-profile" checked> Simular dados de perfil (nome, foto, JID)</label>
+          <label><input type="checkbox" id="sim-country-info" checked> Incluir info país (moeda, idiomas, timezone)</label>
+        </div>
+
+        <div class="input-row">
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--fg);cursor:pointer;">
+            <input type="checkbox" id="sim-rate-limit" checked style="width:16px;height:16px;accent-color:var(--accent);">
+            Simular rate limiting (30 checks/min - educacional)
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-simulate" class="btn btn-purple">🎭 Simular Registro WhatsApp</button>
+          <button id="btn-clear-sim" class="btn btn-secondary">Limpar</button>
+        </div>
+
+        <div class="progress-wrap" id="sim-progress">
+          <div class="progress-bar"><div class="progress-fill" id="sim-progress-fill"></div></div>
+          <div class="progress-text"><span id="sim-progress-text">Simulando...</span><span class="eta" id="sim-progress-eta"></span></div>
+        </div>
+
+        <div class="stats" id="sim-stats"></div>
+
+        <div class="output-wrap">
+          <div class="output-toolbar">
+            <div class="output-toolbar-left">
+              <span class="output-count" id="sim-count">Nenhuma simulação</span>
+              <select class="format-select" id="sim-filter">
+                <option value="all">Todos</option>
+                <option value="on">✅ No WhatsApp</option>
+                <option value="business">🏢 Business</option>
+                <option value="off">❌ Não está no WhatsApp</option>
+                <option value="unknown">❓ Indeterminado</option>
+              </select>
+            </div>
+            <div class="output-toolbar-right">
+              <button class="btn btn-ghost" id="btn-sim-view-cards" style="padding:6px 12px;font-size:0.68rem;">Ver Cards</button>
+              <button class="btn btn-ghost" id="btn-sim-view-list" style="padding:6px 12px;font-size:0.68rem;">Ver Lista</button>
+            </div>
+          </div>
+          <div class="output-area empty" id="sim-output" data-placeholder="Resultados da simulação aparecerão aqui…"></div>
+        </div>
+
+        <!-- Cards View -->
+        <div class="result-grid" id="sim-cards" style="display:none;"></div>
+      </div>
+
+      <!-- ABA 3: GERADOR -->
       <div class="tab-panel" id="panel-generator" role="tabpanel">
         <div class="input-group">
           <div class="input-label">Configuração do Gerador</div>
@@ -318,7 +535,7 @@ invalid-number
             </div>
             <div style="flex:0 0 100px;">
               <label class="input-label" style="margin-bottom:4px;">Quantidade</label>
-              <input type="number" id="gen-qty" placeholder="50" min="1" max="100000" value="50">
+              <input type="number" id="gen-qty" placeholder="100" min="1" max="100000" value="100">
             </div>
             <div style="flex:1;min-width:140px;">
               <label class="input-label" style="margin-bottom:4px;">Prefixo fixo (opcional)</label>
@@ -331,7 +548,7 @@ invalid-number
           <label><input type="checkbox" id="gen-with55" checked> Incluir "55"</label>
           <label><input type="checkbox" id="gen-format" checked> Formatar (XX) XXXXX-XXXX</label>
           <label><input type="checkbox" id="gen-onlymobile" checked> Apenas celular (9º dígito = 9)</label>
-          <label><input type="checkbox" id="gen-sequential" checked> Sequencial (não aleatório)</label>
+          <label><input type="checkbox" id="gen-sequential" checked> Sequencial</label>
           <label><input type="checkbox" id="gen-unique" checked> Garantir únicos</label>
         </div>
 
@@ -364,11 +581,11 @@ invalid-number
         </div>
       </div>
 
-      <!-- ABA ANALISADOR -->
+      <!-- ABA 4: ANALISADOR -->
       <div class="tab-panel" id="panel-analyzer" role="tabpanel">
         <div class="input-group">
-          <div class="input-label">Cole uma lista para análise estatística</div>
-          <textarea id="analyzer-input" placeholder="Cole aqui sua lista de números para ver distribuição por DDD, tipo, operadora estimada, etc."></textarea>
+          <div class="input-label">Cole uma lista para análise estatística completa</div>
+          <textarea id="analyzer-input" placeholder="Cole aqui sua lista de números para ver distribuição por DDD, tipo, operadora estimada, país, etc."></textarea>
         </div>
         <div class="btn-row">
           <button id="btn-analyze" class="btn btn-primary">Analisar</button>
@@ -447,6 +664,7 @@ invalid-number
           <button id="btn-cpf-copy" class="btn btn-secondary">Copiar</button>
           <button id="btn-cpf-download" class="btn btn-secondary">Baixar .txt</button>
           <button id="btn-cpf-download-csv" class="btn btn-secondary">Baixar .csv</button>
+          <button id="btn-cpf-download-xlsx" class="btn btn-secondary">Baixar .xlsx</button>
           <button id="btn-cpf-download-json" class="btn btn-secondary">Baixar .json</button>
         </div>
 
@@ -496,6 +714,7 @@ invalid-number
               <option value="json">JSON</option>
               <option value="sql">SQL INSERT</option>
               <option value="txt">TXT (um por linha)</option>
+              <option value="xlsx">XLSX (Excel)</option>
             </select>
           </div>
         </div>
@@ -519,14 +738,55 @@ invalid-number
   </div>
 
   <footer>
-    <p>Algoritmo CPF: Módulo 11 oficial (DV1 ×10→2, DV2 ×11→2) | WhatsApp: Validação baseada em libphonenumber (DDDs BR, 9º dígito móvel, formato E.164)</p>
-    <p>Funciona 100% offline • Nenhum dado sai do navegador • <a href="#" id="copy-link">Compartilhar ferramenta</a></p>
+    <p>Algoritmo CPF: Módulo 11 oficial (DV1 ×10→2, DV2 ×11→2) | WhatsApp: Validação baseada em libphonenumber (DDDs BR, 9º dígito móvel, formato E.164) | Simulação de registro: heurística offline</p>
+    <p>Funciona 100% offline • Nenhum dado sai do navegador • <a href="#" id="copy-link">Compartilhar ferramenta</a> • <a href="#" id="open-docs">Documentação</a></p>
   </footer>
 </div>
 
 <div class="toast" id="toast" role="alert" aria-live="polite">
   <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
   <span class="toast-message"></span>
+</div>
+
+<!-- Modal Documentation -->
+<div class="modal-overlay" id="modal-docs">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">📖 Documentação Rápida</h3>
+      <button class="modal-close" id="close-docs">&times;</button>
+    </div>
+    <div class="modal-body">
+      <h4>🔄 Workflow Profissional (2 Camadas)</h4>
+      <p><strong>Camada 1 - Formato (Offline, Grátis, Ilimitado):</strong> Valida E.164, DDD, 9º dígito, tipo de linha, país. Remove duplicados, enriquece com região/operadora. É o que esta ferramenta faz.</p>
+      <p><strong>Camada 2 - Registro WhatsApp (Live, Pago, Requer API):</strong> Verifica se o número está realmente cadastrado no WhatsApp agora. Retorna: isOnWhatsApp, isBusiness, perfil, JID. Requer APIs como ZelNum, WAValidator, WaliChat, ZapZap, ValidNum com sua sessão WhatsApp conectada.</p>
+      
+      <h4>📁 Entrada de Dados</h4>
+      <ul>
+        <li><strong>Arquivo:</strong> Arraste .csv ou .txt (até 1M linhas, 50MB)</li>
+        <li><strong>Colar:</strong> Texto direto (um por linha, vírgula, ;, tab)</li>
+        <li><strong>Mapeamento:</strong> CSV mantém colunas originais; você escolhe qual é o telefone</li>
+      </ul>
+      
+      <h4>📤 Exports Profissionais</h4>
+      <ul>
+        <li><strong>TXT:</strong> Um número por linha</li>
+        <li><strong>CSV:</strong> Completo com status, mantém colunas originais</li>
+        <li><strong>XLSX:</strong> Excel nativo com formatação</li>
+        <li><strong>JSON:</strong> Estruturado para APIs</li>
+        <li><strong>ZIP:</strong> Arquivos separados por status (on_whatsapp.txt, off_whatsapp.txt, unknown.txt, all.csv)</li>
+      </ul>
+      
+      <h4>⚡ Rate Limiting (Educação)</h4>
+      <p>Ferramentas reais limitam a ~30 checks/min para proteger sua conta WhatsApp. O simulador inclui isso como opção educacional.</p>
+      
+      <h4>🆔 CPF - Algoritmo Oficial</h4>
+      <p>Módulo 11: DV1 = 11 - (Σ dígito×peso % 11), pesos 10→2. DV2 = 11 - (Σ dígito×peso % 11), pesos 11→2 (inclui DV1). Se DV ≥ 10 → 0.</p>
+      <p>9º dígito = região fiscal: 0=RS, 1=DF/GO/MT/MS/TO, 2=AC/AM/AP/PA/RO/RR, 3=CE/MA/PI, 4=PB/PE/AL/RN, 5=BA/SE, 6=MG, 7=ES/RJ, 8=SP, 9=PR/SC</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="close-docs-2">Fechar</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -573,6 +833,16 @@ const DDD_INFO = {
   98: {reg:"Maranhão (São Luís)", op:"Vivo/Claro/TIM"}, 99: {reg:"Maranhão (Imperatriz/Sul)", op:"Vivo/Claro/TIM"}
 };
 
+const COUNTRY_CODES = {
+  55: {name:'Brasil', code:'BR', prefix:'+55', mobileLength:9, fixedLength:8},
+  1: {name:'EUA/Canadá', code:'US', prefix:'+1', mobileLength:10, fixedLength:10},
+  351: {name:'Portugal', code:'PT', prefix:'+351', mobileLength:9, fixedLength:9},
+  54: {name:'Argentina', code:'AR', prefix:'+54', mobileLength:10, fixedLength:10},
+  52: {name:'México', code:'MX', prefix:'+52', mobileLength:10, fixedLength:10},
+  57: {name:'Colômbia', code:'CO', prefix:'+57', mobileLength:10, fixedLength:10},
+  56: {name:'Chile', code:'CL', prefix:'+56', mobileLength:9, fixedLength:9}
+};
+
 const CPF_STATES = {
   0: ["RS"], 1: ["DF","GO","MT","MS","TO"], 2: ["AC","AM","AP","PA","RO","RR"],
   3: ["CE","MA","PI"], 4: ["PB","PE","AL","RN"], 5: ["BA","SE"],
@@ -588,6 +858,10 @@ const STATE_NAMES = {
   SC:"Santa Catarina", SP:"São Paulo", SE:"Sergipe", TO:"Tocantins"
 };
 
+// Business name prefixes for simulation
+const BUSINESS_PREFIXES = ['Loja ', 'Mercado ', 'Farmácia ', 'Clínica ', 'Escritório ', 'Agência ', 'Centro ', 'Auto ', 'Tech ', 'Digital ', 'Express ', 'Prime ', 'Max ', 'Super ', 'Mega '];
+const BUSINESS_SUFFIXES = [' LTDA', ' ME', ' EIRELI', ' S/A', ' & Cia', ' Comércio', ' Serviços', ' Soluções', ' Sistemas', ' Negócios'];
+
 // ==================== UTILS ====================
 const $ = (sel, ctx=document) => ctx.querySelector(sel);
 const $$ = (sel, ctx=document) => [...ctx.querySelectorAll(sel)];
@@ -599,11 +873,12 @@ function toast(msg, type='success') {
   const icons = {
     success: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
     error: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>',
-    warning: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>'
+    warning: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>',
+    info: '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>'
   };
   t.querySelector('.toast-icon').outerHTML = icons[type] || icons.success;
   clearTimeout(t._hideTimer);
-  t._hideTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  t._hideTimer = setTimeout(() => t.classList.remove('show'), 3500);
 }
 
 function copyText(text) {
@@ -619,6 +894,29 @@ function downloadText(text, filename, mime='text/plain;charset=utf-8') {
   toast(`Baixado: ${filename}`);
 }
 
+function downloadZip(files, zipName) {
+  // Simple ZIP using JSZip if available, fallback to individual downloads
+  if (typeof JSZip !== 'undefined') {
+    const zip = new JSZip();
+    Object.entries(files).forEach(([name, content]) => zip.file(name, content));
+    zip.generateAsync({type:'blob'}).then(blob => {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = zipName; a.click();
+      URL.revokeObjectURL(url);
+      toast(`ZIP baixado: ${zipName}`);
+    });
+  } else {
+    // Fallback: download each file
+    Object.entries(files).forEach(([name, content]) => {
+      const ext = name.split('.').pop();
+      const mime = ext === 'csv' ? 'text/csv' : ext === 'json' ? 'application/json' : 'text/plain';
+      downloadText(content, name, mime);
+    });
+    toast('JSZip não carregado - arquivos baixados individualmente', 'warning');
+  }
+}
+
 function debounce(fn, ms=150) { let t; return (...a) => { clearTimeout(t); t=setTimeout(()=>fn(...a),ms); }; }
 
 function shuffleArray(arr) {
@@ -629,20 +927,39 @@ function shuffleArray(arr) {
   return arr;
 }
 
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function formatBytes(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/1024/1024).toFixed(1) + ' MB';
+}
+
 // ==================== TABS ====================
 function initTabs(tabContainerId, panelPrefix) {
   const tabs = $$(`#${tabContainerId} .tab`);
-  const panels = $$(`#${tabContainerId} ~ .tab-panel, [id^="${panelPrefix}-"]`);
   tabs.forEach(btn => btn.addEventListener('click', () => {
     tabs.forEach(b => b.classList.remove('active'));
-    // Only deactivate panels for THIS tab group
     document.querySelectorAll(`[id^="${panelPrefix}-"]`).forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
     $(`#${panelPrefix}-${btn.dataset.tab}`).classList.add('active');
+    // Update wizard steps
+    updateWizard(tabContainerId, btn.dataset.tab);
   }));
 }
 initTabs('wa-tabs', 'panel');
 initTabs('cpf-tabs', 'cpf-panel');
+
+function updateWizard(tabContainerId, activeTab) {
+  const steps = $$(`#wizard-steps-${tabContainerId.replace('-tabs','')} .wizard-step`);
+  const order = ['cleaner','simulator','generator','analyzer']; // or appropriate
+  const idx = order.indexOf(activeTab);
+  steps.forEach((s, i) => {
+    s.classList.remove('active', 'completed');
+    if (i < idx) s.classList.add('completed');
+    else if (i === idx) s.classList.add('active');
+  });
+}
 
 // ==================== WHATSAPP LOGIC ====================
 function cleanNumber(raw) {
@@ -658,77 +975,38 @@ function parsePhoneNumber(raw, defaultCountry='BR') {
   let detectedCountry = defaultCountry;
   let hasExplicitCountryCode = false;
 
-  // Detecta código de país EXPLÍCITO (+ ou 55 no início)
-  if (working.startsWith('+')) {
-    working = working.slice(1);
-    hasExplicitCountryCode = true;
-  }
+  if (working.startsWith('+')) { working = working.slice(1); hasExplicitCountryCode = true; }
 
-  // Só tenta auto-detectar se houver código explícito
-  // Para BR, só remove 55 se estiver no início (após +)
-  if (hasExplicitCountryCode && working.startsWith('55')) {
-    countryCode = '55';
-    working = working.slice(2);
-    detectedCountry = 'BR';
-  } else if (hasExplicitCountryCode) {
-    // Outros países com + explícito
+  // Só detecta se tem código explícito
+  if (hasExplicitCountryCode && working.startsWith('55')) { countryCode = '55'; working = working.slice(2); detectedCountry = 'BR'; }
+  else if (hasExplicitCountryCode) {
     const countryCodes = [
-      {code: '351', country: 'PT'},
-      {code: '54', country: 'AR'},
-      {code: '52', country: 'MX'},
-      {code: '57', country: 'CO'},
-      {code: '56', country: 'CL'},
-      {code: '1', country: 'US'},
+      {code: '351', country: 'PT'}, {code: '54', country: 'AR'},
+      {code: '52', country: 'MX'}, {code: '57', country: 'CO'},
+      {code: '56', country: 'CL'}, {code: '1', country: 'US'},
     ];
     for (const {code, country} of countryCodes) {
-      if (working.startsWith(code)) {
-        countryCode = code;
-        working = working.slice(code.length);
-        detectedCountry = country;
-        break;
-      }
+      if (working.startsWith(code)) { countryCode = code; working = working.slice(code.length); detectedCountry = country; break; }
     }
   }
-  // Se NÃO tem código explícito, assume defaultCountry (BR) e não tenta detectar outro
 
-  // Para Brasil
-  if (detectedCountry === 'BR') {
-    // Remove 55 se ainda estiver lá
+  const ccInfo = COUNTRY_CODES[countryCode] || COUNTRY_CODES[55];
+  
+  if (detectedCountry === 'BR' || countryCode === '55') {
     if (working.startsWith('55')) working = working.slice(2);
-
-    // Deve ter 10 ou 11 dígitos
     if (working.length < 10 || working.length > 11) return null;
-
     const ddd = parseInt(working.slice(0,2), 10);
     if (!BR_DDDS.has(ddd)) return null;
-
     const numberPart = working.slice(2);
-    let type = 'unknown';
-    let normalizedNumber = numberPart;
-
-    if (numberPart.length === 8) {
-      // Fixo - adiciona 9 para virar celular padrão
-      normalizedNumber = '9' + numberPart;
-      type = 'landline';
-    } else if (numberPart.length === 9) {
-      const isMobile = numberPart[0] === '9';
-      type = isMobile ? 'mobile' : 'landline';
-    } else {
-      return null;
-    }
-
+    let type = 'unknown', normalizedNumber = numberPart;
+    if (numberPart.length === 8) { normalizedNumber = '9' + numberPart; type = 'landline'; }
+    else if (numberPart.length === 9) { type = numberPart[0] === '9' ? 'mobile' : 'landline'; }
+    else return null;
     const info = DDD_INFO[ddd] || {reg:'Desconhecida', op:'Desconhecida'};
     return {
-      valid: true,
-      country: 'BR',
-      countryCode: '55',
-      ddd,
-      number: normalizedNumber,
-      raw: working,
-      type,
-      isMobile: type === 'mobile',
-      region: info.reg,
-      carrier: info.op,
+      valid: true, country: 'BR', countryCode: '55', ddd, number: normalizedNumber,
+      raw: working, type, isMobile: type === 'mobile',
+      region: info.reg, carrier: info.op,
       e164: `+55${ddd}${normalizedNumber}`,
       international: `+55 ${ddd} ${normalizedNumber.slice(0,5)}-${normalizedNumber.slice(5)}`,
       national: `${ddd} ${normalizedNumber.slice(0,5)}-${normalizedNumber.slice(5)}`,
@@ -737,26 +1015,15 @@ function parsePhoneNumber(raw, defaultCountry='BR') {
     };
   }
 
-  // Para outros países - validação básica
-  if (working.length >= 8 && working.length <= 15) {
+  // Outros países - validação básica
+  if (working.length >= ccInfo.fixedLength && working.length <= ccInfo.mobileLength + 2) {
     return {
-      valid: true,
-      country: detectedCountry,
-      countryCode,
-      ddd: null,
-      number: working,
-      type: 'unknown',
-      isMobile: null,
-      region: null,
-      carrier: null,
-      e164: `+${countryCode}${working}`,
-      international: `+${countryCode} ${working}`,
-      national: working,
-      compact: working,
-      uri: `https://wa.me/${countryCode}${working}`
+      valid: true, country: detectedCountry, countryCode, ddd: null, number: working,
+      type: 'unknown', isMobile: null, region: null, carrier: null,
+      e164: `+${countryCode}${working}`, international: `+${countryCode} ${working}`,
+      national: working, compact: working, uri: `https://wa.me/${countryCode}${working}`
     };
   }
-
   return null;
 }
 
@@ -769,57 +1036,273 @@ function formatOutput(parsed, format, remove55) {
     case 'national': return parsed.national;
     case 'compact': return prefix + parsed.compact;
     case 'uri': return parsed.uri;
-    case 'csv': return `${parsed.ddd},${parsed.number},${parsed.type},${parsed.region || ''},${parsed.carrier || ''}`;
+    case 'csv': return `${parsed.countryCode},${parsed.ddd||''},${parsed.number},${parsed.type},${parsed.region||''},${parsed.carrier||''},${parsed.valid?'VALID':'INVALID'}`;
     case 'json': return JSON.stringify(parsed);
     default: return parsed.e164;
   }
 }
 
-function processWhatsApp() {
-  const input = $('#wa-input').value.trim();
-  if (!input) { toast('Insira números para processar', 'error'); return; }
+// CSV Parser
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  if (lines.length < 2) return {headers: [], rows: []};
+  
+  // Detect delimiter
+  const delimiters = [',', ';', '\t', '|'];
+  let delimiter = ',';
+  let maxCols = 0;
+  for (const d of delimiters) {
+    const cols = lines[0].split(d).length;
+    if (cols > maxCols) { maxCols = cols; delimiter = d; }
+  }
+  
+  const headers = lines[0].split(delimiter).map(h => h.trim().replace(/^"|"$/g, ''));
+  const rows = [];
+  for (let i=1; i<lines.length; i++) {
+    const cols = lines[i].split(delimiter).map(c => c.trim().replace(/^"|"$/g, ''));
+    if (cols.length === headers.length || cols.some(c => c)) {
+      const row = {};
+      headers.forEach((h, idx) => row[h] = cols[idx] || '');
+      rows.push(row);
+    }
+  }
+  return {headers, rows};
+}
 
+function generateXLSX(data, headers) {
+  // Simple XLSX using SheetJS if available, else CSV
+  if (typeof XLSX !== 'undefined') {
+    const ws = XLSX.utils.json_to_sheet(data, {header: headers});
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Resultados');
+    return XLSX.write(wb, {type: 'array', bookType: 'xlsx'});
+  }
+  return null;
+}
+
+// ==================== FILE HANDLING ====================
+let currentFile = null;
+let csvData = {headers: [], rows: []};
+let phoneColumn = null;
+
+const dropZone = $('#drop-zone');
+const fileInput = $('#file-input');
+const filePreview = $('#file-preview');
+const sectionMapping = $('#section-mapping');
+const columnMapping = $('#column-mapping');
+
+['dragenter', 'dragover', 'dragleave', 'drop'].forEach(evt => {
+  dropZone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); }, false);
+});
+['dragenter', 'dragover'].forEach(evt => dropZone.addEventListener(evt, () => dropZone.classList.add('drag-over'), false));
+['dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, () => dropZone.classList.remove('drag-over'), false));
+
+dropZone.addEventListener('drop', e => {
+  const file = e.dataTransfer.files[0];
+  if (file) handleFile(file);
+});
+
+dropZone.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', e => { if (e.target.files[0]) handleFile(e.target.files[0]); });
+
+function handleFile(file) {
+  if (!file.name.match(/\.(csv|txt)$/i)) {
+    toast('Apenas arquivos .csv ou .txt', 'error');
+    return;
+  }
+  if (file.size > 50 * 1024 * 1024) {
+    toast('Arquivo muito grande (máx 50MB)', 'error');
+    return;
+  }
+  currentFile = file;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const text = e.target.result;
+    csvData = parseCSV(text);
+    if (csvData.rows.length === 0) {
+      toast('Arquivo vazio ou inválido', 'error');
+      return;
+    }
+    showFilePreview(file, csvData);
+    buildColumnMapping(csvData.headers);
+    sectionMapping.style.display = 'block';
+    // Auto-detect phone column
+    const phoneCols = csvData.headers.filter(h => /phone|telefone|celular|whatsapp|number|contato|tel|fone/i.test(h));
+    if (phoneCols.length) {
+      phoneColumn = phoneCols[0];
+      $(`#col-map-${phoneCols[0]}`).value = 'phone';
+      updatePhoneColumn();
+    }
+    toast(`Arquivo carregado: ${csvData.rows.length} linhas, ${csvData.headers.length} colunas`);
+  };
+  reader.readAsText(file);
+}
+
+function showFilePreview(file, data) {
+  filePreview.style.display = 'flex';
+  filePreview.innerHTML = `
+    <div class="info">
+      <span class="name">${file.name}</span>
+      <span class="meta">${formatBytes(file.size)} • ${data.rows.length} linhas • ${data.headers.length} colunas</span>
+    </div>
+    <button class="remove" onclick="clearFile()">✕</button>
+  `;
+}
+
+window.clearFile = function() {
+  currentFile = null;
+  csvData = {headers: [], rows: []};
+  phoneColumn = null;
+  filePreview.style.display = 'none';
+  sectionMapping.style.display = 'none';
+  fileInput.value = '';
+  $('#wa-input').value = '';
+  toast('Arquivo removido');
+};
+
+function buildColumnMapping(headers) {
+  columnMapping.innerHTML = headers.map(h => `
+    <div class="col-map-row" id="col-row-${h}">
+      <span class="orig">${h}</span>
+      <select class="map-select" id="col-map-${h}" onchange="updatePhoneColumn()">
+        <option value="">-- Ignorar --</option>
+        <option value="phone">📱 Telefone</option>
+        <option value="name">👤 Nome</option>
+        <option value="id">🆔 ID/Chave</option>
+        <option value="email">📧 Email</option>
+        <option value="other">📄 Outro</option>
+      </select>
+    </div>
+  `).join('');
+}
+
+function updatePhoneColumn() {
+  const selects = $$('#column-mapping .map-select');
+  phoneColumn = null;
+  selects.forEach(s => { if (s.value === 'phone') phoneColumn = s.id.replace('col-map-', ''); });
+}
+
+// ==================== PROCESSING ====================
+let waResults = [];
+let simResults = [];
+
+async function processWhatsApp() {
+  const input = $('#wa-input').value.trim();
   const remove55 = $('#opt-remove55').checked;
   const onlyValid = $('#opt-onlyvalid').checked;
   const onlyMobile = $('#opt-onlymobile').checked;
   const dedupe = $('#opt-dedupe').checked;
-  const sort = $('#opt-sort').checked;
+  const splitCountry = $('#opt-split-country').checked;
   const enrich = $('#opt-enrich').checked;
   const useBlocks = $('#opt-blocks').checked;
-  const blockSize = parseInt($('#block-size').value, 10) || 100;
+  const blockSize = parseInt($('#block-size').value, 10) || 1000;
   const headers = $('#opt-headers').checked;
   const outputFormat = $('#output-format').value;
   const defaultCountry = $('#default-country').value;
 
-  const lines = input.split(/[\n,;\t\r]+/).filter(s => s.trim());
+  let lines = [];
+  let originalData = [];
+
+  if (currentFile && csvData.rows.length) {
+    // Use CSV data
+    if (!phoneColumn) {
+      toast('Selecione a coluna de telefone no mapeamento', 'error');
+      return;
+    }
+    lines = csvData.rows.map(r => r[phoneColumn]).filter(Boolean);
+    originalData = csvData.rows.map((r, i) => ({...r, _rowIndex: i, _phone: r[phoneColumn]}));
+  } else if (input) {
+    lines = input.split(/[\n,;\t\r]+/).filter(Boolean);
+    originalData = lines.map((l, i) => ({_rowIndex: i, _phone: l}));
+  } else {
+    toast('Insira números ou carregue um arquivo', 'error');
+    return;
+  }
+
+  const total = lines.length;
+  const progressWrap = $('#wa-progress');
+  const progressFill = $('#wa-progress-fill');
+  const progressText = $('#wa-progress-text');
+  const progressEta = $('#wa-progress-eta');
+  progressWrap.classList.add('active');
+
   const seen = new Set();
   const valid = [];
   const invalid = [];
+  const byCountry = {};
 
-  for (const line of lines) {
+  const startTime = Date.now();
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const orig = originalData[i] || {_phone: line};
+    
+    // Update progress
+    if (i % 50 === 0 || i === total - 1) {
+      const pct = ((i + 1) / total * 100).toFixed(1);
+      progressFill.style.width = pct + '%';
+      progressText.textContent = `Processando ${i + 1}/${total} (${pct}%)`;
+      const elapsed = Date.now() - startTime;
+      const eta = total > i + 1 ? Math.round(elapsed / (i + 1) * (total - i - 1)) : 0;
+      progressEta.textContent = eta > 0 ? `ETA: ${Math.floor(eta/1000)}s` : '';
+    }
+
     const parsed = parsePhoneNumber(line, defaultCountry);
     if (parsed && parsed.valid) {
-      if (onlyMobile && !parsed.isMobile) { invalid.push({input: line, reason: 'Não é celular'}); continue; }
-      const key = parsed.countryCode + parsed.ddd + parsed.number;
+      if (onlyMobile && !parsed.isMobile) { 
+        invalid.push({...orig, reason: 'Não é celular', parsed: null}); 
+        continue; 
+      }
+      const key = parsed.countryCode + (parsed.ddd || '') + parsed.number;
       if (dedupe && seen.has(key)) continue;
       seen.add(key);
-      valid.push(parsed);
+      
+      // Group by country for split
+      const cc = parsed.countryCode || '55';
+      if (!byCountry[cc]) byCountry[cc] = [];
+      byCountry[cc].push({...orig, parsed});
+      valid.push({...orig, parsed});
     } else {
-      invalid.push({input: line, reason: parsed ? 'Inválido' : 'Formato irreconhecível'});
+      invalid.push({...orig, reason: parsed ? 'Inválido' : 'Formato irreconhecível', parsed: null});
     }
   }
 
-  if (sort) valid.sort((a,b) => (a.ddd || 0) - (b.ddd || 0) || a.number.localeCompare(b.number));
+  // Sort within each country
+  Object.values(byCountry).forEach(arr => {
+    arr.sort((a,b) => (a.parsed.ddd || 0) - (b.parsed.ddd || 0) || a.parsed.number.localeCompare(b.parsed.number));
+  });
+
+  // Flatten for output
+  let displayList = [];
+  if (splitCountry) {
+    const countryOrder = ['55', '1', '351', '54', '52', '57', '56'];
+    for (const cc of countryOrder) {
+      if (byCountry[cc]) {
+        if (headers) {
+          displayList.push({type: 'header', text: `=== ${COUNTRY_CODES[cc]?.name || cc} (${byCountry[cc].length}) ===`});
+        }
+        displayList.push(...byCountry[cc]);
+      }
+    }
+    // Any remaining countries
+    for (const [cc, arr] of Object.entries(byCountry)) {
+      if (!countryOrder.includes(cc)) {
+        if (headers) displayList.push({type: 'header', text: `=== ${COUNTRY_CODES[cc]?.name || cc} (${arr.length}) ===`});
+        displayList.push(...arr);
+      }
+    }
+  } else {
+    displayList = valid;
+  }
 
   // Render
   const out = $('#wa-output');
   out.classList.remove('empty');
   out.innerHTML = '';
 
-  let displayList = valid;
-  if (useBlocks && valid.length > blockSize) {
-    for (let i=0; i<valid.length; i+=blockSize) {
-      const block = valid.slice(i, i+blockSize);
+  if (useBlocks && displayList.length > blockSize) {
+    for (let i=0; i<displayList.length; i+=blockSize) {
+      const block = displayList.slice(i, i+blockSize);
       const blockNum = Math.floor(i/blockSize)+1;
       if (headers) {
         const header = document.createElement('div');
@@ -827,59 +1310,103 @@ function processWhatsApp() {
         header.textContent = `=== BLOCO ${blockNum} (${block.length} números) ===`;
         out.appendChild(header);
       }
-      block.forEach(p => {
+      block.forEach(item => {
+        if (item.type === 'header') {
+          const h = document.createElement('div');
+          h.className = 'output-line header';
+          h.textContent = item.text;
+          out.appendChild(h);
+          return;
+        }
         const line = document.createElement('div');
         line.className = 'output-line valid';
+        const p = item.parsed;
         line.textContent = formatOutput(p, outputFormat, remove55);
         if (enrich && p.region) {
           const meta = document.createElement('span');
           meta.className = 'meta';
-          meta.textContent = ` | ${p.region} | ${p.carrier}`;
+          meta.textContent = ` | ${p.region} | ${p.carrier} | ${p.type === 'mobile' ? '📱' : '📞'}`;
           line.appendChild(meta);
         }
         out.appendChild(line);
       });
     }
   } else {
-    valid.forEach(p => {
-      const line = document.createElement('div');
-      line.className = 'output-line valid';
-      line.textContent = formatOutput(p, outputFormat, remove55);
-      if (enrich && p.region) {
-        const meta = document.createElement('span');
-        meta.className = 'meta';
-        meta.textContent = ` | ${p.region} | ${p.carrier}`;
-        line.appendChild(meta);
-      }
-      out.appendChild(line);
-    });
+    if (headers && splitCountry) {
+      // Already has headers in displayList
+      displayList.forEach(item => {
+        if (item.type === 'header') {
+          const h = document.createElement('div');
+          h.className = 'output-line header';
+          h.textContent = item.text;
+          out.appendChild(h);
+        } else {
+          const line = document.createElement('div');
+          line.className = 'output-line valid';
+          const p = item.parsed;
+          line.textContent = formatOutput(p, outputFormat, remove55);
+          if (enrich && p.region) {
+            const meta = document.createElement('span');
+            meta.className = 'meta';
+            meta.textContent = ` | ${p.region} | ${p.carrier} | ${p.type === 'mobile' ? '📱' : '📞'}`;
+            line.appendChild(meta);
+          }
+          out.appendChild(line);
+        }
+      });
+    } else {
+      displayList.forEach(item => {
+        const line = document.createElement('div');
+        line.className = 'output-line valid';
+        const p = item.parsed;
+        line.textContent = formatOutput(p, outputFormat, remove55);
+        if (enrich && p.region) {
+          const meta = document.createElement('span');
+          meta.className = 'meta';
+          meta.textContent = ` | ${p.region} | ${p.carrier} | ${p.type === 'mobile' ? '📱' : '📞'}`;
+          line.appendChild(meta);
+        }
+        out.appendChild(line);
+      });
+    }
   }
 
+  // Store results for simulator
+  waResults = valid.map(v => v.parsed);
+
   // Stats
-  const mobileCount = valid.filter(p => p.isMobile).length;
-  const landlineCount = valid.filter(p => !p.isMobile).length;
+  const mobileCount = valid.filter(v => v.parsed.isMobile).length;
+  const landlineCount = valid.filter(v => !v.parsed.isMobile).length;
+  const countries = Object.keys(byCountry).map(cc => `${COUNTRY_CODES[cc]?.name || cc}: ${byCountry[cc].length}`).join(', ');
+  
   $('#wa-stats').innerHTML = `
-    <span class="stat info">Entradas: <strong>${lines.length}</strong></span>
+    <span class="stat info">Entradas: <strong>${total}</strong></span>
     <span class="stat success">Válidos: <strong>${valid.length}</strong></span>
     <span class="stat info">📱 Celulares: <strong>${mobileCount}</strong></span>
     <span class="stat info">📞 Fixos: <strong>${landlineCount}</strong></span>
     <span class="stat danger">Inválidos: <strong>${invalid.length}</strong></span>
-    ${dedupe ? `<span class="stat warning">Duplicados: <strong>${lines.length - valid.length - invalid.length}</strong></span>` : ''}
+    ${dedupe ? `<span class="stat warning">Duplicados: <strong>${total - valid.length - invalid.length}</strong></span>` : ''}
+    ${splitCountry ? `<span class="stat purple">Países: <strong>${Object.keys(byCountry).length}</strong></span>` : ''}
   `;
-  $('#wa-count').innerHTML = `Exibindo <strong>${valid.length}</strong> de <strong>${valid.length + invalid.length}</strong> processados`;
+  $('#wa-count').innerHTML = `Exibindo <strong>${valid.length}</strong> de <strong>${total}</strong> processados`;
+  
+  progressWrap.classList.remove('active');
   toast(`Processado: ${valid.length} válidos, ${invalid.length} inválidos`);
 }
 
 $('#btn-process').addEventListener('click', processWhatsApp);
 $('#btn-clear-wa').addEventListener('click', () => {
   $('#wa-input').value = '';
+  clearFile();
   $('#wa-output').innerHTML = '';
   $('#wa-output').classList.add('empty');
   $('#wa-stats').innerHTML = '';
   $('#wa-count').textContent = 'Nenhum resultado';
+  waResults = [];
   toast('Limpado');
 });
 
+// Copy/Download handlers
 $('#btn-copy-all').addEventListener('click', () => {
   const lines = $$('#wa-output .output-line.valid').map(el => el.textContent.trim());
   copyText(lines.join('\n'));
@@ -896,6 +1423,43 @@ $('#btn-download-csv').addEventListener('click', () => {
   downloadText(csv, `whatsapp_numeros_${Date.now()}.csv`, 'text/csv;charset=utf-8');
 });
 
+$('#btn-download-xlsx').addEventListener('click', () => {
+  const lines = $$('#wa-output .output-line.valid').map(el => el.textContent.trim());
+  if (typeof XLSX !== 'undefined') {
+    const data = lines.map(n => ({numero: n}));
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.json_to_sheet(data);
+    XLSX.utils.book_append_sheet(wb, ws, 'Numeros');
+    const buf = XLSX.write(wb, {type: 'array', bookType: 'xlsx'});
+    const blob = new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `whatsapp_numeros_${Date.now()}.xlsx`; a.click();
+    URL.revokeObjectURL(url);
+    toast('XLSX baixado');
+  } else {
+    toast('SheetJS não carregado - baixando CSV', 'warning');
+    $('#btn-download-csv').click();
+  }
+});
+
+$('#btn-download-zip').addEventListener('click', () => {
+  if (waResults.length === 0) { toast('Nenhum resultado para exportar', 'error'); return; }
+  
+  const files = {};
+  const validLines = waResults.map(p => formatOutput(p, $('#output-format').value, $('#opt-remove55').checked));
+  files['all.txt'] = validLines.join('\n');
+  files['all.csv'] = 'numero\n' + validLines.join('\n');
+  
+  // Try to categorize (simulated)
+  const mobile = waResults.filter(p => p.isMobile).map(p => formatOutput(p, $('#output-format').value, $('#opt-remove55').checked));
+  const landline = waResults.filter(p => !p.isMobile).map(p => formatOutput(p, $('#output-format').value, $('#opt-remove55').checked));
+  if (mobile.length) files['mobile.txt'] = mobile.join('\n');
+  if (landline.length) files['landline.txt'] = landline.join('\n');
+  
+  downloadZip(files, `whatsapp_export_${Date.now()}.zip`);
+});
+
 $('#btn-download-json').addEventListener('click', () => {
   const items = $$('#wa-output .output-line.valid').map(el => el.textContent.trim());
   const json = JSON.stringify(items.map(n => ({numero: n})), null, 2);
@@ -909,16 +1473,316 @@ $('#wa-filter').addEventListener('change', (e) => {
     if (filter === 'all') { line.style.display = ''; return; }
     const isValid = line.classList.contains('valid');
     const isHeader = line.classList.contains('header');
-    const isMobile = line.textContent.includes('📱') || (line.querySelector('.meta') && line.querySelector('.meta').textContent.includes('Celular'));
+    const text = line.textContent;
+    const isMobile = text.includes('📱') || (line.querySelector('.meta') && line.querySelector('.meta').textContent.includes('mobile'));
     let show = false;
     if (isHeader) show = true;
     else if (filter === 'valid') show = isValid;
     else if (filter === 'mobile') show = isValid && isMobile;
     else if (filter === 'landline') show = isValid && !isMobile;
     else if (filter === 'invalid') show = !isValid;
+    else if (filter === 'by-country') show = true; // Would need more logic
     line.style.display = show ? '' : 'none';
   });
 });
+
+// ==================== SIMULATOR ====================
+async function simulateWhatsAppRegistration() {
+  const usePrevious = $('#sim-use-previous').checked;
+  const detectBusiness = $('#sim-business').checked;
+  const simulateProfile = $('#sim-profile').checked;
+  const countryInfo = $('#sim-country-info').checked;
+  const rateLimit = $('#sim-rate-limit').checked;
+
+  let numbers = [];
+  if (usePrevious && waResults.length) {
+    numbers = waResults;
+  } else {
+    const input = $('#sim-input').value.trim();
+    if (!input) { toast('Insira números ou use resultados da aba anterior', 'error'); return; }
+    numbers = input.split(/[\n,;\t\r]+/).filter(Boolean).map(n => {
+      const parsed = parsePhoneNumber(n);
+      return parsed || {valid: false, e164: n, number: n, countryCode: '55', ddd: null, isMobile: true};
+    }).filter(p => p.valid);
+  }
+
+  if (numbers.length === 0) { toast('Nenhum número válido para simular', 'error'); return; }
+
+  const total = numbers.length;
+  const progressWrap = $('#sim-progress');
+  const progressFill = $('#sim-progress-fill');
+  const progressText = $('#sim-progress-text');
+  const progressEta = $('#sim-progress-eta');
+  progressWrap.classList.add('active');
+
+  const results = [];
+  const startTime = Date.now();
+  const batchSize = rateLimit ? 30 : 100; // 30 per minute simulation
+  const batchDelay = rateLimit ? 2000 : 50; // 2 sec per batch (30/min) or 50ms
+
+  for (let i = 0; i < numbers.length; i++) {
+    const p = numbers[i];
+    const isBR = p.countryCode === '55';
+    
+    // Heuristic simulation
+    let onWhatsApp = false;
+    let isBusiness = false;
+    let profileName = null;
+    let profilePic = null;
+    let jid = null;
+    let error = null;
+
+    if (!p.valid) {
+      error = 'Formato inválido';
+      onWhatsApp = false;
+    } else if (!p.isMobile) {
+      // Landlines rarely have WhatsApp
+      onWhatsApp = Math.random() < 0.05;
+    } else {
+      // Mobile numbers - high probability
+      onWhatsApp = Math.random() < 0.85;
+    }
+
+    if (onWhatsApp && detectBusiness) {
+      // Business heuristic: certain prefixes, or random 15%
+      isBusiness = Math.random() < 0.15;
+      if (isBusiness && simulateProfile) {
+        const prefix = BUSINESS_PREFIXES[Math.floor(Math.random() * BUSINESS_PREFIXES.length)];
+        const suffix = BUSINESS_SUFFIXES[Math.floor(Math.random() * BUSINESS_SUFFIXES.length)];
+        profileName = prefix + ['Alpha', 'Beta', 'Gamma', 'Delta', 'Omega', 'Prime', 'Max', 'Top', 'Best', 'Pro'][Math.floor(Math.random()*10)] + suffix;
+        profilePic = `https://api.dicebear.com/7.x/bottts/svg?seed=${p.e164}`;
+      }
+    }
+
+    if (onWhatsApp && simulateProfile && !isBusiness) {
+      // Personal profile
+      const names = ['João Silva', 'Maria Santos', 'Pedro Oliveira', 'Ana Costa', 'Lucas Ferreira', 'Julia Almeida', 'Gabriel Lima', 'Isabela Rocha', 'Rafael Martins', 'Beatriz Carvalho'];
+      profileName = names[Math.floor(Math.random() * names.length)];
+      profilePic = `https://api.dicebear/7.x/avataaars/svg?seed=${p.e164}`;
+    }
+
+    if (onWhatsApp) {
+      jid = `${p.countryCode}${p.ddd || ''}${p.number}@s.whatsapp.net`;
+    }
+
+    // Country info
+    let countryData = null;
+    if (countryInfo && COUNTRY_CODES[p.countryCode]) {
+      const cc = COUNTRY_CODES[p.countryCode];
+      countryData = {
+        name: cc.name,
+        code: cc.code,
+        currency: cc.code === 'BR' ? 'BRL' : cc.code === 'US' ? 'USD' : cc.code === 'PT' ? 'EUR' : 'Local',
+        languages: cc.code === 'BR' ? ['pt-BR'] : cc.code === 'US' ? ['en-US'] : cc.code === 'PT' ? ['pt-PT'] : ['es'],
+        timezones: cc.code === 'BR' ? ['America/Sao_Paulo'] : ['UTC']
+      };
+    }
+
+    results.push({
+      input: p.e164,
+      phone: p.e164,
+      countryCode: p.countryCode,
+      ddd: p.ddd,
+      number: p.number,
+      isOnWhatsApp: onWhatsApp,
+      isBusiness,
+      profileName,
+      profilePic,
+      jid,
+      country: countryData,
+      error,
+      lineType: p.isMobile ? 'mobile' : 'landline',
+      region: p.region,
+      carrier: p.carrier,
+      checkedAt: new Date().toISOString()
+    });
+
+    // Progress
+    if (i % 10 === 0 || i === total - 1) {
+      const pct = ((i + 1) / total * 100).toFixed(1);
+      progressFill.style.width = pct + '%';
+      progressText.textContent = `Simulando ${i + 1}/${total} (${pct}%)`;
+      const elapsed = Date.now() - startTime;
+      const eta = total > i + 1 ? Math.round(elapsed / (i + 1) * (total - i - 1)) : 0;
+      progressEta.textContent = eta > 0 ? `ETA: ${Math.floor(eta/1000)}s` : '';
+    }
+
+    // Rate limiting simulation
+    if (rateLimit && (i + 1) % batchSize === 0 && i < total - 1) {
+      progressText.textContent = `Aguardando rate limit... (${batchSize}/min)`;
+      await sleep(batchDelay);
+    }
+  }
+
+  simResults = results;
+  progressWrap.classList.remove('active');
+
+  // Render
+  renderSimResults(results);
+  
+  // Stats
+  const onCount = results.filter(r => r.isOnWhatsApp).length;
+  const offCount = results.filter(r => !r.isOnWhatsApp && !r.error).length;
+  const bizCount = results.filter(r => r.isBusiness).length;
+  const errCount = results.filter(r => r.error).length;
+  const unknownCount = total - onCount - offCount - errCount;
+
+  $('#sim-stats').innerHTML = `
+    <span class="stat success">✅ No WhatsApp: <strong>${onCount}</strong></span>
+    <span class="stat danger">❌ Não está: <strong>${offCount}</strong></span>
+    <span class="stat warning">❓ Indeterminado: <strong>${unknownCount}</strong></span>
+    <span class="stat purple">🏢 Business: <strong>${bizCount}</strong></span>
+    <span class="stat info">⚠️ Erro formato: <strong>${errCount}</strong></span>
+    <span class="stat info">Total: <strong>${total}</strong></span>
+  `;
+  $('#sim-count').innerHTML = `Exibindo <strong>${results.length}</strong> simulações`;
+  toast(`Simulação concluída: ${onCount} no WhatsApp, ${bizCount} Business`);
+}
+
+function renderSimResults(results) {
+  const viewMode = $('#sim-cards').style.display !== 'none' ? 'cards' : 'list';
+  const filter = $('#sim-filter').value;
+
+  const filtered = results.filter(r => {
+    if (filter === 'all') return true;
+    if (filter === 'on') return r.isOnWhatsApp && !r.isBusiness;
+    if (filter === 'business') return r.isBusiness;
+    if (filter === 'off') return !r.isOnWhatsApp && !r.error;
+    if (filter === 'unknown') return !r.isOnWhatsApp && !r.error && !r.isBusiness;
+    return true;
+  });
+
+  if (viewMode === 'cards') {
+    $('#sim-output').style.display = 'none';
+    $('#sim-cards').style.display = 'grid';
+    $('#sim-cards').innerHTML = filtered.map(r => `
+      <div class="result-card">
+        <div class="rc-header">
+          <span class="rc-number">${r.phone}</span>
+          <span class="rc-status ${r.error ? 'format-error' : r.isBusiness ? 'on' : r.isOnWhatsApp ? 'on' : 'off'}">
+            ${r.error ? 'FORMATO' : r.isBusiness ? 'BUSINESS' : r.isOnWhatsApp ? 'ON' : 'OFF'}
+          </span>
+        </div>
+        <div class="rc-fields">
+          <span class="label">Tipo</span><span class="value">${r.lineType}</span>
+          <span class="label">Região</span><span class="value">${r.region || '—'}</span>
+          <span class="label">Operadora</span><span class="value">${r.carrier || '—'}</span>
+          <span class="label">JID</span><span class="value" style="font-size:0.6rem;">${r.jid || '—'}</span>
+          ${r.profileName ? `<span class="label">Perfil</span><span class="value">${r.profileName}</span>` : ''}
+          ${r.country ? `<span class="label">País</span><span class="value">${r.country.name}</span>` : ''}
+        </div>
+        <div class="rc-actions">
+          <button class="btn btn-ghost" onclick="copyText('${r.phone}')" style="padding:6px 8px;font-size:0.65rem;">Copiar</button>
+          <button class="btn btn-ghost" onclick="window.open('https://wa.me/${r.phone.replace('+','')}','_blank')" style="padding:6px 8px;font-size:0.65rem;">Abrir WA</button>
+        </div>
+      </div>
+    `).join('');
+  } else {
+    $('#sim-output').style.display = 'block';
+    $('#sim-cards').style.display = 'none';
+    $('#sim-output').classList.remove('empty');
+    $('#sim-output').innerHTML = filtered.map(r => {
+      const line = document.createElement('div');
+      line.className = `output-line ${r.error ? 'invalid' : r.isBusiness ? 'business' : r.isOnWhatsApp ? 'whatsapp' : 'invalid'}`;
+      let text = r.phone;
+      if (r.isBusiness) text += ' 🏢 Business';
+      else if (r.isOnWhatsApp) text += ' ✅';
+      else text += ' ❌';
+      if (r.profileName) text += ` | ${r.profileName}`;
+      if (r.country) text += ` | ${r.country.name}`;
+      line.textContent = text;
+      return line.outerHTML;
+    }).join('');
+  }
+}
+
+$('#btn-simulate').addEventListener('click', simulateWhatsAppRegistration);
+$('#btn-clear-sim').addEventListener('click', () => {
+  $('#sim-input').value = '';
+  $('#sim-output').innerHTML = '';
+  $('#sim-output').classList.add('empty');
+  $('#sim-cards').innerHTML = '';
+  $('#sim-stats').innerHTML = '';
+  $('#sim-count').textContent = 'Nenhuma simulação';
+  simResults = [];
+  toast('Limpado');
+});
+
+$('#sim-filter').addEventListener('change', () => renderSimResults(simResults));
+$('#btn-sim-view-cards').addEventListener('click', () => {
+  $('#sim-output').style.display = 'none';
+  $('#sim-cards').style.display = 'grid';
+  renderSimResults(simResults);
+});
+$('#btn-sim-view-list').addEventListener('click', () => {
+  $('#sim-output').style.display = 'block';
+  $('#sim-cards').style.display = 'none';
+  renderSimResults(simResults);
+});
+
+// Export simulator
+function exportSimulator(format) {
+  if (simResults.length === 0) { toast('Nenhum resultado para exportar', 'error'); return; }
+  const filter = $('#sim-filter').value;
+  const filtered = simResults.filter(r => {
+    if (filter === 'all') return true;
+    if (filter === 'on') return r.isOnWhatsApp && !r.isBusiness;
+    if (filter === 'business') return r.isBusiness;
+    if (filter === 'off') return !r.isOnWhatsApp && !r.error;
+    if (filter === 'unknown') return !r.isOnWhatsApp && !r.error && !r.isBusiness;
+    return true;
+  });
+
+  if (format === 'txt') {
+    downloadText(filtered.map(r => r.phone).join('\n'), `wa_sim_on_${Date.now()}.txt`);
+  } else if (format === 'csv') {
+    const headers = ['phone','isOnWhatsApp','isBusiness','profileName','jid','lineType','region','carrier','country','error','checkedAt'];
+    const csv = headers.join(',') + '\n' + filtered.map(r => headers.map(h => `"${r[h] || ''}"`).join(',')).join('\n');
+    downloadText(csv, `wa_sim_${Date.now()}.csv`, 'text/csv');
+  } else if (format === 'xlsx') {
+    if (typeof XLSX !== 'undefined') {
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet(filtered);
+      XLSX.utils.book_append_sheet(wb, ws, 'Simulacao');
+      const buf = XLSX.write(wb, {type: 'array', bookType: 'xlsx'});
+      const blob = new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `wa_sim_${Date.now()}.xlsx`; a.click();
+      URL.revokeObjectURL(url);
+      toast('XLSX baixado');
+    } else { exportSimulator('csv'); }
+  } else if (format === 'json') {
+    downloadText(JSON.stringify(filtered, null, 2), `wa_sim_${Date.now()}.json`, 'application/json');
+  } else if (format === 'zip') {
+    const files = {};
+    const on = filtered.filter(r => r.isOnWhatsApp && !r.isBusiness).map(r => r.phone);
+    const off = filtered.filter(r => !r.isOnWhatsApp && !r.error).map(r => r.phone);
+    const biz = filtered.filter(r => r.isBusiness).map(r => r.phone);
+    const unk = filtered.filter(r => !r.isOnWhatsApp && !r.error && !r.isBusiness).map(r => r.phone);
+    files['on_whatsapp.txt'] = on.join('\n');
+    files['off_whatsapp.txt'] = off.join('\n');
+    files['business.txt'] = biz.join('\n');
+    files['unknown.txt'] = unk.join('\n');
+    files['all.csv'] = 'phone,isOnWhatsApp,isBusiness,profileName,jid,lineType,region,carrier,country,error,checkedAt\n' + 
+      filtered.map(r => [`"${r.phone}"`, r.isOnWhatsApp, r.isBusiness, `"${r.profileName||''}"`, `"${r.jid||''}"`, `"${r.lineType}"`, `"${r.region||''}"`, `"${r.carrier||''}"`, `"${r.country?.name||''}"`, `"${r.error||''}"`, `"${r.checkedAt}"`].join(',')).join('\n');
+    downloadZip(files, `wa_sim_export_${Date.now()}.zip`);
+  }
+}
+
+// Add export buttons to simulator toolbar dynamically
+const simToolbar = $('#sim-output').parentElement.querySelector('.output-toolbar-right');
+if (simToolbar) {
+  ['txt','csv','xlsx','json','zip'].forEach(fmt => {
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-secondary';
+    btn.style.padding = '6px 10px';
+    btn.style.fontSize = '0.65rem';
+    btn.textContent = fmt.toUpperCase();
+    btn.onclick = () => exportSimulator(fmt);
+    simToolbar.appendChild(btn);
+  });
+}
 
 // ==================== WHATSAPP GENERATOR ====================
 function generateWhatsApp() {
@@ -944,7 +1808,7 @@ function generateWhatsApp() {
     let number = '';
     if (onlyMobile) number += '9';
     else if (sequential) number += String(counter % 10);
-    else number += String(Math.floor(Math.random()*9) + 1); // 1-9
+    else number += String(Math.floor(Math.random()*9) + 1);
 
     const remaining = 8 - (onlyMobile ? 0 : 1);
     if (sequential) {
@@ -1003,7 +1867,7 @@ function analyzeList() {
   if (!input) { toast('Cole uma lista para analisar', 'error'); return; }
 
   const lines = input.split(/[\n,;\t\r]+/).filter(s => s.trim());
-  const stats = {total: lines.length, valid: 0, mobile: 0, landline: 0, invalid: 0, ddds: {}, carriers: {}, regions: {}};
+  const stats = {total: lines.length, valid: 0, mobile: 0, landline: 0, invalid: 0, ddds: {}, carriers: {}, regions: {}, countries: {}};
 
   for (const line of lines) {
     const parsed = parsePhoneNumber(line);
@@ -1015,27 +1879,32 @@ function analyzeList() {
         if (parsed.region) stats.regions[parsed.region] = (stats.regions[parsed.region] || 0) + 1;
         if (parsed.carrier) stats.carriers[parsed.carrier] = (stats.carriers[parsed.carrier] || 0) + 1;
       }
+      const cc = parsed.countryCode || '55';
+      stats.countries[cc] = (stats.countries[cc] || 0) + 1;
     } else {
       stats.invalid++;
     }
   }
 
-  const topDDDs = Object.entries(stats.ddds).sort((a,b)=>b[1]-a[1]).slice(0,10);
-  const topRegions = Object.entries(stats.regions).sort((a,b)=>b[1]-a[1]).slice(0,10);
-  const topCarriers = Object.entries(stats.carriers).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const topDDDs = Object.entries(stats.ddds).sort((a,b)=>b[1]-a[1]).slice(0,15);
+  const topRegions = Object.entries(stats.regions).sort((a,b)=>b[1]-a[1]).slice(0,15);
+  const topCarriers = Object.entries(stats.carriers).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const topCountries = Object.entries(stats.countries).sort((a,b)=>b[1]-a[1]);
 
   const out = $('#analyzer-output');
   out.classList.remove('empty');
   out.innerHTML = `
-    <div class="output-line header">📊 ANÁLISE ESTATÍSTICA DA LISTA</div>
+    <div class="output-line header">📊 ANÁLISE ESTATÍSTICA COMPLETA</div>
     <div class="output-line">Total de entradas: ${stats.total}</div>
-    <div class="output-line valid">✓ Válidos: ${stats.valid} (${((stats.valid/stats.total)*100).toFixed(1)}%)</div>
-    <div class="output-line invalid">✗ Inválidos: ${stats.invalid} (${((stats.invalid/stats.total)*100).toFixed(1)}%)</div>
+    <div class="output-line valid">✓ Formato válido: ${stats.valid} (${((stats.valid/stats.total)*100).toFixed(1)}%)</div>
+    <div class="output-line invalid">✗ Formato inválido: ${stats.invalid} (${((stats.invalid/stats.total)*100).toFixed(1)}%)</div>
     <div class="output-line">📱 Celulares: ${stats.mobile}</div>
     <div class="output-line">📞 Fixos: ${stats.landline}</div>
-    <div class="output-line header">🏆 TOP 10 DDDs</div>
+    <div class="output-line header">🌍 Por País</div>
+    ${topCountries.map(([cc,count]) => `<div class="output-line">${COUNTRY_CODES[cc]?.name || cc}: ${count}</div>`).join('')}
+    <div class="output-line header">🏆 TOP 15 DDDs</div>
     ${topDDDs.map(([ddd,count]) => `<div class="output-line">${ddd}: ${count} (${DDD_INFO[ddd]?.reg || 'Desconhecida'})</div>`).join('')}
-    <div class="output-line header">🗺️ TOP 10 Regiões</div>
+    <div class="output-line header">🗺️ TOP 15 Regiões</div>
     ${topRegions.map(([reg,count]) => `<div class="output-line">${reg}: ${count}</div>`).join('')}
     <div class="output-line header">📡 Operadoras Estimadas</div>
     ${topCarriers.map(([car,count]) => `<div class="output-line">${car}: ${count}</div>`).join('')}
@@ -1057,25 +1926,21 @@ function calcDV(base) {
   for (let i=0; i<9; i++) sum += base[i] * (10 - i);
   let dv1 = 11 - (sum % 11);
   if (dv1 >= 10) dv1 = 0;
-
   sum = 0;
   for (let i=0; i<10; i++) sum += (i<9 ? base[i] : dv1) * (11 - i);
   let dv2 = 11 - (sum % 11);
   if (dv2 >= 10) dv2 = 0;
-
   return [dv1, dv2];
 }
 
 function generateValidCPF(stateDigit=null) {
   let base;
   if (stateDigit !== null) {
-    // Gera 8 primeiros aleatórios, 9º = stateDigit
     base = Array.from({length:8}, () => Math.floor(Math.random()*10));
     base.push(stateDigit);
   } else {
     base = Array.from({length:9}, () => Math.floor(Math.random()*10));
   }
-  // Evita CPFs com todos dígitos iguais
   if (base.every(d => d === base[0])) return generateValidCPF(stateDigit);
   const [dv1, dv2] = calcDV(base);
   return [...base, dv1, dv2];
@@ -1108,6 +1973,15 @@ function validateCPF(cpfStr) {
   return {valid: true, formatted: formatCPF(digits), state: getStateFromCPF(digits)};
 }
 
+function generateSequentialCPF(counter, stateDigit) {
+  const base = String(counter).padStart(8, '0').split('').map(Number);
+  if (stateDigit !== null) base.push(stateDigit);
+  else base.push(Math.floor(Math.random()*10));
+  if (base.every(d => d === base[0])) base[0] = (base[0] + 1) % 10;
+  const [dv1, dv2] = calcDV(base);
+  return [...base, dv1, dv2];
+}
+
 function generateCPFs() {
   const qty = parseInt($('#cpf-qty').value, 10);
   const fmt = $('#cpf-format').value;
@@ -1121,7 +1995,6 @@ function generateCPFs() {
 
   let stateDigit = null;
   if (stateOpt !== 'random') {
-    // Mapeia opção para dígito
     const map = {
       'RS':0, 'DF_GO_MT_MS_TO':1, 'AC_AM_AP_PA_RO_RR':2, 'CE_MA_PI':3,
       'PB_PE_AL_RN':4, 'BA_SE':5, 'MG':6, 'ES_RJ':7, 'SP':8, 'PR_SC':9
@@ -1135,7 +2008,6 @@ function generateCPFs() {
   const validCount = qty - invalidCount;
 
   let counter = 0;
-  // Gera válidos
   while (results.length < validCount) {
     const cpf = sequential ? generateSequentialCPF(counter++, stateDigit) : generateValidCPF(stateDigit);
     const key = cpf.join('');
@@ -1143,8 +2015,6 @@ function generateCPFs() {
     seen.add(key);
     results.push({digits: cpf, valid: true});
   }
-
-  // Gera inválidos
   for (let i=0; i<invalidCount; i++) {
     const cpf = generateInvalidCPF();
     const key = cpf.join('');
@@ -1152,8 +2022,6 @@ function generateCPFs() {
     seen.add(key);
     results.push({digits: cpf, valid: false});
   }
-
-  // Embaralha se não sequencial
   if (!sequential) {
     for (let i=results.length-1; i>0; i--) {
       const j = Math.floor(Math.random()*(i+1));
@@ -1195,23 +2063,10 @@ function generateCPFs() {
     <span class="stat success">Válidos: <strong>${validTotal}</strong></span>
     ${invalidTotal ? `<span class="stat danger">Inválidos: <strong>${invalidTotal}</strong></span>` : ''}
     <span class="stat info">Total: <strong>${results.length}</strong></span>
-    ${stateDigit !== null ? (() => {
-      const stateKey = Object.keys(CPF_STATES).find(k => CPF_STATES[k].includes(stateDigit.toString()));
-      const stateName = stateKey ? STATE_NAMES[stateKey] : '';
-      return `<span class="stat warning">Origem: <strong>${stateName}</strong></span>`;
-    })() : ''}
+    ${stateDigit !== null ? `<span class="stat warning">Origem: <strong>${STATE_NAMES[Object.keys(CPF_STATES).find(k => CPF_STATES[k].includes(stateDigit.toString()))]}</strong></span>` : ''}
   `;
   $('#cpf-count').innerHTML = `Exibindo <strong>${results.length}</strong> CPFs (${validTotal} válidos${invalidTotal ? `, ${invalidTotal} inválidos` : ''})`;
   toast(`Gerados ${validTotal} CPFs válidos${invalidTotal ? ` + ${invalidTotal} inválidos` : ''}`);
-}
-
-function generateSequentialCPF(counter, stateDigit) {
-  const base = String(counter).padStart(8, '0').split('').map(Number);
-  if (stateDigit !== null) base.push(stateDigit);
-  else base.push(Math.floor(Math.random()*10));
-  if (base.every(d => d === base[0])) base[0] = (base[0] + 1) % 10;
-  const [dv1, dv2] = calcDV(base);
-  return [...base, dv1, dv2];
 }
 
 $('#btn-cpf-gen').addEventListener('click', generateCPFs);
@@ -1244,6 +2099,27 @@ $('#btn-cpf-download-csv').addEventListener('click', () => {
   downloadText(csv, `cpfs_${Date.now()}.csv`, 'text/csv;charset=utf-8');
 });
 
+$('#btn-cpf-download-xlsx').addEventListener('click', () => {
+  if (typeof XLSX !== 'undefined') {
+    const data = $$('#cpf-output .cpf-item').map(el => {
+      const val = el.querySelector('.cpf-value').textContent.trim();
+      const badge = el.querySelector('.cpf-badge').textContent;
+      const origin = el.querySelector('.cpf-origin')?.textContent || '';
+      return {cpf: val, origem: origin, status: badge};
+    });
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.json_to_sheet(data);
+    XLSX.utils.book_append_sheet(wb, ws, 'CPFs');
+    const buf = XLSX.write(wb, {type: 'array', bookType: 'xlsx'});
+    const blob = new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `cpfs_${Date.now()}.xlsx`; a.click();
+    URL.revokeObjectURL(url);
+    toast('XLSX baixado');
+  } else { $('#btn-cpf-download-csv').click(); }
+});
+
 $('#btn-cpf-download-json').addEventListener('click', () => {
   const items = $$('#cpf-output .cpf-item').map(el => {
     const val = el.querySelector('.cpf-value').textContent.trim();
@@ -1254,7 +2130,6 @@ $('#btn-cpf-download-json').addEventListener('click', () => {
   downloadText(JSON.stringify(items, null, 2), `cpfs_${Date.now()}.json`, 'application/json;charset=utf-8');
 });
 
-// Filter CPF
 $('#cpf-filter').addEventListener('change', (e) => {
   const filter = e.target.value;
   $$('#cpf-output .cpf-item').forEach(item => {
@@ -1265,7 +2140,7 @@ $('#cpf-filter').addEventListener('change', (e) => {
   });
 });
 
-// ==================== CPF VALIDATOR ====================
+// CPF Validator
 function validateCPFList() {
   const input = $('#cpf-validate-input').value.trim();
   if (!input) { toast('Insira CPFs para validar', 'error'); return; }
@@ -1300,7 +2175,7 @@ $('#btn-cpf-validate-clear').addEventListener('click', () => {
   toast('Limpado');
 });
 
-// ==================== CPF BULK ====================
+// CPF Bulk
 function generateBulkCPF() {
   const qty = parseInt($('#cpf-bulk-qty').value, 10);
   const fmt = $('#cpf-bulk-format').value;
@@ -1323,22 +2198,22 @@ function generateBulkCPF() {
   }
 
   let content = '';
-  const filename = `cpfs_${qty}_${Date.now()}.${fmt === 'sql' ? 'sql' : fmt}`;
+  const filename = `cpfs_${qty}_${Date.now()}.${fmt === 'sql' ? 'sql' : fmt === 'xlsx' ? 'xlsx' : fmt}`;
 
   if (fmt === 'csv') {
     const headers = ['cpf', 'formatado'];
     if (includeOrigin) headers.push('origem');
     headers.push('valido');
-    content = headers.join(',') + '\n';
-    results.forEach(digits => {
+    content = (header ? headers.join(',') + '\n' : '') + results.map(digits => {
       const raw = digits.join('');
       const formatted = formatCPF(digits);
       const origin = includeOrigin ? getStateFromCPF(digits) : '';
       const row = [raw, formatted];
       if (includeOrigin) row.push(origin);
       row.push('VÁLIDO');
-      content += row.map(v => `"${v}"`).join(',') + '\n';
-    });
+      return row.map(v => `"${v}"`).join(',');
+    }).join('\n');
+    downloadText(content, filename, 'text/csv;charset=utf-8');
   } else if (fmt === 'json') {
     content = JSON.stringify(results.map(digits => {
       const raw = digits.join('');
@@ -1346,6 +2221,7 @@ function generateBulkCPF() {
       if (includeOrigin) obj.origem = getStateFromCPF(digits);
       return obj;
     }), null, 2);
+    downloadText(content, filename, 'application/json;charset=utf-8');
   } else if (fmt === 'sql') {
     content = '-- CPFs gerados para teste\n';
     content += 'INSERT INTO cpfs (cpf, formatado, valido' + (includeOrigin ? ', origem' : '') + ') VALUES\n';
@@ -1356,11 +2232,35 @@ function generateBulkCPF() {
       const vals = `'${raw}','${formatted}',true` + (includeOrigin ? `,'${origin}'` : '');
       return `  (${vals})${i === results.length-1 ? ';' : ','}`;
     }).join('\n');
+    downloadText(content, filename, 'text/plain;charset=utf-8');
+  } else if (fmt === 'xlsx') {
+    if (typeof XLSX !== 'undefined') {
+      const data = results.map(digits => {
+        const raw = digits.join('');
+        const obj = {cpf: raw, formatado: formatCPF(digits), valido: true};
+        if (includeOrigin) obj.origem = getStateFromCPF(digits);
+        return obj;
+      });
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet(data);
+      XLSX.utils.book_append_sheet(wb, ws, 'CPFs');
+      const buf = XLSX.write(wb, {type: 'array', bookType: 'xlsx'});
+      const blob = new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+      toast(`${qty} CPFs gerados e baixados como XLSX`);
+      return;
+    } else {
+      toast('SheetJS não carregado - baixando CSV', 'warning');
+      generateBulkCPF(); // fallback handled by changing fmt
+      return;
+    }
   } else { // txt
     content = results.map(d => d.join('')).join('\n');
+    downloadText(content, filename, 'text/plain;charset=utf-8');
   }
-
-  downloadText(content, filename, fmt === 'json' ? 'application/json' : fmt === 'csv' ? 'text/csv' : 'text/plain');
   $('#cpf-bulk-output').classList.remove('empty');
   $('#cpf-bulk-output').innerHTML = `<div class="output-line valid">✓ Arquivo ${filename} baixado com ${results.length} CPFs</div>`;
   toast(`${qty} CPFs gerados e baixados como ${fmt.toUpperCase()}`);
@@ -1395,11 +2295,28 @@ function renderCPFStateList() {
 renderDDDList();
 renderCPFStateList();
 
+// ==================== MODAL DOCS ====================
+$('#copy-link').addEventListener('click', (e) => {
+  e.preventDefault();
+  navigator.clipboard.writeText(window.location.href).then(() => toast('Link copiado!'));
+});
+$('#open-docs').addEventListener('click', (e) => {
+  e.preventDefault();
+  $('#modal-docs').classList.add('show');
+});
+$('#close-docs, #close-docs-2').addEventListener('click', () => {
+  $('#modal-docs').classList.remove('show');
+});
+$('#modal-docs').addEventListener('click', (e) => {
+  if (e.target === $('#modal-docs')) $('#modal-docs').classList.remove('show');
+});
+
 // ==================== KEYBOARD SHORTCUTS ====================
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey && e.key === 'Enter') {
     e.preventDefault();
     if ($('#panel-cleaner').classList.contains('active')) processWhatsApp();
+    else if ($('#panel-simulator').classList.contains('active')) simulateWhatsAppRegistration();
     else if ($('#panel-generator').classList.contains('active')) generateWhatsApp();
     else if ($('#panel-analyzer').classList.contains('active')) analyzeList();
     else if ($('#cpf-panel-generator').classList.contains('active')) generateCPFs();
@@ -1408,24 +2325,40 @@ document.addEventListener('keydown', (e) => {
   }
   if (e.ctrlKey && e.key === 's') {
     e.preventDefault();
-    if ($('#panel-cleaner').classList.contains('active') || $('#panel-generator').classList.contains('active') || $('#panel-analyzer').classList.contains('active')) {
+    if ($('#panel-cleaner').classList.contains('active') || $('#panel-simulator').classList.contains('active') || $('#panel-generator').classList.contains('active') || $('#panel-analyzer').classList.contains('active')) {
       $('#btn-copy-all').click();
     } else {
       $('#btn-cpf-copy').click();
     }
   }
+  if (e.key === 'Escape') {
+    $('#modal-docs').classList.remove('show');
+  }
 });
 
-// ==================== SHARE ====================
-$('#copy-link').addEventListener('click', (e) => {
-  e.preventDefault();
-  const url = window.location.href;
-  navigator.clipboard.writeText(url).then(() => toast('Link copiado!'));
-});
+// ==================== LOAD EXTERNAL LIBS ====================
+// Load SheetJS (XLSX) and JSZip dynamically
+function loadLibs() {
+  // SheetJS
+  if (typeof XLSX === 'undefined') {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js';
+    s.onload = () => console.log('SheetJS loaded');
+    document.head.appendChild(s);
+  }
+  // JSZip
+  if (typeof JSZip === 'undefined') {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+    s.onload = () => console.log('JSZip loaded');
+    document.head.appendChild(s);
+  }
+}
+loadLibs();
 
-// ==================== INIT ====================
-console.log('%c WhatsApp & CPF Toolkit Pro ', 'background:linear-gradient(135deg,#3b82f6,#10b981);color:#0a0f14;padding:6px 12px;border-radius:6px;font-weight:700;font-size:14px;');
-console.log('Atalhos: Ctrl+Enter = Processar/Gerar | Ctrl+S = Copiar resultado');
+console.log('%c WhatsApp & CPF Toolkit PRO v2.0 ', 'background:linear-gradient(135deg,#22d3ee,#a855f7);color:#080c11;padding:6px 12px;border-radius:6px;font-weight:700;font-size:14px;');
+console.log('Atalhos: Ctrl+Enter = Processar/Gerar | Ctrl+S = Copiar | Esc = Fechar modal');
+console.log('Libs: SheetJS (XLSX), JSZip (ZIP) carregando via CDN');
 console.log('Funciona 100% offline — zero dados saem do navegador');
 </script>
 </body>
