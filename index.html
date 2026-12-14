@@ -1283,7 +1283,11 @@ function parsePhoneNumber(raw, defaultCountry='BR') {
     const numberPart = working.slice(2);
     let type = 'unknown', normalizedNumber = numberPart;
     if (numberPart.length === 8) { normalizedNumber = '9' + numberPart; type = 'landline'; }
-    else if (numberPart.length === 9) { type = numberPart[0] === '9' ? 'mobile' : 'landline'; }
+    else if (numberPart.length === 9) { 
+      // Anatel 749/2022: mobile = first digit 7, 8 or 9
+      const firstDigit = numberPart[0];
+      type = ['7','8','9'].includes(firstDigit) ? 'mobile' : 'landline'; 
+    }
     else return null;
     const info = DDD_INFO[ddd] || {reg:'Desconhecida', op:'Desconhecida'};
     return {
