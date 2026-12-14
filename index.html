@@ -632,9 +632,11 @@ function shuffleArray(arr) {
 // ==================== TABS ====================
 function initTabs(tabContainerId, panelPrefix) {
   const tabs = $$(`#${tabContainerId} .tab`);
+  const panels = $$(`#${tabContainerId} ~ .tab-panel, [id^="${panelPrefix}-"]`);
   tabs.forEach(btn => btn.addEventListener('click', () => {
     tabs.forEach(b => b.classList.remove('active'));
-    $$(`.tab-panel`).forEach(p => p.classList.remove('active'));
+    // Only deactivate panels for THIS tab group
+    document.querySelectorAll(`[id^="${panelPrefix}-"]`).forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
     $(`#${panelPrefix}-${btn.dataset.tab}`).classList.add('active');
   }));
