@@ -2219,14 +2219,6 @@ function generateWhatsApp() {
   $('#gen-count').innerHTML = `Total: <strong>${results.length}</strong> números (${qtyPerDDD} × ${selectedDDDs.length} DDDs)`;
   toast(`Gerados ${results.length} números com formato válido Anatel (${selectedDDDs.length} DDDs)`);
 }
-    <span class="stat success">Gerados: <strong>${results.length}</strong></span>
-    <span class="stat info">DDD: <strong>${ddd}</strong></span>
-    <span class="stat info">📱 Celulares: <strong>${mobileCount}</strong></span>
-    <span class="stat info">📞 Fixos: <strong>${results.length - mobileCount}</strong></span>
-  `;
-  $('#gen-count').innerHTML = `Total: <strong>${results.length}</strong> números`;
-  toast(`Gerados ${results.length} números para DDD ${ddd}`);
-}
 
 $('#btn-generate').addEventListener('click', generateWhatsApp);
 $('#btn-clear-gen').addEventListener('click', () => {
