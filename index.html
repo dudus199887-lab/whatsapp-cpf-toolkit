@@ -2137,11 +2137,14 @@ function generateWhatsApp() {
     // First digit: 9 for mobile (standard), or 7/8/9 if forceNine=false
     const firstDigit = isMobile && forceNine ? 9 : getRandomFirstDigit(isMobile, forceNine);
     
-    // Generate 8 truly random digits with no patterns
-    let subscriber = String(firstDigit);
-    for (let i = 0; i < 8; i++) {
-      subscriber += String(getRandomInt(10));
-    }
+    // Generate 8 truly random digits - avoid all same digits
+    let subscriber;
+    do {
+      subscriber = String(firstDigit);
+      for (let i = 0; i < 8; i++) {
+        subscriber += String(getRandomInt(10));
+      }
+    } while (/^(\d)\1{8}$/.test(subscriber)); // Avoid all 9 digits same (e.g., 900000000)
     
     // Apply prefix if provided (replaces beginning of subscriber number)
     if (prefix && prefix.length > 0) {
